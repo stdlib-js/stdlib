@@ -57,7 +57,7 @@ var o = blas;
 -   <span class="signature">[`ddot( N, x, strideX, y, strideY )`][@stdlib/blas/base/ddot]</span><span class="delimiter">: </span><span class="description">calculate the dot product of two double-precision floating-point vectors.</span>
 -   <span class="signature">[`dnrm2( N, x, stride )`][@stdlib/blas/base/dnrm2]</span><span class="delimiter">: </span><span class="description">calculate the L2-norm of a double-precision floating-point vector.</span>
 -   <span class="signature">[`drot( N, x, strideX, y, strideY, c, s )`][@stdlib/blas/base/drot]</span><span class="delimiter">: </span><span class="description">apply a plane rotation.</span>
--   <span class="signature">[`drotg( a, b )`][@stdlib/blas/base/drotg]</span><span class="delimiter">: </span><span class="description">construct a Givens plane rotation.</span>
+-   <span class="signature">[`drotg( A, B, C, S )`][@stdlib/blas/base/drotg]</span><span class="delimiter">: </span><span class="description">construct a Givens plane rotation.</span>
 -   <span class="signature">[`drotm( N, x, strideX, y, strideY, param )`][@stdlib/blas/base/drotm]</span><span class="delimiter">: </span><span class="description">apply a modified Givens plane rotation.</span>
 -   <span class="signature">[`dscal( N, alpha, x, stride )`][@stdlib/blas/base/dscal]</span><span class="delimiter">: </span><span class="description">multiply a double-precision floating-point vector `x` by a constant `alpha`.</span>
 -   <span class="signature">[`dsdot( N, x, strideX, y, strideY )`][@stdlib/blas/base/dsdot]</span><span class="delimiter">: </span><span class="description">calculate the dot product with extended accumulation and result of two single-precision floating-point vectors.</span>
