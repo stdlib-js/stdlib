@@ -715,6 +715,40 @@
     1
 
 
+{{alias}}.prototype.map( clbk[, thisArg] )
+    Returns a new array with each element being the result of a provided
+    callback function.
+
+    A callback function is provided the following arguments:
+
+    - value: current array element.
+    - index: current array element index.
+    - arr: the array on which the method was called.
+
+    The returned array has the same data type as the host array.
+
+    Parameters
+    ----------
+    clbk: Function
+        Function which maps array elements to elements in the new array.
+
+    thisArg: any (optional)
+        Execution context.
+
+    Returns
+    -------
+    out: Uint64Array
+        A new typed array.
+
+    Examples
+    --------
+    > var f = {{alias:@stdlib/number/uint64/base/add}};
+    > function clbk( v ) { return f( v, v ); };
+    > var arr = new {{alias}}( [ 1, 2 ] );
+    > var out = arr.map( clbk )
+    <Uint64Array>[ 2n, 4n ]
+
+
 {{alias}}.prototype.set( v[, i] )
     Sets one or more array elements.
 
