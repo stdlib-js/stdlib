@@ -2423,16 +2423,13 @@ interface Namespace {
 	* var v = new Complex128( 1.0, 2.0 );
 	*
 	* var y = ns.scalar2ndarrayLike( x, v );
-	* // returns <ndarray>
+	* // returns <ndarray>[ <Complex128>[ 1.0, 2.0 ] ]
 	*
 	* var sh = getShape( y );
 	* // returns []
 	*
 	* var dt = String( getDType( y ) );
 	* // returns 'complex128'
-	*
-	* var z = y.get();
-	* // returns <Complex128>[ 1.0, 2.0 ]
 	*/
 	scalar2ndarrayLike: typeof scalar2ndarrayLike;
 
@@ -6014,10 +6011,7 @@ interface Namespace {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max.apply( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	unaryReduceStrided1dDispatch: typeof unaryReduceStrided1dDispatch;
 
@@ -6055,10 +6049,7 @@ interface Namespace {
 	* }
 	*
 	* var y = maxBy.apply( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*/
 	unaryReduceStrided1dDispatchBy: typeof unaryReduceStrided1dDispatchBy;
 
@@ -6096,10 +6087,7 @@ interface Namespace {
 	* }
 	*
 	* var y = maxBy( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*/
 	unaryReduceStrided1dDispatchByFactory: typeof unaryReduceStrided1dDispatchByFactory;
 
@@ -6133,10 +6121,7 @@ interface Namespace {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	unaryReduceStrided1dDispatchFactory: typeof unaryReduceStrided1dDispatchFactory;
 
