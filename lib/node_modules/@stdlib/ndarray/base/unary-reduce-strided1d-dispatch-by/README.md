@@ -100,10 +100,7 @@ function clbk( v ) {
 }
 
 var y = unary.apply( x, clbk );
-// returns <ndarray>
-
-var v = y.get();
-// returns 4.0
+// returns <ndarray>[ 4.0 ]
 ```
 
 The method has the following parameters:
@@ -188,10 +185,7 @@ function clbk( v ) {
 }
 
 var out = unary.assign( x, y, clbk );
-// returns <ndarray>
-
-var v = out.get();
-// returns 4.0
+// returns <ndarray>[ 4.0 ]
 
 var bool = ( out === y );
 // returns true
