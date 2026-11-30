@@ -58,7 +58,7 @@ interface IsEqual {
 	* var v = isEqual.words( 0, 5, 0, 5 );
 	* // returns true
 	*
-	* var v = isEqual.words( 0, 5, 0, 10 );
+	* v = isEqual.words( 0, 5, 0, 10 );
 	* // returns false
 	*/
 	words( ah: number, al: number, bh: number, bl: number ): boolean;
