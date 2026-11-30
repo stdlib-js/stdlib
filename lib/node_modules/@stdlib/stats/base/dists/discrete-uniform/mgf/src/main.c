@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/exp.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -39,7 +40,7 @@ double stdlib_base_dists_discrete_uniform_mgf( const double t, const int32_t a, 
 		stdlib_base_is_nan( t ) ||
 		a > b
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( t == 0.0 ) {
 		return 1.0;
