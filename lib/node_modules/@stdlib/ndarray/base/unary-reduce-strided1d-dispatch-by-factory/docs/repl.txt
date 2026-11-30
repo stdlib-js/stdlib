@@ -53,7 +53,7 @@
     --------
     > var dt = [ 'float64', 'float32', 'generic' ];
     > var p = { 'output': 'same', 'casting': 'none' };
-    > var t = { 'default': {{alias:@stdlib/stats/base/ndarray/max}} };
+    > var t = { 'default': {{alias:@stdlib/stats/base/ndarray/max-by}} };
     > var f = {{alias}}( t, [ dt ], dt, p );
 
 
@@ -100,7 +100,7 @@ fcn( x[, ...args][, options], clbk[, thisArg] )
     --------
     > var dts = [ 'float64', 'float32', 'generic' ];
     > var p = { 'output': 'same', 'casting': 'none' };
-    > var t = { 'default': {{alias:@stdlib/stats/base/ndarray/max}} };
+    > var t = { 'default': {{alias:@stdlib/stats/base/ndarray/max-by}} };
     > var f = {{alias}}( t, [ dts ], dts, p );
     > var buf = [ -1.0, 2.0, -3.0, -4.0 ];
     > var dt = 'generic';
@@ -110,9 +110,8 @@ fcn( x[, ...args][, options], clbk[, thisArg] )
     > var ord = 'row-major';
     > var x = new {{alias:@stdlib/ndarray/ctor}}( dt, buf, sh, sx, ox, ord );
     > function clbk( v ) { return v * 2.0; };
-    > var y = f( x, clbk );
-    > var v = y.get()
-    4.0
+    > var y = f( x, clbk )
+    <ndarray>[ 4.0 ]
 
 
 fcn.assign( x[, ...args], out[, options], clbk[, thisArg] )
@@ -153,7 +152,7 @@ fcn.assign( x[, ...args], out[, options], clbk[, thisArg] )
     --------
     > var dts = [ 'float64', 'float32', 'generic' ];
     > var p = { 'output': 'same', 'casting': 'none' };
-    > var t = { 'default': {{alias:@stdlib/stats/base/ndarray/max}} };
+    > var t = { 'default': {{alias:@stdlib/stats/base/ndarray/max-by}} };
     > var f = {{alias}}( t, [ dts ], dts, p );
     > var buf = [ -1.0, 2.0, -3.0, -4.0 ];
     > var dt = 'generic';
@@ -165,11 +164,9 @@ fcn.assign( x[, ...args], out[, options], clbk[, thisArg] )
     > var out = {{alias:@stdlib/ndarray/zeros}}( [], { 'dtype': dt } );
     > function clbk( v ) { return v * 2.0; };
     > var y = f.assign( x, out, clbk )
-    <ndarray>
+    <ndarray>[ 4.0 ]
     > var bool = ( out === y )
     true
-    > var v = out.get()
-    4.0
 
     See Also
     --------
