@@ -1253,17 +1253,12 @@ interface Namespace {
 	*
 	* @example
 	* var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 	*
 	* var x = new Float64Vector( [ -2.0, 1.0, 3.0, -5.0 ] );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'float64'
-	* });
-	*
-	* var beta = scalar2ndarray( 3.0, {
-	*     'dtype': 'float64'
-	* });
+	* var alpha = new Float64Tensor0D( 5.0 );
+	* var beta = new Float64Tensor0D( 3.0 );
 	*
 	* var out = ns.daxpb( [ x, alpha, beta ] );
 	* // returns <ndarray>[ -7.0, 8.0, 18.0, -22.0 ]
@@ -3198,14 +3193,12 @@ interface Namespace {
 	*
 	* @example
 	* var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 	*
 	* var x = new Float64Vector( [ -2.0, 1.0, 3.0, -5.0 ] );
 	* var w = new Float64Vector( [ 0.0, 0.0, 0.0, 0.0 ] );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'float64'
-	* });
+	* var alpha = new Float64Tensor0D( 5.0 );
 	*
 	* var out = ns.dwax( [ x, w, alpha ] );
 	* // returns <ndarray>[ -10.0, 5.0, 15.0, -25.0 ]
@@ -6265,17 +6258,12 @@ interface Namespace {
 	*
 	* @example
 	* var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
 	*
 	* var x = new Float32Vector( [ -2.0, 1.0, 3.0, -5.0 ] );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'float32'
-	* });
-	*
-	* var beta = scalar2ndarray( 3.0, {
-	*     'dtype': 'float32'
-	* });
+	* var alpha = new Float32Tensor0D( 5.0 );
+	* var beta = new Float32Tensor0D( 3.0 );
 	*
 	* var out = ns.saxpb( [ x, alpha, beta ] );
 	* // returns <ndarray>[ -7.0, 8.0, 18.0, -22.0 ]
