@@ -18,6 +18,7 @@
 
 #include "stdlib/math/base/special/heavisidef.h"
 #include "stdlib/math/base/assert/is_nanf.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Evaluates the Heaviside function for a single-precision floating-point number.
@@ -32,7 +33,7 @@
 */
 float stdlib_base_heavisidef( const float x, const enum STDLIB_BASE_HEAVISIDEF_CONTINUITY continuity ) {
 	if ( stdlib_base_is_nanf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( x > 0.0f ) {
 		return 1.0f;
@@ -47,9 +48,9 @@ float stdlib_base_heavisidef( const float x, const enum STDLIB_BASE_HEAVISIDEF_C
 			case STDLIB_BASE_HEAVISIDEF_CONTINUITY_RIGHT_CONTINUOUS:
 				return 1.0f;
 			case STDLIB_BASE_HEAVISIDEF_CONTINUITY_DISCONTINUOUS:
-				return 0.0f / 0.0f; // NaN
+				return STDLIB_CONSTANT_FLOAT32_NAN;
 			default:
-				return 0.0f / 0.0f; // NaN
+				return STDLIB_CONSTANT_FLOAT32_NAN;
 		}
 	}
 	return 0.0f;
