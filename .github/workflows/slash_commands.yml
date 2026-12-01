@@ -47,7 +47,7 @@ jobs:
       - name: 'Add in-progress label'
         if: github.event.issue.pull_request
         # Pin action to full length commit SHA
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.STDLIB_BOT_PAT_REPO_WRITE }}
           script: |
@@ -60,7 +60,7 @@ jobs:
 
       # Add initial reaction to comment with slash command:
       - name: 'Add initial reaction'
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.STDLIB_BOT_PAT_REPO_WRITE }}
           script: |
@@ -297,7 +297,7 @@ jobs:
       # Create a comment on the pull request informing the user of available slash commands:
       - name: 'Create a comment on the pull request informing the user of available slash commands'
         # Pin action to full length commit SHA
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@v5.0.0
         with:
           # Specify the issue or pull request number:
           issue-number: ${{ github.event.issue.number }}
@@ -341,7 +341,7 @@ jobs:
       - name: 'Notify of command failure'
         if: |
           contains(needs.*.result, 'failure')
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.STDLIB_BOT_PAT_REPO_WRITE }}
           script: |
@@ -360,7 +360,7 @@ jobs:
         # Run the step regardless of the outcome of previous steps:
         if: always()
         # Pin action to full length commit SHA
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.STDLIB_BOT_PAT_REPO_WRITE }}
           script: |
