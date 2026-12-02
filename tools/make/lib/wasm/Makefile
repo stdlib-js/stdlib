@@ -42,14 +42,19 @@ compile_wasm_bin := $(TOOLS_DIR)/scripts/compile_wasm
 # -   If unable to compile WebAssembly artifacts, the recipe prints an error message and tries compiling WebAssembly artifacts for the next package.
 #
 # @param {string} [PKGS_WASM_PATTERN] - package pattern (e.g., `blas/base/daxpy-wasm`)
+# @param {string} [SIMD] - SIMD library (e.g., `highway`)
+# @param {string} [SIMD_DIR] - path to a SIMD library directory
 #
 # @example
 # make wasm
 #
 # @example
 # make wasm PKGS_WASM_PATTERN="blas/base/daxpy-wasm"
+#
+# @example
+# make wasm PKGS_WASM_PATTERN="stats/strided/wasm/simd/dmeanpw" SIMD=highway
 #/
-wasm: validate-wasm-simd-backend $(NODE_MODULES)
+wasm: $(NODE_MODULES)
 	$(QUIET) $(MAKE) LIST_PKGS_WASM_FLAGS=$(pkgs_wasm_list_wasm_flags) -f $(this_file) list-pkgs-wasm | while read -r pkg; do \
 		if echo "$$pkg" | grep -v '^\/.*\|^[a-zA-Z]:.*' >/dev/null; then \
 			continue; \
@@ -66,27 +71,13 @@ wasm: validate-wasm-simd-backend $(NODE_MODULES)
 		WASM2WAT="$(DEPS_WABT_WASM2WAT)" \
 		WASM2JS="$(DEPS_EMSDK_EMSCRIPTEN_WASM2JS)" \
 		SIMD="$(SIMD)" \
-		DEPS_HIGHWAY_INCLUDE="$(DEPS_HIGHWAY_INCLUDE)" \
+		SIMD_DIR="$(SIMD_DIR)" \
+		DEPS_HIGHWAY_BUILD_OUT="$(DEPS_HIGHWAY_BUILD_OUT)" \
 		"${compile_wasm_bin}" $$pkg \
 		|| { echo "Error: failed to compile WebAssembly: $$pkg"; exit 0; } \
 	done
 
 .PHONY: wasm
-
-#/
-# Validates the SIMD backend used to build WebAssembly artifacts.
-#
-# @private
-#/
-validate-wasm-simd-backend:
-ifneq ($(strip $(SIMD)),)
-ifneq ($(strip $(SIMD)),highway)
-	$(QUIET) echo 'Error: unsupported SIMD backend.' >&2
-	$(QUIET) exit 1
-endif
-endif
-
-.PHONY: validate-wasm-simd-backend
 
 #/
 # Removes all compiled and generated WebAssembly files.

@@ -57,13 +57,14 @@ $ make wasm
 The command supports the following environment variables:
 
 -   **PKGS_WASM_PATTERN**: package pattern; e.g., `blas/base/daxpy-wasm`.
--   **SIMD**: optional SIMD backend for supported packages; `highway` or empty (default).
-
-Highway builds require WebAssembly SIMD support and do not automatically fall back to a scalar module. Clean the affected package before rebuilding with different compiler flags.
-
-The build script selects backend-specific source files from library manifests using the `simd` option. Supporting package Makefiles define the compiler flags required by the selected backend.
+-   **SIMD**: optional SIMD library for SIMD-enabled WebAssembly packages; e.g., `highway` (defaults to the `simd` option declared in a package's `manifest.json`).
+-   **SIMD_DIR**: optional path to a SIMD library directory (defaults to `DEPS_HIGHWAY_BUILD_OUT` when using `highway` and that directory exists).
 
 If unable to compile WebAssemby artifacts, the command prints an error message and tries compiling WebAssembly artifacts for the next package.
+
+WebAssembly SIMD packages live in dedicated `/wasm/simd/` subnamespaces and declare a default `simd` option in `manifest.json`. The build script passes the `simd` option to library manifests only for WebAssembly packages whose `manifest.json` declares `simd` in `options`, leaving non-SIMD WebAssembly packages unaffected. Rebuilding a Highway-backed WebAssembly SIMD package requires Highway sources to be installed (for example, via `make install-deps-highway` or by setting `SIMD_DIR`).
+
+Clean an affected package before rebuilding with different compiler flags.
 
 #### clean-wasm
 

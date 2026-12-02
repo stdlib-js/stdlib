@@ -40,8 +40,9 @@
 #   SOURCE_FILES    Source file list.
 #   LIBRARIES       Linked libraries (e.g., `-lopenblas -lpthreads`).
 #   LIBPATH         Library paths (e.g., `-L /foo/bar -L /a/b`).
-#   SIMD            SIMD backend. Default: empty.
-#   DEPS_HIGHWAY_INCLUDE  Path to a Highway installation include directory. Default: empty.
+#   SIMD            SIMD library (e.g., `highway`).
+#   SIMD_DIR        Path to a SIMD library directory.
+#   DEPS_HIGHWAY_BUILD_OUT  Fallback path to an installed Highway build directory.
 #
 
 # shellcheck disable=SC2181,SC2153
@@ -112,11 +113,14 @@ libraries="${LIBRARIES}"
 # Define a list of library paths (e.g., `-L /foo/bar -L /beep/boop`):
 libpath="${LIBPATH}"
 
-# Define the SIMD backend:
-simd_backend="${SIMD}"
+# Define the SIMD library:
+simd="${SIMD}"
 
-# Define a path to a Highway installation include directory:
-deps_highway_include="${DEPS_HIGHWAY_INCLUDE}"
+# Define the path to a SIMD library directory:
+simd_dir="${SIMD_DIR}"
+
+# Define the fallback path to an installed Highway build directory:
+deps_highway_build_out="${DEPS_HIGHWAY_BUILD_OUT}"
 
 
 # FUNCTIONS #
@@ -135,19 +139,6 @@ cleanup() {
 	echo '' >&2
 }
 
-# Validates the SIMD backend.
-validate_simd_backend() {
-	case "${simd_backend}" in
-		''|'highway')
-			return 0
-			;;
-		*)
-			echo "ERROR: unsupported SIMD backend: ${simd_backend}." >&2
-			return 1
-			;;
-	esac
-}
-
 # Prints a success message.
 print_success() {
 	echo 'Success!' >&2
@@ -160,6 +151,59 @@ usage() {
 	echo '' >&2
 }
 
+# Resolves the `simd` option declared in a package manifest.
+#
+# Prints `__NONE__` when `manifest.json` does not declare `options.simd`.
+#
+# $1 - package directory
+resolve_manifest_simd() {
+	local val
+	local script
+
+	# Generate the script for checking whether the package manifest declares the `simd` option:
+	script='"'"var path = require('path'); var conf = require(path.join('$1','manifest.json')); if (conf && conf.options && Object.prototype.hasOwnProperty.call(conf.options, 'simd')) { console.log(String(conf.options.simd)); } else { console.log('__NONE__'); }"'"'
+
+	# Check manifest options:
+	val=$(eval NODE_PATH="${node_path}" "${node_cmd}" -e "${script}")
+	if [[ "$?" -ne 0 ]]; then
+		return 1
+	fi
+	echo "${val}"
+	return 0
+}
+
+# Checks whether a package manifest supports the requested `simd` option.
+#
+# $1 - package directory
+# $2 - SIMD library name
+validate_manifest_simd() {
+	local ok
+	local script
+
+	# Generate the script for checking whether a matching `wasm` configuration exists for the requested `simd` value:
+	script='"'"var path = require('path'); var conf = require(path.join('$1','manifest.json')); var confs = (conf && Array.isArray(conf.confs)) ? conf.confs : []; var found = false; for (var i = 0; i < confs.length; i++) { if (confs[i] && (confs[i].wasm === undefined || confs[i].wasm === true) && confs[i].simd === '$2') { found = true; break; } } console.log(found ? '1' : '0');"'"'
+
+	# Validate against manifest configurations:
+	ok=$(eval NODE_PATH="${node_path}" "${node_cmd}" -e "${script}")
+	if [[ "$?" -ne 0 ]]; then
+		return 1
+	fi
+	if [[ "${ok}" != '1' ]]; then
+		echo "ERROR: unsupported SIMD library for package: $2" >&2
+		return 1
+	fi
+	return 0
+}
+
+# Builds library manifest condition options.
+manifest_opts() {
+	if [[ -n "${simd}" ]]; then
+		echo "{'wasm':true,'os':'','simd':'${simd}'}"
+	else
+		echo "{'wasm':true,'os':''}"
+	fi
+}
+
 # Resolves external `include` directories.
 #
 # $1 - package directory
@@ -168,7 +212,7 @@ resolve_includes() {
 	local script
 	local opts
 
-	opts="{'wasm':true,'os':'','simd':'${simd_backend}'}"
+	opts=$(manifest_opts)
 
 	# Generate the script for resolving external include directories:
 	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).include; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); if (p.indexOf('$1') === 0) {continue;}; str += '-I '+p+' ';}; console.log(str.substring(0, str.length-1));"'"'
@@ -187,7 +231,7 @@ resolve_source_files() {
 	local script
 	local opts
 
-	opts="{'wasm':true,'os':'','simd':'${simd_backend}'}"
+	opts=$(manifest_opts)
 
 	# Generate the script for resolving external source files:
 	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).src; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); if (p.indexOf('$1') === 0) {continue;}; str += p+' ';}; console.log(str.substring(0, str.length-1));"'"'
@@ -206,7 +250,7 @@ resolve_libraries() {
 	local script
 	local opts
 
-	opts="{'wasm':true,'os':'','simd':'${simd_backend}'}"
+	opts=$(manifest_opts)
 
 	# Generate the script for resolving libraries:
 	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).libraries; var str = ''; for (var i = 0; i < arr.length; i++){str += arr[i]+' ';}; console.log(str.substring(0, str.length-1));"'"'
@@ -225,7 +269,7 @@ resolve_libpaths() {
 	local script
 	local opts
 
-	opts="{'wasm':true,'os':'','simd':'${simd_backend}'}"
+	opts=$(manifest_opts)
 
 	# Generate the script for resolving library paths:
 	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).libpath; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); str += '-L '+p+' ';}; console.log(str.substring(0, str.length-1));"'"'
@@ -240,7 +284,7 @@ resolve_libpaths() {
 #
 # $1 - source directory
 compile() {
-	cd "$1" && CLANG_COMPILER="${clang_compiler}" CLANG_SYSROOT="${clang_sysroot}" EMCC_COMPILER="${emcc_compiler}" EMXX_COMPILER="${emxx_compiler}" WASM2WAT="${wasm_to_wat}" WASM2JS="${wasm_to_js}" INCLUDE="${include}" SOURCE_FILES="${source_files}" LIBRARIES="${libraries}" LIBPATH="${libpath}" SIMD="${simd_backend}" DEPS_HIGHWAY_INCLUDE="${deps_highway_include}" make wasm 2>&1
+	cd "$1" && CLANG_COMPILER="${clang_compiler}" CLANG_SYSROOT="${clang_sysroot}" EMCC_COMPILER="${emcc_compiler}" EMXX_COMPILER="${emxx_compiler}" WASM2WAT="${wasm_to_wat}" WASM2JS="${wasm_to_js}" INCLUDE="${include}" SOURCE_FILES="${source_files}" LIBRARIES="${libraries}" LIBPATH="${libpath}" SIMD="${simd}" SIMD_DIR="${simd_dir}" make wasm 2>&1
 	if [[ "$?" -ne 0 ]]; then
 		echo 'Error when attempting to compile WebAssembly.' >&2
 		return 1
@@ -255,10 +299,28 @@ compile() {
 # Main execution sequence.
 main() {
 	local src_dir="${pkg_path}/${src_folder}"
+	local manifest_simd
 
-	validate_simd_backend
+	manifest_simd=$(resolve_manifest_simd "${pkg_path}")
 	if [[ "$?" -ne 0 ]]; then
 		on_error 1
+	fi
+	if [[ "${manifest_simd}" == '__NONE__' ]]; then
+		simd=''
+		simd_dir=''
+	else
+		if [[ -z "${simd}" && -n "${manifest_simd}" ]]; then
+			simd="${manifest_simd}"
+		fi
+		if [[ -n "${simd}" ]]; then
+			validate_manifest_simd "${pkg_path}" "${simd}"
+			if [[ "$?" -ne 0 ]]; then
+				on_error 1
+			fi
+		fi
+		if [[ "${simd}" == 'highway' && -z "${simd_dir}" && -n "${deps_highway_build_out}" && -d "${deps_highway_build_out}" ]]; then
+			simd_dir="${deps_highway_build_out}"
+		fi
 	fi
 	if [[ -z "${include}" ]]; then
 		echo 'Resolving external include directories...' >&2
