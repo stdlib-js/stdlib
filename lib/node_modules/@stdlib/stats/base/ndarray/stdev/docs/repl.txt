@@ -38,8 +38,7 @@
     > var x = {{alias:@stdlib/ndarray/vector/ctor}}( [ 1.0, -2.0, 2.0 ], 'generic' );
 
     // Create the correction ndarray:
-    > var opts = { 'dtype': 'generic' };
-    > var correction = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var correction = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 1.0 );
 
     // Compute the standard deviation:
     > {{alias}}( [ x, correction ] )
