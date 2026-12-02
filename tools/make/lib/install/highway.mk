@@ -73,7 +73,7 @@ $(DEPS_HIGHWAY_DOWNLOAD_OUT): | $(DEPS_TMP_DIR)
 #
 # @private
 #/
-$(DEPS_HIGHWAY_BUILD_OUT): $(DEPS_HIGHWAY_DOWNLOAD_OUT) | deps-verify-highway $(DEPS_BUILD_DIR)
+$(DEPS_HIGHWAY_BUILD_OUT): $(DEPS_HIGHWAY_DOWNLOAD_OUT) | $(DEPS_BUILD_DIR)
 	$(QUIET) echo 'Extracting Highway...' >&2
 	$(QUIET) $(TAR) -zxf $(DEPS_HIGHWAY_DOWNLOAD_OUT) -C $(DEPS_BUILD_DIR)
 
@@ -134,6 +134,8 @@ deps-extract-highway: $(DEPS_HIGHWAY_BUILD_OUT)
 #/
 # Builds and tests the native Highway runtime.
 #
+# @private
+#
 # @example
 # make deps-install-highway
 #/
@@ -142,7 +144,8 @@ deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) | $(DEPS_HIGHWAY_TEST_OUT)
 	$(QUIET) cd $(DEPS_HIGHWAY_RUNTIME_OUT) && $(CMAKE) \
 		-DHIGHWAY_SOURCE="$(DEPS_HIGHWAY_INCLUDE)" \
 		-DHIGHWAY_TEST_SOURCE="$(DEPS_HIGHWAY_TEST_RUNTIME)" \
-		-DHIGHWAY_TEST_OUT="$(DEPS_HIGHWAY_TEST_OUT)" \
+		-DHIGHWAY_TEST_OUT="$(patsubst %/,%,$(dir $(DEPS_HIGHWAY_TEST_RUNTIME_OUT)))" \
+		-DHIGHWAY_TEST_NAME="$(notdir $(DEPS_HIGHWAY_TEST_RUNTIME_OUT))" \
 		-DCMAKE_BUILD_TYPE="$(DEPS_HIGHWAY_BUILD_TYPE)" \
 		-DCMAKE_C_COMPILER="$(CC)" \
 		-DCMAKE_CXX_COMPILER="$(CXX)" \

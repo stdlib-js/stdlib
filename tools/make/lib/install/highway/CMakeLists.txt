@@ -41,7 +41,12 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "$<1:${HIGHWAY_SOURCE}>")
 add_subdirectory("${HIGHWAY_SOURCE}" highway)
 add_executable(stdlib_highway_test "${HIGHWAY_TEST_SOURCE}")
 target_link_libraries(stdlib_highway_test PRIVATE hwy)
+if(NOT HIGHWAY_TEST_NAME)
+    set(HIGHWAY_TEST_NAME "test_runtime")
+endif()
+# Write the test executable directly to HIGHWAY_TEST_OUT without per-configuration subdirectories on multi-config generators:
 set_target_properties(stdlib_highway_test PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${HIGHWAY_TEST_OUT}")
+    OUTPUT_NAME "${HIGHWAY_TEST_NAME}"
+    RUNTIME_OUTPUT_DIRECTORY "$<1:${HIGHWAY_TEST_OUT}>")
 enable_testing()
 add_test(NAME highway_runtime COMMAND stdlib_highway_test)

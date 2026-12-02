@@ -440,29 +440,8 @@ $ make clean-deps-emscripten-tests
 
 Installs [Highway][highway].
 
-This optional installation downloads the source distribution, builds the native runtime, and runs installation tests. It requires CMake 3.10 or newer and a C++17-capable compiler; `install-deps-dev` does not install Highway.
-
 ```bash
 $ make install-deps-highway
-```
-
-#### deps-install-highway
-
-Builds Highway's `hwy` target as a static library and tests runtime linkage. Highway's test suite, examples, and contrib libraries are not built.
-
-```bash
-$ make deps-install-highway
-```
-
-The static library is written to the Highway source directory (by default, `DEPS_HIGHWAY_BUILD_OUT`), next to the headers, so that the directory can be used for both includes and linking. The CMake build directory defaults to `DEPS_HIGHWAY_BUILD_OUT/build` and can be overridden with `DEPS_HIGHWAY_RUNTIME_OUT`.
-
-To pass flags to the Highway build, set `DEPS_HIGHWAY_CFLAGS`, `DEPS_HIGHWAY_CXXFLAGS`, and `DEPS_HIGHWAY_LDFLAGS`. `DEPS_HIGHWAY_BUILD_TYPE` accepts `Release` (the default) or `Debug`.
-
-Install Highway before compiling add-ons which use it:
-
-```bash
-$ make install-deps-highway
-$ make install-node-addons SIMD=highway
 ```
 
 #### clean-deps-highway
