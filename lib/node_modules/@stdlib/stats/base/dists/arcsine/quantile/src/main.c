@@ -17,10 +17,11 @@
 */
 
 #include "stdlib/stats/base/dists/arcsine/quantile.h"
+#include "stdlib/constants/float64/half_pi.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
 #include "stdlib/math/base/special/sin.h"
-#include "stdlib/constants/float64/half_pi.h"
 
 /**
 * Evaluates the quantile function for an arcsine distribution with minimum support `a` and maximum support `b` at a probability `p`.
@@ -40,10 +41,10 @@ double stdlib_base_dists_arcsine_quantile( const double p, const double a, const
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( stdlib_base_is_nan( p ) || p < 0.0 || p > 1.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return a + ( stdlib_base_pow( stdlib_base_sin( STDLIB_CONSTANT_FLOAT64_HALF_PI*p ), 2.0 ) * ( b-a ) );
 }
