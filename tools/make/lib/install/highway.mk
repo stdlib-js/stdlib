@@ -18,6 +18,9 @@
 
 # VARIABLES #
 
+# Define the path to an executable for checking CMake:
+DEPS_CHECK_CMAKE ?= $(TOOLS_DIR)/scripts/check_cmake
+
 # Define the download URL:
 DEPS_HIGHWAY_URL ?= https://codeload.github.com/google/highway/tar.gz/refs/tags/$(DEPS_HIGHWAY_VERSION)
 
@@ -91,7 +94,7 @@ $(DEPS_HIGHWAY_TEST_OUT):
 # @private
 #/
 $(DEPS_HIGHWAY_TEST_INSTALL_OUT): $(DEPS_HIGHWAY_BUILD_OUT) $(DEPS_HIGHWAY_TEST_OUT)
-	$(QUIET) $(CXX) -std=c++17 -I $(DEPS_HIGHWAY_INCLUDE) $(DEPS_HIGHWAY_TEST_INSTALL) -o $(DEPS_HIGHWAY_TEST_INSTALL_OUT)
+	$(QUIET) $(CXX) -std=c++17 -I $(DEPS_HIGHWAY_BUILD_OUT) $(DEPS_HIGHWAY_TEST_INSTALL) -o $(DEPS_HIGHWAY_TEST_INSTALL_OUT)
 
 #/
 # Downloads a Highway distribution.
@@ -132,6 +135,19 @@ deps-extract-highway: $(DEPS_HIGHWAY_BUILD_OUT)
 .PHONY: deps-extract-highway
 
 #/
+# Checks a host system for Highway installation prerequisites.
+#
+# @private
+#
+# @example
+# make deps-prerequisites-highway
+#/
+deps-prerequisites-highway:
+	$(QUIET) $(DEPS_CHECK_CMAKE)
+
+.PHONY: deps-prerequisites-highway
+
+#/
 # Builds and tests the native Highway runtime.
 #
 # @private
@@ -139,10 +155,10 @@ deps-extract-highway: $(DEPS_HIGHWAY_BUILD_OUT)
 # @example
 # make deps-install-highway
 #/
-deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) | $(DEPS_HIGHWAY_TEST_OUT)
+deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) deps-prerequisites-highway | $(DEPS_HIGHWAY_TEST_OUT)
 	$(QUIET) $(MKDIR_RECURSIVE) $(DEPS_HIGHWAY_RUNTIME_OUT)
 	$(QUIET) cd $(DEPS_HIGHWAY_RUNTIME_OUT) && $(CMAKE) \
-		-DHIGHWAY_SOURCE="$(DEPS_HIGHWAY_INCLUDE)" \
+		-DHIGHWAY_SOURCE="$(DEPS_HIGHWAY_BUILD_OUT)" \
 		-DHIGHWAY_TEST_SOURCE="$(DEPS_HIGHWAY_TEST_RUNTIME)" \
 		-DHIGHWAY_TEST_OUT="$(patsubst %/,%,$(dir $(DEPS_HIGHWAY_TEST_RUNTIME_OUT)))" \
 		-DHIGHWAY_TEST_NAME="$(notdir $(DEPS_HIGHWAY_TEST_RUNTIME_OUT))" \
