@@ -42,13 +42,11 @@ Computes the forward discrete Fourier transform (DFT) of a real-valued one-dimen
 
 ```javascript
 var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var rffti = require( '@stdlib/fft/base/fftpack/ndarray/float32/rffti' );
 
 var N = 4;
-var len = scalar2ndarray( N, {
-    'dtype': 'int32'
-});
+var len = new Int32Tensor0D( N );
 
 var w = new Float32Vector( ( 2*N ) + 34 );
 rffti( [ w, len ] );
@@ -104,7 +102,7 @@ The function has the following parameters:
 <!-- eslint no-undef: "error" -->
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
@@ -118,9 +116,7 @@ var r = discreteUniform( [ N ], -10, 10, {
 var w = zeros( [ ( 2*N ) + 34 ], {
     'dtype': 'float32'
 });
-var len = scalar2ndarray( N, {
-    'dtype': 'int32'
-});
+var len = new Int32Tensor0D( N );
 
 console.log( ndarray2array( r ) );
 
