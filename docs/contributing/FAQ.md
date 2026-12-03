@@ -435,7 +435,7 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 
 [javascript-len-ref]: https://github.com/stdlib-js/stdlib/blob/78e0cfd8b6c0429a443b07fd39fa9dd53bf44d23/lib/node_modules/%40stdlib/lapack/base/dgttrf/lib/base.js#L111
 
-[javascript-params-ref]: https://github.com/stdlib-js/stdlib/blob/78e0cfd8b6c0429a443b07fd39fa9dd53bf44d23/lib/node_modules/%40stdlib/lapack/base/dgttrf/lib/base.js#L75
+[javascript-params-ref]: https://github.com/stdlib-js/stdlib/blob/develop/lib/node_modules/%40stdlib/lapack/base/dgttrf/lib/base.js#L75
 
 </section>
 
