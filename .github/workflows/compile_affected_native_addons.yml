@@ -1,0 +1,283 @@
+#/
+# @license Apache-2.0
+#
+# Copyright (c) 2026 The Stdlib Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#/
+
+# Workflow name:
+name: compile_affected_native_addons
+
+# Workflow triggers:
+on:
+  push:
+    paths:
+      # List paths for which changes should trigger this workflow:
+      - 'lib/**/include/**'
+      - 'lib/**/src/**'
+      - 'lib/**/*.gyp'
+      - 'lib/**/*.gypi'
+      - 'lib/**/manifest.json'
+      - 'lib/**/lib/native.js'
+      - 'lib/**/lib/*.native.js'
+      - 'lib/node_modules/@stdlib/utils/library-manifest/lib/**'
+      - '.github/workflows/compile_affected_native_addons.yml'
+      - '.github/workflows/scripts/compile_affected_native_addons/**'
+
+      # List paths for which changes should *not* trigger this workflow:
+      - '!lib/**/_tools/**'
+      - '!lib/**/benchmark/**'
+      - '!lib/**/docs/**'
+      - '!lib/**/examples/**'
+      - '!lib/**/test/**'
+      - '!lib/**/wasm/**'
+      - '!lib/**/*.md'
+
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      # List paths for which changes should trigger this workflow:
+      - 'lib/**/include/**'
+      - 'lib/**/src/**'
+      - 'lib/**/*.gyp'
+      - 'lib/**/*.gypi'
+      - 'lib/**/manifest.json'
+      - 'lib/**/lib/native.js'
+      - 'lib/**/lib/*.native.js'
+      - 'lib/node_modules/@stdlib/utils/library-manifest/lib/**'
+      - '.github/workflows/compile_affected_native_addons.yml'
+      - '.github/workflows/scripts/compile_affected_native_addons/**'
+
+      # List paths for which changes should *not* trigger this workflow:
+      - '!lib/**/_tools/**'
+      - '!lib/**/benchmark/**'
+      - '!lib/**/docs/**'
+      - '!lib/**/examples/**'
+      - '!lib/**/test/**'
+      - '!lib/**/wasm/**'
+      - '!lib/**/*.md'
+
+  workflow_dispatch:
+    inputs:
+      directories:
+        description: 'List of changed package directories or file paths for which to compile affected native add-ons (space separated):'
+
+# Workflow concurrency group:
+concurrency:
+  # Specify a group name (use PR number to deduplicate PR runs and run ID so push runs are never dropped):
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+
+  # Cancel superseded runs for pull requests only:
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Global permissions:
+permissions:
+  # Allow read-only access to the repository contents:
+  contents: read
+
+# Workflow jobs:
+jobs:
+
+  # Define a fast pre-resolution job to determine affected native add-ons and shard count before installing dependencies and compilers...
+  resolve:
+
+    # Define a display name:
+    name: 'Resolve affected native add-ons'
+
+    # Only run this job if a pull request does not have a "ci: Skip" label:
+    if: "${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.labels.*.name, 'ci: Skip') }}"
+
+    # Define the type of virtual host machine:
+    runs-on: ubuntu-latest
+
+    # Expose resolution counts and shard matrix to downstream compile jobs:
+    outputs:
+      count: ${{ steps.affected-addons.outputs.count }}
+      shard_total: ${{ steps.affected-addons.outputs.shard_total }}
+      shards: ${{ steps.affected-addons.outputs.shards }}
+
+    # Define the sequence of job steps...
+    steps:
+      # Checkout the repository:
+      - name: 'Checkout repository'
+        # Pin action to full length commit SHA
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # Specify whether to remove untracked files before checking out the repository:
+          clean: true
+
+          # Limit clone depth to the last 50 commits:
+          fetch-depth: 50
+
+          # Specify whether to download Git-LFS files:
+          lfs: false
+
+          # Avoid storing GitHub token in local Git configuration:
+          persist-credentials: false
+        timeout-minutes: 10
+
+      # Install Node.js:
+      - name: 'Install Node.js'
+        # Pin action to full length commit SHA
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '20' # 'lts/*'
+        timeout-minutes: 5
+
+      # Resolve affected native add-ons and compute shard count:
+      - name: 'Resolve affected native add-ons'
+        id: affected-addons
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+          DIRECTORIES: ${{ github.event.inputs.directories }}
+          SHARD_SIZE: '150'
+          MAX_SHARDS: '10'
+        run: |
+          set -euo pipefail
+          addons_file="${RUNNER_TEMP}/affected_addons.txt"
+          (. "${GITHUB_WORKSPACE}/.github/workflows/scripts/compile_affected_native_addons/run" --resolve-ci) > "${addons_file}"
+          count=$(wc -l < "${addons_file}" | tr -d ' ')
+          if [ "${count}" -eq 0 ]; then
+            shard_total=1
+          else
+            shard_total=$(( (count + SHARD_SIZE - 1) / SHARD_SIZE ))
+            if [ "${shard_total}" -gt "${MAX_SHARDS}" ]; then
+              shard_total="${MAX_SHARDS}"
+            fi
+          fi
+          shards=$(node -e 'var n = Number(process.argv[1]); var a = []; for (var i = 1; i <= n; i++) a.push(i); process.stdout.write(JSON.stringify(a));' "${shard_total}")
+          echo "Found ${count} affected native add-on(s) across ${shard_total} shard(s)."
+          echo "count=${count}" >> "${GITHUB_OUTPUT}"
+          echo "shard_total=${shard_total}" >> "${GITHUB_OUTPUT}"
+          echo "shards=${shards}" >> "${GITHUB_OUTPUT}"
+        timeout-minutes: 5
+
+  # Define a sharded job for compiling and loading native add-ons affected by changes on Linux...
+  linux:
+
+    # Define a display name:
+    name: 'Compile affected native add-ons (Linux, shard ${{ matrix.shard }}/${{ needs.resolve.outputs.shard_total }})'
+
+    # Run only after resolution succeeds with at least one affected add-on:
+    needs: resolve
+    if: "${{ needs.resolve.result == 'success' && needs.resolve.outputs.count != '0' }}"
+
+    # Define the type of virtual host machine:
+    runs-on: ubuntu-latest
+
+    # Shard large fan-out PRs across independent runners so each shard stays well within the 60-minute step budget:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.resolve.outputs.shards || '[1]') }}
+
+    # Define the sequence of job steps...
+    steps:
+      # Checkout the repository:
+      - name: 'Checkout repository'
+        # Pin action to full length commit SHA
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # Specify whether to remove untracked files before checking out the repository:
+          clean: true
+
+          # Limit clone depth to the last 50 commits:
+          fetch-depth: 50
+
+          # Specify whether to download Git-LFS files:
+          lfs: false
+
+          # Avoid storing GitHub token in local Git configuration:
+          persist-credentials: false
+        timeout-minutes: 10
+
+      # Install Node.js:
+      - name: 'Install Node.js'
+        # Pin action to full length commit SHA
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '20' # 'lts/*'
+        timeout-minutes: 5
+
+      # Cache dependencies:
+      - name: 'Cache dependencies'
+        # Pin action to full length commit SHA
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        id: cache
+        with:
+          path: |
+            ${{ github.workspace }}/node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      # Install dependencies (accounting for possible network failures, etc, when installing node module dependencies):
+      - name: 'Install dependencies'
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          make install-node-modules || make install-node-modules || make install-node-modules
+        timeout-minutes: 15
+
+      # Install compilers (C, C++, and Fortran for BLAS/LAPACK add-ons):
+      - name: 'Install compilers'
+        run: |
+          sudo -E apt-add-repository -y "ppa:ubuntu-toolchain-r/test"
+          sudo -E apt-get update -q
+          sudo -E apt-get -yq --no-install-suggests --no-install-recommends --allow-downgrades --allow-remove-essential --allow-change-held-packages install binutils gcc-14 g++-14 gfortran-14 python3-setuptools
+          mkdir -p "$HOME/bin"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          ln -sf /usr/bin/gcc-14 "$HOME/bin/cc"
+          ln -sf /usr/bin/gcc-14 "$HOME/bin/gcc"
+          ln -sf /usr/bin/g++-14 "$HOME/bin/c++"
+          ln -sf /usr/bin/g++-14 "$HOME/bin/g++"
+          ln -sf /usr/bin/gfortran-14 "$HOME/bin/gfortran"
+        timeout-minutes: 10
+
+      # Print toolchain versions:
+      - name: 'Print toolchain versions'
+        run: |
+          node --version
+          gcc --version | head -n 1
+          g++ --version | head -n 1
+          gfortran --version | head -n 1
+        timeout-minutes: 2
+
+      # Compile and verify affected native add-ons assigned to this shard:
+      - name: 'Compile and verify affected native add-ons'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+          DIRECTORIES: ${{ github.event.inputs.directories }}
+          EXPECTED_COUNT: ${{ needs.resolve.outputs.count }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: ${{ needs.resolve.outputs.shard_total }}
+          CC: gcc
+          CXX: g++
+          FC: gfortran
+        run: |
+          set -euo pipefail
+          addons_file="${RUNNER_TEMP}/affected_addons.txt"
+          (. "${GITHUB_WORKSPACE}/.github/workflows/scripts/compile_affected_native_addons/run" --resolve-ci) > "${addons_file}"
+          ADDONS_FILE="${addons_file}" . "${GITHUB_WORKSPACE}/.github/workflows/scripts/compile_affected_native_addons/run"
+        timeout-minutes: 60

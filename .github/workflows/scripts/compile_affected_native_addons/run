@@ -1,0 +1,637 @@
+#!/usr/bin/env bash
+#
+# @license Apache-2.0
+#
+# Copyright (c) 2026 The Stdlib Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Script to compile affected native add-ons (including transitive C/Fortran
+# `manifest.json` dependents) and verify that each compiled add-on loads
+# without silently falling back to JavaScript.
+#
+# Usage:
+#
+#   . .github/workflows/scripts/compile_affected_native_addons/run [path1 path2 ...]
+#   . .github/workflows/scripts/compile_affected_native_addons/run --resolve <changed_files.txt>
+#   . .github/workflows/scripts/compile_affected_native_addons/run --resolve-ci
+#
+# Environment variables:
+#
+#   ADDONS_FILE    Path to a newline-delimited list of pre-resolved add-on package names.
+#   CLEAN_ADDONS   Set to `0` to keep `src/addon.node` after verification (default: `1`).
+#   DIRECTORIES    Space-separated paths used by `--resolve-ci` for `workflow_dispatch`.
+#   EVENT_NAME     GitHub Actions event name used by `--resolve-ci` (`pull_request`, `push`, `workflow_dispatch`).
+#   EXPECTED_COUNT Expected total resolved add-on count used to guard against cross-shard drift.
+#   FAST_FAIL      Set to `0` to continue compiling remaining add-ons after a failure (default: `1`).
+#   FC             Fortran compiler command (default: `gfortran`).
+#   JOBS           Parallel compile jobs passed to `node-gyp` (default: `max`).
+#   NODE_PATH      Module search path for `node-gyp` and Node.js (default: `<root>/lib/node_modules`).
+#   PR_BASE_SHA    Pull request base commit SHA used by `--resolve-ci`.
+#   PR_HEAD_SHA    Pull request head commit SHA used by `--resolve-ci`.
+#   PUSH_AFTER     Push after commit SHA used by `--resolve-ci`.
+#   PUSH_BEFORE    Push before commit SHA used by `--resolve-ci`.
+#   SHARD_INDEX    1-based shard index to compile (default: `1`).
+#   SHARD_TOTAL    Total number of round-robin shards (default: `1`).
+
+# Ensure that pipelines fail on error and ERR traps propagate into functions:
+set -Eo pipefail
+
+
+# VARIABLES #
+
+# Define a heartbeat interval to prevent CI timeouts during long builds:
+heartbeat_interval='30s'
+
+# Store the heartbeat process id:
+heartbeat_pid=""
+
+# Track temporary directory for clean-up:
+tmp_dir=""
+
+
+# FUNCTIONS #
+
+# Error handler.
+#
+# $1 - error status
+on_error() {
+	local status
+
+	status="${1:-1}"
+	echo 'ERROR: An error was encountered during execution.' >&2
+	cleanup
+	exit "${status}"
+}
+
+# Runs clean-up tasks (idempotent, registered on EXIT and ERR).
+cleanup() {
+	stop_heartbeat
+	if [ -n "${tmp_dir}" ] && [ -d "${tmp_dir}" ]; then
+		rm -rf "${tmp_dir}"
+		tmp_dir=""
+	fi
+}
+
+# Starts a heartbeat.
+#
+# $1 - heartbeat interval
+start_heartbeat() {
+	echo 'Starting heartbeat...' >&2
+	heartbeat "$1" >/dev/null &
+	heartbeat_pid=$!
+	echo "Heartbeat pid: ${heartbeat_pid}" >&2
+}
+
+# Runs an infinite print loop.
+#
+# $1 - heartbeat interval
+heartbeat() {
+	local sleep_pid
+
+	sleep_pid=""
+	trap 'if [ -n "${sleep_pid}" ]; then kill "${sleep_pid}" 2>/dev/null || true; fi; exit 0' TERM INT
+	while true; do
+		echo "$(date) - heartbeat..." >&2
+		sleep "$1" &
+		sleep_pid=$!
+		wait "${sleep_pid}" 2>/dev/null || true
+	done
+}
+
+# Stops the heartbeat print loop.
+stop_heartbeat() {
+	if [ -n "${heartbeat_pid}" ]; then
+		echo 'Stopping heartbeat...' >&2
+		kill "${heartbeat_pid}" 2>/dev/null || true
+		wait "${heartbeat_pid}" 2>/dev/null || true
+		heartbeat_pid=""
+	fi
+}
+
+# Prints a success message.
+print_success() {
+	echo 'Success!' >&2
+}
+
+# Collects changed paths from GitHub Actions event environment variables.
+#
+# $1 - repository root directory
+# $2 - destination file path
+collect_changed_paths() {
+	local ancestor_commit
+	local event_name
+	local root_dir
+	local out_file
+
+	root_dir="$1"
+	out_file="$2"
+	event_name="${EVENT_NAME:-}"
+
+	if [ "${event_name}" = "workflow_dispatch" ]; then
+		printf '%s\n' "${DIRECTORIES:-}" | tr ' ' '\n' > "${out_file}"
+		return 0
+	fi
+	if [ "${event_name}" = "pull_request" ]; then
+		if git -C "${root_dir}" rev-parse --verify -q HEAD^2 >/dev/null 2>&1; then
+			git -C "${root_dir}" diff --no-renames --name-only HEAD^1 HEAD > "${out_file}"
+		else
+			if ! ancestor_commit="$(git -C "${root_dir}" merge-base "${PR_BASE_SHA}" "${PR_HEAD_SHA}" 2>/dev/null)"; then
+				git -C "${root_dir}" fetch --no-tags --depth=50 origin "${PR_BASE_SHA}" "${PR_HEAD_SHA}" || true
+				ancestor_commit="$(git -C "${root_dir}" merge-base "${PR_BASE_SHA}" "${PR_HEAD_SHA}")"
+			fi
+			git -C "${root_dir}" diff --no-renames --name-only "${ancestor_commit}" "${PR_HEAD_SHA}" > "${out_file}"
+		fi
+		return 0
+	fi
+	if [ "${PUSH_BEFORE:-}" = "0000000000000000000000000000000000000000" ] || [ -z "${PUSH_BEFORE:-}" ]; then
+		git -C "${root_dir}" diff --no-renames --name-only HEAD~ "${PUSH_AFTER:-HEAD}" > "${out_file}"
+	else
+		if ! git -C "${root_dir}" cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+			git -C "${root_dir}" fetch --no-tags --depth=1 origin "${PUSH_BEFORE}" 2>/dev/null || true
+		fi
+		if git -C "${root_dir}" cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+			git -C "${root_dir}" diff --no-renames --name-only "${PUSH_BEFORE}" "${PUSH_AFTER:-HEAD}" > "${out_file}"
+		else
+			echo "WARNING: Push base commit ${PUSH_BEFORE} is unreachable; falling back to HEAD~..${PUSH_AFTER:-HEAD}." >&2
+			git -C "${root_dir}" diff --no-renames --name-only HEAD~ "${PUSH_AFTER:-HEAD}" > "${out_file}"
+		fi
+	fi
+}
+
+# Resolves affected native add-on package names from changed paths using `manifest.json` reverse dependencies.
+#
+# $1 - repository root directory
+# $2 - path to newline-delimited file of changed paths
+resolve_affected_addons() {
+	local input_file
+	local root_dir
+
+	root_dir="$1"
+	input_file="$2"
+
+	node - "${root_dir}" "${input_file}" << 'NODE'
+'use strict';
+
+var fs = require( 'fs' );
+var path = require( 'path' );
+
+var root = path.resolve( process.argv[ 2 ] );
+var inputs = fs.readFileSync( process.argv[ 3 ], 'utf8' ).split( /\r?\n/ );
+var stdlibDir = path.join( root, 'lib', 'node_modules', '@stdlib' );
+var SMOKE = [
+	'@stdlib/blas/base/ddot',
+	'@stdlib/math/base/assert/is-nan',
+	'@stdlib/stats/base/dists/arcsine/cdf'
+];
+var RE_GLOBAL = /^(?:lib\/node_modules\/@stdlib\/utils\/library-manifest\/lib\/|\.github\/workflows\/compile_affected_native_addons\.yml$|\.github\/workflows\/scripts\/compile_affected_native_addons\/)/;
+var RE_EXCLUDED = /(?:^|\/)(?:_tools|benchmark|docs|examples|node_modules|test|wasm)(?:\/|$)/;
+var RE_LOCAL = /^lib\/node_modules\/(@stdlib\/.+?)\/(?:binding\.gyp|include\.gypi|src\/addon\.c(?:pp)?|src\/Makefile|lib\/(?:[^/]+\.)?native\.js)$/;
+var RE_MANIFEST = /^lib\/node_modules\/(@stdlib\/.+?)\/manifest\.json$/;
+var RE_TRANSITIVE = /^lib\/node_modules\/(@stdlib\/.+?)\/(?:include|src)\/(.+)$/;
+var RE_DIR = /^lib\/node_modules\/(@stdlib\/.+?)(?:\/(?:include|lib|src)(?:\/.*)?)?$/;
+var RE_DOC = /\.(?:md|txt)$/i;
+// Skip package-internal directories during package tree traversal for speed:
+var SKIP_DIRS = { 'benchmark': 1, 'bin': 1, 'build': 1, 'data': 1, 'docs': 1, 'etc': 1, 'examples': 1, 'include': 1, 'lib': 1, 'node_modules': 1, 'scripts': 1, 'src': 1, 'test': 1, 'wasm': 1, '_tools': 1 };
+
+function isFile( p ) { try { return fs.statSync( p ).isFile(); } catch ( e ) { return false; } }
+function isDir( p ) { try { return fs.statSync( p ).isDirectory(); } catch ( e ) { return false; } }
+
+var direct = Object.create( null );
+var transitive = Object.create( null );
+var namespaces = Object.create( null );
+var smoke = false;
+var i;
+
+for ( i = 0; i < inputs.length; i++ ) {
+	var raw = inputs[ i ].replace( /^\s+|\s+$/g, '' ).replace( /\\/g, '/' );
+	var m;
+	var pdir;
+	if ( !raw ) { continue; }
+	if ( path.isAbsolute( raw ) ) { raw = path.relative( root, raw ).split( path.sep ).join( '/' ); }
+	raw = raw.replace( /^\.\//, '' ).replace( /\/+$/, '' );
+	if ( raw.indexOf( '@stdlib/' ) === 0 ) { raw = 'lib/node_modules/' + raw; }
+	if ( RE_GLOBAL.test( raw ) ) { smoke = true; continue; }
+	if ( raw.indexOf( 'lib/node_modules/@stdlib/' ) !== 0 || RE_EXCLUDED.test( raw.slice( 'lib/node_modules/'.length ) ) ) { continue; }
+	if ( ( m = RE_LOCAL.exec( raw ) ) ) { direct[ m[ 1 ] ] = true; continue; }
+	if ( ( m = RE_MANIFEST.exec( raw ) || RE_TRANSITIVE.exec( raw ) ) ) {
+		if ( !m[ 2 ] || !RE_DOC.test( m[ 2 ] ) ) { transitive[ m[ 1 ] ] = true; }
+		continue;
+	}
+	if ( isDir( path.join( root, raw ) ) && ( m = RE_DIR.exec( raw ) ) ) {
+		pdir = path.join( root, 'lib', 'node_modules', m[ 1 ] );
+		if ( isFile( path.join( pdir, 'manifest.json' ) ) || isFile( path.join( pdir, 'binding.gyp' ) ) ) {
+			transitive[ m[ 1 ] ] = true;
+		} else {
+			namespaces[ m[ 1 ] + '/' ] = true;
+		}
+	}
+}
+
+var nsList = Object.keys( namespaces );
+if ( !smoke && Object.keys( direct ).length === 0 && Object.keys( transitive ).length === 0 && nsList.length === 0 ) {
+	process.exit( 0 );
+}
+
+var addons = Object.create( null );
+var manifests = Object.create( null );
+var revDeps = Object.create( null );
+var cond = { 'task': 'build', 'wasm': false, 'os': 'linux', 'blas': '' };
+
+function walk( dir, pkg ) {
+	var entries = fs.readdirSync( dir, { 'withFileTypes': true } );
+	var hasPkg = false;
+	var hasGyp = false;
+	var hasMan = false;
+	var sub = [];
+	var j;
+	for ( j = 0; j < entries.length; j++ ) {
+		var ent = entries[ j ];
+		if ( ent.isDirectory() ) {
+			if ( !SKIP_DIRS[ ent.name ] && ent.name.charAt( 0 ) !== '.' ) { sub.push( ent.name ); }
+		} else if ( ent.isFile() ) {
+			if ( ent.name === 'package.json' ) { hasPkg = true; }
+			else if ( ent.name === 'binding.gyp' ) { hasGyp = true; }
+			else if ( ent.name === 'manifest.json' ) { hasMan = true; }
+		}
+	}
+	// Match standard add-on package detection in `@stdlib/_tools/pkgs/addons/lib/sync.js`:
+	if ( hasPkg && hasGyp && isFile( path.join( dir, 'src', 'Makefile' ) ) && ( isFile( path.join( dir, 'src', 'addon.c' ) ) || isFile( path.join( dir, 'src', 'addon.cpp' ) ) ) ) {
+		addons[ pkg ] = true;
+	}
+	if ( hasMan ) {
+		manifests[ pkg ] = true;
+		var mpath = path.join( dir, 'manifest.json' );
+		var data;
+		try {
+			data = JSON.parse( fs.readFileSync( mpath, 'utf8' ) );
+		} catch ( err ) {
+			throw new Error( 'Failed to parse ' + mpath + ': ' + err.message );
+		}
+		// Match manifest condition resolution in `@stdlib/utils/library-manifest/lib/main.js`:
+		var opts = Object.assign( {}, data.options || {} );
+		var ok = Object.keys( cond );
+		var k;
+		for ( k = 0; k < ok.length; k++ ) {
+			if ( Object.prototype.hasOwnProperty.call( opts, ok[ k ] ) ) { opts[ ok[ k ] ] = cond[ ok[ k ] ]; }
+		}
+		var confs = data.confs || [];
+		var optKeys = Object.keys( opts );
+		for ( k = 0; k < confs.length; k++ ) {
+			var c = confs[ k ];
+			var match = true;
+			var n;
+			for ( n = 0; n < optKeys.length; n++ ) {
+				if ( !Object.prototype.hasOwnProperty.call( c, optKeys[ n ] ) || c[ optKeys[ n ] ] !== opts[ optKeys[ n ] ] ) { match = false; break; }
+			}
+			if ( match ) {
+				if ( c.wasm === true || ( Object.prototype.hasOwnProperty.call( c, 'task' ) && c.task !== '' && c.task !== 'build' ) ) {
+					break;
+				}
+				var deps = c.dependencies || [];
+				for ( n = 0; n < deps.length; n++ ) {
+					if ( !revDeps[ deps[ n ] ] ) { revDeps[ deps[ n ] ] = []; }
+					revDeps[ deps[ n ] ].push( pkg );
+				}
+				break;
+			}
+		}
+	}
+	for ( j = 0; j < sub.length; j++ ) { walk( path.join( dir, sub[ j ] ), pkg + '/' + sub[ j ] ); }
+}
+
+walk( stdlibDir, '@stdlib' );
+
+if ( smoke ) {
+	for ( i = 0; i < SMOKE.length; i++ ) {
+		if ( !addons[ SMOKE[ i ] ] ) {
+			throw new Error( 'Configured smoke add-on not found: ' + SMOKE[ i ] );
+		}
+		direct[ SMOKE[ i ] ] = true;
+	}
+}
+if ( nsList.length > 0 ) {
+	var allPkgs = Object.keys( manifests ).concat( Object.keys( addons ) );
+	for ( i = 0; i < nsList.length; i++ ) {
+		for ( var j = 0; j < allPkgs.length; j++ ) {
+			if ( allPkgs[ j ].indexOf( nsList[ i ] ) === 0 ) { transitive[ allPkgs[ j ] ] = true; }
+		}
+	}
+}
+
+var queue = Object.keys( transitive );
+var visited = Object.create( null );
+for ( i = 0; i < queue.length; i++ ) { visited[ queue[ i ] ] = true; }
+for ( i = 0; i < queue.length; i++ ) {
+	var r = revDeps[ queue[ i ] ];
+	if ( r ) {
+		for ( var q = 0; q < r.length; q++ ) {
+			if ( !visited[ r[ q ] ] ) { visited[ r[ q ] ] = true; queue.push( r[ q ] ); }
+		}
+	}
+}
+var dKeys = Object.keys( direct );
+for ( i = 0; i < dKeys.length; i++ ) { visited[ dKeys[ i ] ] = true; }
+
+var out = Object.keys( visited ).filter( function keep( k ) { return Boolean( addons[ k ] ); } ).sort();
+if ( out.length > 0 ) { process.stdout.write( out.join( '\n' ) + '\n' ); }
+NODE
+}
+
+# Cleans intermediate build output and any object files written outside `<pkg>/build/` by relative GYP source paths.
+#
+# $1 - repository root directory
+# $2 - package directory
+# $3 - whether to remove `src/addon.node` (`1` or `0`)
+clean_build_artifacts() {
+	local clean_addon
+	local target_mk
+	local build_dir
+	local obj_path
+	local root_dir
+	local pkg_dir
+	local cur_dir
+	local rel
+
+	root_dir="$1"
+	pkg_dir="$2"
+	clean_addon="$3"
+	build_dir="${pkg_dir}/build"
+	target_mk="${build_dir}/addon.target.mk"
+
+	if [ -f "${target_mk}" ]; then
+		while IFS= read -r rel; do
+			obj_path="$(realpath -m "${build_dir}/${rel}")"
+			case "${obj_path}" in
+				"${build_dir}"/*) ;;
+				*.o)
+					rm -f "${obj_path}"
+					cur_dir="$(dirname "${obj_path}")"
+					while [ "${cur_dir}" != "${pkg_dir}" ] && [ "${cur_dir}" != "${root_dir}" ] && [ "${cur_dir}" != "/" ] && rmdir "${cur_dir}" 2>/dev/null; do
+						cur_dir="$(dirname "${cur_dir}")"
+					done
+					;;
+			esac
+		done < <(awk 'BEGIN { t="addon" } /^TARGET :=/ { t=$3; next } /^OBJS :=/ { f=1; next } f && /\\$/ { sub(/^[[:space:]]+/, ""); sub(/[[:space:]]*\\$/, ""); gsub(/\$\(obj\)/, "Release/obj"); gsub(/\$\(TARGET\)/, t); print; next } f { sub(/^[[:space:]]+/, ""); gsub(/\$\(obj\)/, "Release/obj"); gsub(/\$\(TARGET\)/, t); if (NF) print; f=0 }' "${target_mk}")
+	fi
+
+	rm -rf "${build_dir}"
+	if [ "${clean_addon}" != "0" ]; then
+		rm -f "${pkg_dir}/src/addon.node"
+	fi
+}
+
+# Verifies that a compiled native add-on exists, resolves all symbols eagerly via `RTLD_NOW`, and loads via `lib/native.js`.
+#
+# $1 - repository root directory
+# $2 - package name
+# $3 - NODE_PATH value
+verify_addon() {
+	local node_path
+	local root_dir
+	local pkg
+
+	root_dir="$1"
+	pkg="$2"
+	node_path="$3"
+
+	NODE_PATH="${node_path}" node - "${root_dir}" "${pkg}" << 'NODE'
+'use strict';
+
+var fs = require( 'fs' );
+var os = require( 'os' );
+var path = require( 'path' );
+
+var pkgDir = path.join( path.resolve( process.argv[ 2 ] ), 'lib', 'node_modules', process.argv[ 3 ] );
+var addonPath = path.join( pkgDir, 'src', 'addon.node' );
+var nativePath = path.join( pkgDir, 'lib', 'native.js' );
+
+if ( !fs.existsSync( addonPath ) || !fs.statSync( addonPath ).isFile() ) {
+	throw new Error( 'Compiled native add-on not found: ' + addonPath );
+}
+var mod = { 'exports': {} };
+process.dlopen( mod, addonPath, os.constants.dlopen.RTLD_NOW );
+if ( !mod.exports || ( typeof mod.exports !== 'function' && typeof mod.exports !== 'object' ) ) {
+	throw new Error( 'Unexpected addon.node export type: ' + typeof mod.exports );
+}
+if ( !fs.existsSync( nativePath ) ) {
+	throw new Error( 'Missing lib/native.js wrapper: ' + nativePath );
+}
+var nativeExp = require( nativePath );
+if ( !nativeExp || ( typeof nativeExp !== 'function' && typeof nativeExp !== 'object' ) ) {
+	throw new Error( 'Unexpected lib/native.js export type: ' + typeof nativeExp );
+}
+NODE
+}
+
+# Main execution sequence.
+main() {
+	local clean_addons
+	local failed_count
+	local shard_addons
+	local shard_count
+	local shard_index
+	local shard_total
+	local failed_pkgs
+	local gyp_defines
+	local addons_file
+	local input_file
+	local fast_fail
+	local node_path
+	local node_gyp
+	local gyp_jobs
+	local pkg_dir
+	local addons
+	local total
+	local root
+	local arg
+	local pkg
+	local fc
+	local rc
+	local i
+
+	root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+	if [ "${1:-}" = "--resolve" ]; then
+		if [ -z "${2:-}" ] || [ ! -f "$2" ]; then
+			echo 'ERROR: --resolve requires an existing file path.' >&2
+			exit 1
+		fi
+		resolve_affected_addons "${root}" "$2"
+		exit 0
+	fi
+
+	if [ "${1:-}" = "--resolve-ci" ]; then
+		tmp_dir="$(mktemp -d)"
+		input_file="${tmp_dir}/changed_paths.txt"
+		collect_changed_paths "${root}" "${input_file}"
+		resolve_affected_addons "${root}" "${input_file}"
+		cleanup
+		exit 0
+	fi
+
+	if [ -n "${ADDONS_FILE:-}" ]; then
+		if [ ! -f "${ADDONS_FILE}" ]; then
+			echo "ERROR: ADDONS_FILE does not exist: ${ADDONS_FILE}" >&2
+			on_error 1
+		fi
+		addons_file="${ADDONS_FILE}"
+	else
+		tmp_dir="$(mktemp -d)"
+		input_file="${tmp_dir}/changed_paths.txt"
+		addons_file="${tmp_dir}/affected_addons.txt"
+		: > "${input_file}"
+		for arg in "$@"; do
+			printf '%s\n' "${arg}" | tr ' ' '\n' >> "${input_file}"
+		done
+		echo 'Resolving affected native add-ons...' >&2
+		resolve_affected_addons "${root}" "${input_file}" > "${addons_file}" || on_error 1
+	fi
+
+	addons=()
+	while IFS= read -r pkg; do
+		if [ -n "${pkg}" ]; then
+			addons+=("${pkg}")
+		fi
+	done < "${addons_file}"
+
+	total="${#addons[@]}"
+	if [ -n "${EXPECTED_COUNT:-}" ]; then
+		if ! [[ "${EXPECTED_COUNT}" =~ ^[0-9]{1,6}$ ]] || [ "${total}" -ne "${EXPECTED_COUNT}" ]; then
+			echo "ERROR: Resolved add-on count (${total}) does not match EXPECTED_COUNT (${EXPECTED_COUNT})." >&2
+			on_error 1
+		fi
+	fi
+	if [ "${total}" -eq 0 ]; then
+		echo 'No affected native add-ons to compile.' >&2
+		cleanup
+		print_success
+		exit 0
+	fi
+
+	shard_index="${SHARD_INDEX:-1}"
+	shard_total="${SHARD_TOTAL:-1}"
+	if ! [[ "${shard_total}" =~ ^[1-9][0-9]{0,3}$ ]] || ! [[ "${shard_index}" =~ ^[1-9][0-9]{0,3}$ ]] || [ "${shard_index}" -gt "${shard_total}" ]; then
+		echo "ERROR: Invalid shard configuration: SHARD_INDEX=${shard_index}, SHARD_TOTAL=${shard_total}." >&2
+		on_error 1
+	fi
+
+	shard_addons=()
+	for (( i = 0; i < total; i++ )); do
+		if [ $(( (i % shard_total) + 1 )) -eq "${shard_index}" ]; then
+			shard_addons+=("${addons[i]}")
+		fi
+	done
+
+	shard_count="${#shard_addons[@]}"
+	if [ "${shard_count}" -eq 0 ]; then
+		echo "No affected native add-ons assigned to shard ${shard_index}/${shard_total}." >&2
+		cleanup
+		print_success
+		exit 0
+	fi
+
+	if [ "${shard_total}" -gt 1 ]; then
+		echo "Found ${total} affected native add-on(s); compiling shard ${shard_index}/${shard_total} (${shard_count} add-on(s)):" >&2
+	else
+		echo "Found ${total} affected native add-on(s):" >&2
+	fi
+	for pkg in "${shard_addons[@]}"; do
+		echo "  - ${pkg}" >&2
+	done
+
+	node_gyp="${root}/node_modules/.bin/node-gyp"
+	if [ ! -x "${node_gyp}" ]; then
+		echo "ERROR: node-gyp executable not found at ${node_gyp}. Run 'make install-node-modules' first." >&2
+		on_error 1
+	fi
+
+	node_path="${NODE_PATH:-${root}/lib/node_modules}"
+	fc="${FC:-gfortran}"
+	gyp_defines="fortran_compiler=${fc}"
+	gyp_jobs="${JOBS:-max}"
+	fast_fail="${FAST_FAIL:-1}"
+	clean_addons="${CLEAN_ADDONS:-1}"
+
+	start_heartbeat "${heartbeat_interval}"
+
+	echo 'Ensuring Node.js headers are installed for node-gyp...' >&2
+	"${node_gyp}" install --ensure || on_error 1
+
+	failed_count=0
+	failed_pkgs=()
+
+	# Compile and verify each add-on in this shard sequentially using `node-gyp`
+	# directly (invoking `make install-node-addons` per package rescans all
+	# ~6,400 packages twice per add-on, adding ~27s of scan overhead per package,
+	# while sequential execution within each runner avoids shared object-file
+	# races across depth-5 sibling packages and still parallelizes compilation
+	# within each add-on via `JOBS=max`):
+	for (( i = 0; i < shard_count; i++ )); do
+		pkg="${shard_addons[i]}"
+		pkg_dir="${root}/lib/node_modules/${pkg}"
+		echo "[$(( i + 1 ))/${shard_count}] Compiling ${pkg}..." >&2
+
+		rm -f "${pkg_dir}/src/addon.node"
+		rc=0
+		(
+			trap - ERR EXIT
+			cd "${pkg_dir}" && \
+				MAKEFLAGS='' \
+				NODE_PATH="${node_path}" \
+				GYP_DEFINES="${gyp_defines}" \
+				JOBS="${gyp_jobs}" \
+				"${node_gyp}" rebuild
+		) || rc=$?
+
+		if [ "${rc}" -eq 0 ]; then
+			(
+				trap - ERR EXIT
+				verify_addon "${root}" "${pkg}" "${node_path}"
+			) || rc=$?
+		fi
+
+		clean_build_artifacts "${root}" "${pkg_dir}" "${clean_addons}"
+
+		if [ "${rc}" -eq 0 ]; then
+			echo "PASS [$(( i + 1 ))/${shard_count}]: ${pkg}" >&2
+		else
+			echo "FAIL [$(( i + 1 ))/${shard_count}]: ${pkg}" >&2
+			failed_count=$(( failed_count + 1 ))
+			failed_pkgs+=("${pkg}")
+			if [ "${fast_fail}" != "0" ]; then
+				break
+			fi
+		fi
+	done
+
+	if [ "${failed_count}" -gt 0 ]; then
+		echo "ERROR: ${failed_count} native add-on(s) failed compilation or load verification:" >&2
+		for pkg in "${failed_pkgs[@]}"; do
+			echo "  - ${pkg}" >&2
+		done
+		on_error 1
+	fi
+
+	echo "Successfully compiled and verified ${shard_count} native add-on(s)." >&2
+	cleanup
+	print_success
+	exit 0
+}
+
+# Set exit and error handlers to guarantee heartbeat and temporary directory clean-up:
+trap 'cleanup' EXIT
+trap 'on_error $?' ERR
+
+# Run main:
+main "$@"
