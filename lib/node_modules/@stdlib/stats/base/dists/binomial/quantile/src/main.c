@@ -25,6 +25,7 @@
 #include "stdlib/math/base/assert/is_nonnegative_integer.h"
 #include "stdlib/constants/float64/sqrt_two.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Performs a search to the left.
@@ -91,7 +92,7 @@ double stdlib_base_dists_binomial_quantile( const double r, const double n, cons
 		!stdlib_base_is_nonnegative_integer( n ) ||
 		n == STDLIB_CONSTANT_FLOAT64_PINF
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( r == 1.0 || p == 1.0 ) {
 		return n;
