@@ -757,23 +757,39 @@ interface Namespace {
 	/**
 	* Constructs a Givens plane rotation.
 	*
-	* @param a - rotational elimination parameter
-	* @param b - rotational elimination parameter
-	* @returns output array
-	*
-	* @example
-	* var out = ns.drotg( 0.0, 2.0 );
-	* // returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
+	* @param A - array containing a single element which specifies the first rotational elimination parameter and is overwritten by `r`
+	* @param B - array containing a single element which specifies the second rotational elimination parameter and is overwritten by `z`
+	* @param C - array containing a single element which is overwritten by the cosine of the rotation
+	* @param S - array containing a single element which is overwritten by the sine of the rotation
+	* @returns void
 	*
 	* @example
 	* var Float64Array = require( '@stdlib/array/float64' );
 	*
-	* var out = new Float64Array( 4 );
-	* var y = ns.drotg.assign( 0.0, 2.0, out, 1, 0 );
-	* // returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
+	* var A = new Float64Array( [ 0.0 ] );
+	* var B = new Float64Array( [ 2.0 ] );
+	* var C = new Float64Array( 1 );
+	* var S = new Float64Array( 1 );
 	*
-	* var bool = ( y === out );
-	* // returns true
+	* ns.drotg( A, B, C, S );
+	* // A => <Float64Array>[ 2.0 ]
+	* // B => <Float64Array>[ 1.0 ]
+	* // C => <Float64Array>[ 0.0 ]
+	* // S => <Float64Array>[ 1.0 ]
+	*
+	* @example
+	* var Float64Array = require( '@stdlib/array/float64' );
+	*
+	* var A = new Float64Array( [ 0.0, 0.0 ] );
+	* var B = new Float64Array( [ 0.0, 2.0 ] );
+	* var C = new Float64Array( 2 );
+	* var S = new Float64Array( 2 );
+	*
+	* ns.drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+	* // A => <Float64Array>[ 0.0, 2.0 ]
+	* // B => <Float64Array>[ 0.0, 1.0 ]
+	* // C => <Float64Array>[ 0.0, 0.0 ]
+	* // S => <Float64Array>[ 0.0, 1.0 ]
 	*/
 	drotg: typeof drotg;
 

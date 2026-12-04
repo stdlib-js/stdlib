@@ -21,111 +21,258 @@ import drotg = require( './index' );
 
 // TESTS //
 
-// The function returns a Float64Array...
+// The function returns void...
 {
-	drotg( 0.0, 2.0 ); // $ExpectType Float64Array
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg( A, B, C, S ); // $ExpectType void
 }
 
-// The compiler throws an error if the function is provided an argument which is not a number...
+// The compiler throws an error if the function is provided a first argument which is not a Float64Array...
 {
-	drotg( true, 2.0 ); // $ExpectError
-	drotg( false, 2.0 ); // $ExpectError
-	drotg( null, 2.0 ); // $ExpectError
-	drotg( undefined, 2.0 ); // $ExpectError
-	drotg( '5', 2.0 ); // $ExpectError
-	drotg( [], 2.0 ); // $ExpectError
-	drotg( {}, 2.0 ); // $ExpectError
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
 
-	drotg( 0.0, true ); // $ExpectError
-	drotg( 0.0, false ); // $ExpectError
-	drotg( 0.0, null ); // $ExpectError
-	drotg( 0.0, undefined ); // $ExpectError
-	drotg( 0.0, '5' ); // $ExpectError
-	drotg( 0.0, [] ); // $ExpectError
-	drotg( 0.0, {} ); // $ExpectError
+	drotg( 10, B, C, S ); // $ExpectError
+	drotg( '10', B, C, S ); // $ExpectError
+	drotg( true, B, C, S ); // $ExpectError
+	drotg( false, B, C, S ); // $ExpectError
+	drotg( null, B, C, S ); // $ExpectError
+	drotg( undefined, B, C, S ); // $ExpectError
+	drotg( [], B, C, S ); // $ExpectError
+	drotg( {}, B, C, S ); // $ExpectError
+	drotg( ( x: number ): number => x, B, C, S ); // $ExpectError
+}
+
+// The compiler throws an error if the function is provided a second argument which is not a Float64Array...
+{
+	const A = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg( A, 10, C, S ); // $ExpectError
+	drotg( A, '10', C, S ); // $ExpectError
+	drotg( A, true, C, S ); // $ExpectError
+	drotg( A, false, C, S ); // $ExpectError
+	drotg( A, null, C, S ); // $ExpectError
+	drotg( A, undefined, C, S ); // $ExpectError
+	drotg( A, [], C, S ); // $ExpectError
+	drotg( A, {}, C, S ); // $ExpectError
+	drotg( A, ( x: number ): number => x, C, S ); // $ExpectError
+}
+
+// The compiler throws an error if the function is provided a third argument which is not a Float64Array...
+{
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg( A, B, 10, S ); // $ExpectError
+	drotg( A, B, '10', S ); // $ExpectError
+	drotg( A, B, true, S ); // $ExpectError
+	drotg( A, B, false, S ); // $ExpectError
+	drotg( A, B, null, S ); // $ExpectError
+	drotg( A, B, undefined, S ); // $ExpectError
+	drotg( A, B, [], S ); // $ExpectError
+	drotg( A, B, {}, S ); // $ExpectError
+	drotg( A, B, ( x: number ): number => x, S ); // $ExpectError
+}
+
+// The compiler throws an error if the function is provided a fourth argument which is not a Float64Array...
+{
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+
+	drotg( A, B, C, 10 ); // $ExpectError
+	drotg( A, B, C, '10' ); // $ExpectError
+	drotg( A, B, C, true ); // $ExpectError
+	drotg( A, B, C, false ); // $ExpectError
+	drotg( A, B, C, null ); // $ExpectError
+	drotg( A, B, C, undefined ); // $ExpectError
+	drotg( A, B, C, [] ); // $ExpectError
+	drotg( A, B, C, {} ); // $ExpectError
+	drotg( A, B, C, ( x: number ): number => x ); // $ExpectError
 }
 
 // The compiler throws an error if the function is provided an unsupported number of arguments...
 {
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
 	drotg(); // $ExpectError
-	drotg( 1.0 ); // $ExpectError
-	drotg( 1.0, 2.0, 3.0 ); // $ExpectError
+	drotg( A ); // $ExpectError
+	drotg( A, B ); // $ExpectError
+	drotg( A, B, C ); // $ExpectError
+	drotg( A, B, C, S, 10 ); // $ExpectError
 }
 
-// Attached to the main export is an `assign` method which returns a Float64Array...
+// Attached to the main export is an `assign` method which returns void...
 {
-	const out = new Float64Array( 4 );
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
 
-	drotg.assign( 0.0, 2.0, out, 1, 0 ); // $ExpectType Float64Array
+	drotg.assign( A, 0, B, 0, C, 0, S, 0 ); // $ExpectType void
 }
 
-// The compiler throws an error if the `assign` method is provided a first or second argument which is not a number...
+// The compiler throws an error if the `assign` method is provided a first argument which is not a Float64Array...
 {
-	const out = new Float64Array( 4 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
 
-	drotg.assign( true, 2.0, out, 1, 0 ); // $ExpectError
-	drotg.assign( false, 2.0, out, 1, 0 ); // $ExpectError
-	drotg.assign( null, 2.0, out, 1, 0 ); // $ExpectError
-	drotg.assign( undefined, 2.0, out, 1, 0 ); // $ExpectError
-	drotg.assign( '5', 2.0, out, 1, 0 ); // $ExpectError
-	drotg.assign( [], 2.0, out, 1, 0 ); // $ExpectError
-	drotg.assign( {}, 2.0, out, 1, 0 ); // $ExpectError
+	drotg.assign( 10, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( '10', 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( true, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( false, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( null, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( undefined, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( [], 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( {}, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( ( x: number ): number => x, 0, B, 0, C, 0, S, 0 ); // $ExpectError
+}
 
-	drotg.assign( 0.0, true, out, 1, 0 ); // $ExpectError
-	drotg.assign( 0.0, false, out, 1, 0 ); // $ExpectError
-	drotg.assign( 0.0, null, out, 1, 0 ); // $ExpectError
-	drotg.assign( 0.0, undefined, out, 1, 0 ); // $ExpectError
-	drotg.assign( 0.0, '5', out, 1, 0 ); // $ExpectError
-	drotg.assign( 0.0, [], out, 1, 0 ); // $ExpectError
-	drotg.assign( 0.0, {}, out, 1, 0 ); // $ExpectError
+// The compiler throws an error if the `assign` method is provided a second argument which is not a number...
+{
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg.assign( A, '10', B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, true, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, false, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, null, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, undefined, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, [], B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, {}, B, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, ( x: number ): number => x, B, 0, C, 0, S, 0 ); // $ExpectError
 }
 
 // The compiler throws an error if the `assign` method is provided a third argument which is not a Float64Array...
 {
-	drotg.assign( 1.0, 2.0, 1, 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, true, 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, false, 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, null, 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, undefined, 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, '5', 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, [], 1, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, {}, 1, 0 ); // $ExpectError
+	const A = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg.assign( A, 0, 10, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, '10', 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, true, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, false, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, null, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, undefined, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, [], 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, {}, 0, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, ( x: number ): number => x, 0, C, 0, S, 0 ); // $ExpectError
 }
 
 // The compiler throws an error if the `assign` method is provided a fourth argument which is not a number...
 {
-	const out = new Float64Array( 4 );
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
 
-	drotg.assign( 1.0, 2.0, out, '5', 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, true, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, false, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, null, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, [], 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, {}, 0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, ( x: number ): number => x, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, '10', C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, true, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, false, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, null, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, undefined, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, [], C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, {}, C, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, ( x: number ): number => x, C, 0, S, 0 ); // $ExpectError
 }
 
-// The compiler throws an error if the `assign` method is provided a fifth argument which is not a number...
+// The compiler throws an error if the `assign` method is provided a fifth argument which is not a Float64Array...
 {
-	const out = new Float64Array( 4 );
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
 
-	drotg.assign( 1.0, 2.0, out, 1, '5' ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, true ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, false ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, null ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, [] ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, {} ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, ( x: number ): number => x ); // $ExpectError
+	drotg.assign( A, 0, B, 0, 10, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, '10', 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, true, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, false, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, null, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, undefined, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, [], 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, {}, 0, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, ( x: number ): number => x, 0, S, 0 ); // $ExpectError
+}
+
+// The compiler throws an error if the `assign` method is provided a sixth argument which is not a number...
+{
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg.assign( A, 0, B, 0, C, '10', S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, true, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, false, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, null, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, undefined, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, [], S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, {}, S, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, ( x: number ): number => x, S, 0 ); // $ExpectError
+}
+
+// The compiler throws an error if the `assign` method is provided a seventh argument which is not a Float64Array...
+{
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+
+	drotg.assign( A, 0, B, 0, C, 0, 10, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, '10', 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, true, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, false, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, null, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, undefined, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, [], 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, {}, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, ( x: number ): number => x, 0 ); // $ExpectError
+}
+
+// The compiler throws an error if the `assign` method is provided an eighth argument which is not a number...
+{
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
+
+	drotg.assign( A, 0, B, 0, C, 0, S, '10' ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, true ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, false ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, null ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, undefined ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, [] ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, {} ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, ( x: number ): number => x ); // $ExpectError
 }
 
 // The compiler throws an error if the `assign` method is provided an unsupported number of arguments...
 {
-	const out = new Float64Array( 4 );
+	const A = new Float64Array( 1 );
+	const B = new Float64Array( 1 );
+	const C = new Float64Array( 1 );
+	const S = new Float64Array( 1 );
 
 	drotg.assign(); // $ExpectError
-	drotg.assign( 1.0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1 ); // $ExpectError
-	drotg.assign( 1.0, 2.0, out, 1, 0, 1 ); // $ExpectError
+	drotg.assign( A ); // $ExpectError
+	drotg.assign( A, 0 ); // $ExpectError
+	drotg.assign( A, 0, B ); // $ExpectError
+	drotg.assign( A, 0, B, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0 ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S ); // $ExpectError
+	drotg.assign( A, 0, B, 0, C, 0, S, 0, 10 ); // $ExpectError
 }
