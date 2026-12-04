@@ -784,7 +784,7 @@ See the [contributing guide][contributing-guide].
 
 [compute-shaders]: https://www.khronos.org/opengl/wiki/Compute_Shader
 
-[vulkan]: https://www.khronos.org/vulkan/
+[vulkan]: https://www.vulkan.org/
 
 [shiny]: http://shiny.rstudio.com/
 
@@ -836,7 +836,7 @@ See the [contributing guide][contributing-guide].
 
 [numpy]: https://numpy.org/
 
-[scipy]: https://www.scipy.org/scipylib/index.html
+[scipy]: https://scipy.org/
 
 [scikit-learn]: http://scikit-learn.org/stable/
 
