@@ -27,8 +27,7 @@
     Examples
     --------
     > var N = 4;
-    > var opts = { 'dtype': 'int32' };
-    > var len = {{alias:@stdlib/ndarray/from-scalar}}( N, opts );
+    > var len = new {{alias:@stdlib/ndarray/tensor0d/int32}}( N );
     > var w = new {{alias:@stdlib/ndarray/vector/float32}}( ( 2*N ) + 34 );
     > {{alias:@stdlib/fft/base/fftpack/ndarray/float32/rffti}}( [ w, len ] );
     > var r = new {{alias:@stdlib/ndarray/vector/float32}}( [ 1.0, 2.0, 3.0, 4.0 ] );
