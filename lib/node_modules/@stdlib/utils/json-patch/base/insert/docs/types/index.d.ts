@@ -24,8 +24,8 @@
 * @param document - source document
 * @param tokens - array of reference tokens
 * @param value - value to insert
+* @throws first argument must be an object or an array
 * @throws tokens must not be empty
-* @throws tokens must not contain unsafe tokens
 * @throws intermediate path segments must reference objects or arrays
 * @throws target container must be an array
 * @throws array index must be within bounds
