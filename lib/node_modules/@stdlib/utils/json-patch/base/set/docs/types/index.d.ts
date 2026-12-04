@@ -24,8 +24,9 @@
 * @param document - source document
 * @param tokens - array of reference tokens
 * @param value - the value to set
-* @throws tokens must not contain unsafe tokens
+* @throws first argument must be an object or an array
 * @throws intermediate path segments must reference objects or arrays
+* @throws array index must not exceed array length
 * @returns new document with the value set at the specified path
 *
 * @example
