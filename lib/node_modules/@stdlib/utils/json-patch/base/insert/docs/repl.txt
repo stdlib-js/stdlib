@@ -10,6 +10,9 @@
     given index, shifting existing elements right. The `-` token is resolved
     to `array.length` (i.e., append).
 
+    The function assumes that `tokens` is an array of valid, safe reference
+    tokens.
+
     Parameters
     ----------
     document: Object|Array
