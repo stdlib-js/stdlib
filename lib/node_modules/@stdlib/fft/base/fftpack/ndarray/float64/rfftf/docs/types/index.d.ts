@@ -37,13 +37,11 @@ import { float64ndarray } from '@stdlib/types/ndarray';
 *
 * @example
 * var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 * var rffti = require( '@stdlib/fft/base/fftpack/ndarray/float64/rffti' );
 *
 * var N = 4;
-* var len = scalar2ndarray( N, {
-*     'dtype': 'int32'
-* });
+* var len = new Int32Tensor0D( N );
 *
 * var w = new Float64Vector( ( 2*N ) + 34 );
 * rffti( [ w, len ] );
