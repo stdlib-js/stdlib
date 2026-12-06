@@ -272,9 +272,7 @@ Notice that we used `1.0` as the second argument because it is a double-precisio
 
 ## How should I name my pull request?
 
-The best strategy is to go through other relevant PRs and follow their naming conventions. If not, use a concise and descriptive title that clearly conveys the purpose of your changes and follows the PR naming guidelines.
-
-TODO: Can we add a link to the PR naming guidelines here?
+Use a concise, descriptive title that follows [stdlib's commit message header format][git-commit-header]. For examples, look at titles of pull requests that make similar changes.
 
 <a name="stdlib-bot"></a>
 
@@ -392,6 +390,8 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 [github-fork]: https://help.github.com/articles/fork-a-repo/
 
 [git-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#integration
+
+[git-commit-header]: https://github.com/stdlib-js/stdlib/blob/develop/docs/style-guides/git/README.md#commit-message-header
 
 [development-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
 
