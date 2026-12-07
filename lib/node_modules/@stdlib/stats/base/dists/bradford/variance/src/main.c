@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/bradford/variance.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of a Bradford distribution with shape parameter `c`.
@@ -36,7 +37,7 @@ double stdlib_base_dists_bradford_variance( const double c ) {
 		stdlib_base_is_nan( c ) ||
 		c <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	k = stdlib_base_ln( 1.0 + c );
 	return ( ( ( 2.0 + c ) * k ) - ( 2.0 * c ) ) / ( 2.0 * c * k * k );
