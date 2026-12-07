@@ -53,7 +53,7 @@
     > var x1 = new {{alias:@stdlib/array/float64}}( x0.buffer, x0.BYTES_PER_ELEMENT*1 );
     > out = [ 0.0, 0 ];
     > {{alias}}( 4, x1, 2, out, 1 )
-    <Float64Array>[ 1.0, 3 ]
+    [ 1.0, 3 ]
 
 
 {{alias}}.ndarray( N, x, strideX, offsetX, out, strideOut, offsetOut )
@@ -102,7 +102,7 @@
     [ 1.0, 3 ]
 
     // Using offset parameter:
-    > var x = [ 1.0, -2.0, 3.0, 2.0, 5.0, 1.0, NaN, NaN ];
+    > x = [ 1.0, -2.0, 3.0, 2.0, 5.0, 1.0, NaN, NaN ];
     > out = [ 0.0, 0 ];
     > {{alias}}.ndarray( 4, x, 2, 1, out, 1, 0 )
     [ 1.0, 3 ]
