@@ -36,7 +36,7 @@ import { Complex128 } from '@stdlib/types/complex';
 * var str = '5 + 3i';
 *
 * var z = parseComplex128( str );
-* // returns <Complex128>
+* // returns <Complex128>[ 5.0, 3.0 ]
 */
 declare function parseComplex128( str: string ): Complex128;
 
