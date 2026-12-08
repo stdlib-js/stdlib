@@ -24,7 +24,7 @@ limitations under the License.
 
 This guide is for anyone about to report that a stdlib function returns an inaccurate result: in a tail, at an extreme parameter, near a subnormal, or close to overflow. It says what to find out before filing, what a report that maintainers can act on contains, and why filing one report and waiting for an answer gets further than filing many at once.
 
-It's not a numerical-analysis tutorial, and it doesn't replace the general bug-report requirements in the [contributing guidelines][stdlib-contributing-issues]. Everything there still applies, the minimal reproduction above all.
+This guide is not a numerical-analysis tutorial, and it doesn't replace the general bug-report requirements in the [contributing guidelines][stdlib-contributing-issues]. Everything there still applies, the minimal reproduction above all.
 
 ## Two questions before you file
 
