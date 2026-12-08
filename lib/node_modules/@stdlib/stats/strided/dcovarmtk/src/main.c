@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/strided/dcovarmtk.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
 
@@ -63,7 +64,7 @@ double API_SUFFIX(stdlib_strided_dcovarmtk_ndarray)( const CBLAS_INT N, const do
 
 	n = (double)N - correction;
 	if ( N <= 0 || n <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	ix = offsetX;
 	iy = offsetY;
