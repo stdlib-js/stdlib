@@ -191,6 +191,8 @@ console.log( ndarray2array( y.data, y.shape, y.strides, y.offset, y.order ) );
 
 <!-- /.related -->
 
+<!-- Section for all links. Make sure to keep an empty line after the `section` element and another before the `/section` close. -->
+
 <section class="links">
 
 </section>
