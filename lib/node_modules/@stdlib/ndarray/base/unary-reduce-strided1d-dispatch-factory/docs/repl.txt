@@ -99,9 +99,8 @@ fcn( x[, ...args][, options] )
     > var ox = 0;
     > var ord = 'row-major';
     > var x = new {{alias:@stdlib/ndarray/ctor}}( dt, buf, sh, sx, ox, ord );
-    > var y = f( x );
-    > var v = y.get()
-    2.0
+    > var y = f( x )
+    <ndarray>[ 2.0 ]
 
 
 fcn.assign( x[, ...args], out[, options] )
@@ -147,11 +146,9 @@ fcn.assign( x[, ...args], out[, options] )
     > var x = new {{alias:@stdlib/ndarray/ctor}}( dt, buf, sh, sx, ox, ord );
     > var out = {{alias:@stdlib/ndarray/zeros}}( [], { 'dtype': dt } );
     > var y = f.assign( x, out )
-    <ndarray>
+    <ndarray>[ 2.0 ]
     > var bool = ( out === y )
     true
-    > var v = out.get()
-    2.0
 
     See Also
     --------
