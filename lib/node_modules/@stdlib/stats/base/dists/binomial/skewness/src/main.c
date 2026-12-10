@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/binomial/skewness.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -39,7 +40,7 @@ double stdlib_base_dists_binomial_skewness( const int32_t n, const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( 1.0 - ( 2.0*p ) ) / stdlib_base_sqrt( n * p * (1.0 - p) );
 }
