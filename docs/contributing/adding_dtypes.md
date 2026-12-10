@@ -25,7 +25,7 @@ limitations under the License.
 Adding a dtype isn't one change to a registry. It's a sequence of changes across hundreds of packages, and the order matters: many packages iterate the dtype registries at runtime, so a dtype that appears in a registry before the packages downstream of it can handle it makes those packages fail. In summary, the process is as follows:
 
 1.  Add the dtype's building blocks: its C enum slot, its scalar type, its assertions, and its typed-array constructor.
-2.  Teach each namespace about the dtype, one layer at a time, starting with the casting tables and ending with the list that dependents enumerate.
+2.  Add the dtype to each namespace's registries, one layer at a time, from the casting tables to the list that dependents enumerate.
 3.  Extend the utilities, dispatch layers, and kernels that operate on the dtype, one package per pull request.
 
 It is **extremely important** to follow the order below. Each step assumes the steps before it have merged.
