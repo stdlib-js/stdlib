@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/discrete-uniform/variance.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -33,7 +34,7 @@
 */
 double stdlib_base_dists_discrete_uniform_variance( const int32_t a, const int32_t b ) {
 	if ( a > b ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( stdlib_base_pow( b-a+1, 2.0 ) - 1.0 ) / 12.0;
 }

@@ -107,7 +107,7 @@ var x = [ 2.0, 1.0, NaN, -2.0, -2.0, 2.0, 3.0, 4.0 ];
 var out = [ 0.0, 0.0, 0.0, 0 ];
 
 var v = gnannsumkbn.ndarray( 4, x, 2, 1, out, 2, 1 );
-// returns <Float64Array>[ 0.0, 5.0, 0.0, 4 ]
+// returns [ 0.0, 5.0, 0.0, 4 ]
 ```
 
 </section>
