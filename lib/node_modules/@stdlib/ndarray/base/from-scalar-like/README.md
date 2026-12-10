@@ -53,16 +53,13 @@ var x = zeros( 'float32', [ 2, 2 ], 'row-major' );
 // returns <ndarray>
 
 var y = scalar2ndarrayLike( x, 1.0 );
-// returns <ndarray>
+// returns <ndarray>[ 1.0 ]
 
 var sh = getShape( y );
 // returns []
 
 var dt = String( getDType( y ) );
 // returns 'float32'
-
-var v = y.get();
-// returns 1.0
 ```
 
 </section>

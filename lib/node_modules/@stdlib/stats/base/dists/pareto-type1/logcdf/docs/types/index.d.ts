@@ -60,7 +60,7 @@ interface LogCDF {
 	*
 	* @example
 	* var y = logcdf( +Infinity, 4.0, 2.0 );
-	* // returns 0.0
+	* // returns -0.0
 	*
 	* @example
 	* var y = logcdf( 2.0, -1.0, 0.5 );
@@ -124,7 +124,7 @@ interface LogCDF {
 * // returns -Infinity
 *
 * y = logcdf( +Infinity, 4.0, 2.0 );
-* // returns 0.0
+* // returns -0.0
 *
 * var mylogcdf = logcdf.factory( 10.0, 2.0 );
 * y = mylogcdf( 3.0 );
