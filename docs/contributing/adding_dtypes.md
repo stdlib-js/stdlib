@@ -42,7 +42,6 @@ The steps below give one default order. Some of it is fixed and some is a choice
 -   The constructor and its assertion come before `array/ctors` and the array casting tables.
 -   `@stdlib/array/dtypes` comes **last** in the array layer. Before that point, a package can accept the dtype when asked for it explicitly; after it, every package that loops over the list receives the dtype whether or not it's ready.
 -   Within a namespace, packages go in dependency order (see [Ordering packages within a namespace](#ordering-packages-within-a-namespace)).
--   Whenever a list grows, tests, examples, and benchmarks that iterate it get pinned (step 10).
 
 **A choice:** the ndarray casting tables (step 3) don't depend on the constructor, so they may land at any point after step 0. For `float16`, they landed a year before the constructor, and the same commit added `int64` and `uint64`.
 
@@ -201,29 +200,6 @@ Then add the dtype to kernel families one family at a time.
 
 For example, [#2519 "feat: add boolean dtype support to `strided/base/unary`"][stdlib-pr-bool-unary] and [#2587 "feat: add boolean dtype support to `ndarray/base/unary`"][stdlib-pr-bool-ndarray-unary]. As of this writing, `float16` hasn't reached this step.
 
-### 10. Pin dtype lists in tests, examples, and benchmarks
-
-This step runs alongside every other step. When a dtype joins a list that a test, example, or benchmark iterates, that file starts receiving the new dtype. If the package under test doesn't support it, the file fails; if it does, the file may get slower or allocate more.
-
-Find the affected files before a list grows:
-
-```bash
-grep -rlE "@stdlib/(array|ndarray|strided)/dtypes'" lib/node_modules/@stdlib/<namespace> --include='*.js' | grep -E '/(test|benchmark|examples)/'
-```
-
-As of `da86958e313`, this finds 30 packages in `array` and 64 in `ndarray`.
-
-For each one, either add support for the dtype, or pass the subset the file means to cover:
-
-```javascript
-var dtypes = require( '@stdlib/array/dtypes' );
-
-var DTYPES = dtypes( 'real_floating_point_and_generic' );
-// returns [ 'float16', 'float32', 'float64', 'generic' ]
-```
-
-For example, a commit made the `ndarray/vector/ctor` benchmarks measure `dtypes( 'real_floating_point_and_generic' )` instead of `dtypes()`, two days after `strided/dtypes` gained `float16`.
-
 * * *
 
 ## Notes
@@ -259,7 +235,6 @@ For example, a commit made the `ndarray/vector/ctor` benchmarks measure `dtypes(
 -   [ ] The ndarray utilities support the dtype, with `ndarray/dtypes` last.
 -   [ ] Strided dtype resolution supports the dtype, with `strided/dtypes` last.
 -   [ ] Strided and ndarray dispatch support the dtype.
--   [ ] Tests, examples, and benchmarks that iterate a dtype list pass after each list grows.
 
 <section class="links">
 
