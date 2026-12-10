@@ -19,7 +19,7 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 import ctriu = require( './index' );
 
 
@@ -33,9 +33,7 @@ import ctriu = require( './index' );
 	const B = zeros( [ 2, 2 ], {
 		'dtype': 'complex64'
 	});
-	const k = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
+	const k = new GenericTensor0D( 0 );
 
 	ctriu( [ A, B, k ] ); // $ExpectType complex64ndarray
 }
@@ -61,9 +59,7 @@ import ctriu = require( './index' );
 	const B = zeros( [ 2, 2 ], {
 		'dtype': 'complex64'
 	});
-	const k = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
+	const k = new GenericTensor0D( 0 );
 
 	ctriu(); // $ExpectError
 	ctriu( [ A, B, k ], {} ); // $ExpectError

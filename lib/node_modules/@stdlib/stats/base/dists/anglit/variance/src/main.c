@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/anglit/variance.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 
 // (π^2/16) - (1/2):
@@ -39,7 +40,7 @@ double stdlib_base_dists_anglit_variance( const double mu, const double sigma ) 
 		stdlib_base_is_nan( sigma ) ||
 		sigma <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( sigma * sigma ) * scalar;
 }
