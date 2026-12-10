@@ -52,7 +52,7 @@ interface LogPDF {
 	*
 	* @example
 	* var y = logpdf( 0.25, 0.0, 1.0 );
-	* // returns 0.0
+	* // returns -0.0
 	*
 	* @example
 	* var y = logpdf( NaN, 0.0, 1.0 );
@@ -104,7 +104,7 @@ interface LogPDF {
 *
 * var mylogPDF = logpdf.factory( 6.0, 7.0 );
 * y = mylogPDF( 7.0 );
-* // returns 0.0
+* // returns -0.0
 *
 * y = mylogPDF( 5.0 );
 * // returns -Infinity

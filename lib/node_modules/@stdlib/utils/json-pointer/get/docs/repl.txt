@@ -4,6 +4,15 @@
 
     Per RFC 6901, an empty string refers to the root of the document.
 
+    If a pointer references a nonexistent location in the document, the
+    function returns `undefined`.
+
+    The `-` token on an array references the position after the last element
+    (i.e., a nonexistent element), and, thus, the function returns `undefined`.
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
     Parameters
     ----------
     document: Object|Array
@@ -25,6 +34,8 @@
     'bar'
     > out = {{alias}}( { 'foo': 'bar' }, '' )
     { 'foo': 'bar' }
+    > out = {{alias}}( { 'foo': 'bar' }, '/missing' )
+    undefined
 
     See Also
     --------
