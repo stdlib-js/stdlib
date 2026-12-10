@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/discrete-uniform/stdev.h"
 #include "stdlib/math/base/special/pow.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -34,7 +35,7 @@
 */
 double stdlib_base_dists_discrete_uniform_stdev( const int32_t a, const int32_t b ) {
 	if ( a > b ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_sqrt( 1.0/12.0 ) * stdlib_base_sqrt( ( stdlib_base_pow( b-a+1, 2.0 ) - 1.0 ) );
 }
