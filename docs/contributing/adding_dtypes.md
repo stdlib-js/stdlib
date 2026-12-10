@@ -93,8 +93,6 @@ Add the scalar constructor, with its C header, and the primitives needed to conv
 
 For example, [#8871 "feat: add `number/float16/ctor`"][stdlib-pr-float16-ctor], followed by about 40 `@stdlib/constants/float16/*` packages, tracked in [RFC #9061 "tracking issue for missing float16 constants"][stdlib-issue-float16-constants] to avoid duplicate pull requests.
 
-Skip this step when JavaScript already has the scalar. For `bool`, it does.
-
 ### 2. Add type-detection assertions
 
 Add the assertion for the array type:
@@ -224,7 +222,7 @@ For example, [#2519 "feat: add boolean dtype support to `strided/base/unary`"][s
 
 -   [ ] The dtype has a slot in the ndarray and strided C enumerations.
 -   [ ] An RFC tracking issue exists for each namespace.
--   [ ] The scalar type, its primitives, constants, and assertions exist (or JavaScript already has the scalar).
+-   [ ] The scalar type, its primitives, constants, and assertions exist.
 -   [ ] Doctest `compare-values` supports the dtype.
 -   [ ] `assert/is-<dtype>array` exists.
 -   [ ] The ndarray metadata and casting tables include the dtype.
