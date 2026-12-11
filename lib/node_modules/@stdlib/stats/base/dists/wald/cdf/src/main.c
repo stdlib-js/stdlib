@@ -23,6 +23,7 @@
 #include "stdlib/math/base/special/erfc.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a Wald distribution with mean `mu` and shape parameter `lambda` at a value `x`.
@@ -50,7 +51,7 @@ double stdlib_base_dists_wald_cdf( const double x, const double mu, const double
 		mu <= 0.0 ||
 		lambda < 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( lambda == 0.0 ) {
 		return ( x < mu ) ? 0.0 : 1.0;
