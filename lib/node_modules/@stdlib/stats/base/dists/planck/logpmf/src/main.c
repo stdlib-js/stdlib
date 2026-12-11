@@ -22,6 +22,7 @@
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/constants/float64/ninf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the natural logarithm of the probability mass function (PMF) for a Planck distribution with shape parameter `lambda`.
@@ -36,7 +37,7 @@
 */
 double stdlib_base_dists_planck_logpmf( const double x, const double lambda ) {
 	if ( stdlib_base_is_nan( x ) || stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( stdlib_base_is_nonnegative_integer( x ) ) {
 		return stdlib_base_ln( -stdlib_base_expm1( -lambda ) ) - ( lambda * x );
