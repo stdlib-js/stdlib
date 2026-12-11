@@ -8,6 +8,9 @@
     The `-` token on an array references the position after the last element
     (i.e., a nonexistent element), and, thus, the function returns `false`.
 
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
     Parameters
     ----------
     document: Object|Array

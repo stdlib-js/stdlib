@@ -31,9 +31,10 @@
     > var xbuf = [ 1.0, 2.0 ];
     > var x = new {{alias:@stdlib/ndarray/vector/float64}}( xbuf );
 
-    > var uplo = {{alias:@stdlib/ndarray/from-scalar}}( 'upper' );
-    > var trans = {{alias:@stdlib/ndarray/from-scalar}}( 'no-transpose' );
-    > var diag = {{alias:@stdlib/ndarray/from-scalar}}( 'non-unit' );
+    > var uplo = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 'upper' );
+    > var t = 'no-transpose';
+    > var trans = new {{alias:@stdlib/ndarray/tensor0d/generic}}( t );
+    > var diag = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 'non-unit' );
 
     > {{alias}}( [ A, x, uplo, trans, diag ] );
     > x

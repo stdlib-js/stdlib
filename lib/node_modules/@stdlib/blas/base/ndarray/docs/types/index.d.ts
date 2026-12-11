@@ -794,14 +794,12 @@ interface Namespace {
 	*
 	* @example
 	* var vector = require( '@stdlib/ndarray/vector/ctor' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	*
 	* var x = vector( [ 1.0, 2.0, 3.0, 4.0, 5.0 ], 'generic' );
 	* var y = vector( [ 1.0, 1.0, 1.0, 1.0, 1.0 ], 'generic' );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'generic'
-	* });
+	* var alpha = new GenericTensor0D( 5.0 );
 	*
 	* var z = ns.gaxpy( [ x, y, alpha ] );
 	* // returns <ndarray>[ 6.0, 11.0, 16.0, 21.0, 26.0 ]
@@ -1740,15 +1738,12 @@ interface Namespace {
 	*
 	* @example
 	* var Complex128Vector = require( '@stdlib/ndarray/vector/complex128' );
-	* var Complex128 = require( '@stdlib/complex/float64/ctor' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
 	*
 	* var x = new Complex128Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 ] );
 	* var y = new Complex128Vector( [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0 ] );
 	*
-	* var alpha = scalar2ndarray( new Complex128( 1.0, 2.0 ), {
-	*     'dtype': 'complex128'
-	* });
+	* var alpha = new Complex128Tensor0D( 1.0, 2.0 );
 	*
 	* var z = ns.zaxpy( [ x, y, alpha ] );
 	* // returns <ndarray>[ <Complex128>[ -2.0, 5.0 ], <Complex128>[ -4.0, 11.0 ], <Complex128>[ -6.0, 17.0 ], <Complex128>[ -8.0, 23.0 ], <Complex128>[ -10.0, 29.0 ] ]

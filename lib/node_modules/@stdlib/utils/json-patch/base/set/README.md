@@ -86,8 +86,10 @@ var out = set( doc, [], [ 1, 2 ] );
 
 -   Only objects and arrays along the path are shallow-cloned. All other subtrees keep their original references (structural sharing).
 -   If `tokens` is empty (i.e., a root pointer), returns `value` directly (i.e., root replacement).
--   The function throws an `Error` if any token is an unsafe value (e.g., `__proto__`, `constructor`).
+-   The function assumes that `tokens` contains valid, safe reference tokens (e.g., excluding `__proto__`, `constructor`, and `prototype`).
+-   The function throws a `TypeError` if `tokens` is non-empty and the first argument is not a plain object or an array.
 -   The function throws a `TypeError` if an intermediate path segment references a non-traversable value (e.g., a string or number).
+-   The function throws a `RangeError` if an array index exceeds the array length.
 
 </section>
 

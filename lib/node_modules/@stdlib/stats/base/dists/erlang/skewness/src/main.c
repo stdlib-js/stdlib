@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/erlang/skewness.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -38,7 +39,7 @@ double stdlib_base_dists_erlang_skewness( const int32_t k, const double lambda )
 		stdlib_base_is_nan( lambda ) ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 2.0 / stdlib_base_sqrt( (double)k );
 }
