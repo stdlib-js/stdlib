@@ -39,6 +39,7 @@
 #include "stdlib/constants/float32/significand_mask.h"
 #include "stdlib/number/float32/base/to_word.h"
 #include "stdlib/number/float32/base/from_word.h"
+#include "stdlib/constants/float32/nan.h"
 #include <stdint.h>
 
 // VARIABLES //
@@ -135,7 +136,7 @@ float stdlib_base_log1pf( const float x ) {
 			if ( x == -1.0f ) {
 				return STDLIB_CONSTANT_FLOAT32_NINF;
 			}
-			return 0.0f / 0.0f; // NaN
+			return STDLIB_CONSTANT_FLOAT32_NAN;
 		}
 		if ( ax < TWO_NEG_15 ) { // |x| < 2**-15
 			if ( ( TWO25 + x > 0.0f ) && ( ax < TWO_NEG_24 ) ) { // |x| < 2**-24
