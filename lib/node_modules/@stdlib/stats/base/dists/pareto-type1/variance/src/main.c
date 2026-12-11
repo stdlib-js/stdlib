@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of a Pareto (Type I) distribution.
@@ -39,7 +40,7 @@ double stdlib_base_dists_pareto_type1_variance( const double alpha, const double
 		stdlib_base_is_nan( beta ) ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( alpha < 2.0 ) {
 		return STDLIB_CONSTANT_FLOAT64_PINF;

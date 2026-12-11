@@ -1,0 +1,96 @@
+
+{{alias}}( a, b )
+    Tests whether a 64-bit unsigned integer is greater than another 64-bit
+    unsigned integer.
+
+    Parameters
+    ----------
+    a: Uint64
+        First 64-bit unsigned integer.
+
+    b: Uint64
+        Second 64-bit unsigned integer.
+
+    Returns
+    -------
+    out: boolean
+        Result.
+
+    Examples
+    --------
+    > var a = new {{alias:@stdlib/number/uint64/ctor}}( 5678 )
+    <Uint64>[ 5678n ]
+    > var b = new {{alias:@stdlib/number/uint64/ctor}}( 1234 )
+    <Uint64>[ 1234n ]
+    > var v = {{alias}}( a, b )
+    true
+
+
+{{alias}}.words( ah, al, bh, bl )
+    Tests whether a 64-bit unsigned integer is greater than another 64-bit
+    unsigned integer using word comparison.
+
+    Parameters
+    ----------
+    ah: integer
+        High 32-bit word of the first 64-bit unsigned integer.
+
+    al: integer
+        Low 32-bit word of the first 64-bit unsigned integer.
+
+    bh: integer
+        High 32-bit word of the second 64-bit unsigned integer.
+
+    bl: integer
+        Low 32-bit word of the second 64-bit unsigned integer.
+
+    Returns
+    -------
+    out: boolean
+        Result.
+
+    Examples
+    --------
+    > var v = {{alias}}.words( 0, 10, 0, 5 )
+    true
+
+
+{{alias}}.strided( a, strideA, offsetA, b, strideB, offsetB )
+    Tests whether a 64-bit unsigned integer is greater than another 64-bit
+    unsigned integer stored in integer-valued strided array views.
+
+    Parameters
+    ----------
+    a: ArrayLike<integer>
+        First 64-bit unsigned integer strided array view.
+
+    strideA: integer
+        Stride length for `a`.
+
+    offsetA: integer
+        Starting index for `a`.
+
+    b: ArrayLike<integer>
+        Second 64-bit unsigned integer strided array view.
+
+    strideB: integer
+        Stride length for `b`.
+
+    offsetB: integer
+        Starting index for `b`.
+
+    Returns
+    -------
+    out: boolean
+        Result.
+
+    Examples
+    --------
+    > var a = new {{alias:@stdlib/array/uint32}}( [ 0, 10 ] );
+    > var b = new {{alias:@stdlib/array/uint32}}( [ 0, 5 ] );
+    > var v = {{alias}}.strided( a, 1, 0, b, 1, 0 )
+    true
+
+    See Also
+    --------
+
