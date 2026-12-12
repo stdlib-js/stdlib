@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/pareto-type1/mode.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the mode of a Pareto (Type I) distribution.
@@ -37,7 +38,7 @@ double stdlib_base_dists_pareto_type1_mode( const double alpha, const double bet
 		stdlib_base_is_nan( beta ) ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return beta;
 }
