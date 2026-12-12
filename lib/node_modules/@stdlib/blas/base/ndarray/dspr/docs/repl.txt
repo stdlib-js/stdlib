@@ -30,9 +30,8 @@
     > var apbuf = [ 1.0, 2.0, 3.0, 1.0, 2.0, 1.0 ];
     > var AP = new {{alias:@stdlib/ndarray/vector/float64}}( apbuf );
 
-    > var uplo = {{alias:@stdlib/ndarray/from-scalar}}( 'upper' );
-    > var opts = { 'dtype': 'float64' };
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var uplo = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 'upper' );
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
 
     > {{alias}}( [ x, AP, uplo, alpha ] );
     > AP
