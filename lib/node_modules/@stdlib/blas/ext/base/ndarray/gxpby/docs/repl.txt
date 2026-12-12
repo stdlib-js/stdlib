@@ -1,0 +1,36 @@
+
+{{alias}}( arrays )
+    Adds a one-dimensional ndarray to a second one-dimensional ndarray
+    multiplied by a scalar constant.
+
+    The output ndarray is modified *in-place* (i.e., the output ndarray is
+    *mutated*).
+
+    Parameters
+    ----------
+    arrays: ArrayLikeObject<ndarray>
+        Array-like object containing the following ndarrays:
+
+        - a one-dimensional input ndarray.
+        - a one-dimensional output ndarray.
+        - a zero-dimensional ndarray containing the scalar constant by which to
+        multiply the output ndarray.
+
+    Returns
+    -------
+    out: ndarray
+        Output ndarray.
+
+    Examples
+    --------
+    > var xbuf = [ 1.0, 2.0, 3.0, 4.0 ];
+    > var x = {{alias:@stdlib/ndarray/vector/ctor}}( xbuf, 'generic' );
+    > var ybuf = [ 2.0, 3.0, 4.0, 5.0 ];
+    > var y = {{alias:@stdlib/ndarray/vector/ctor}}( ybuf, 'generic' );
+    > var beta = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 3.0 );
+    > {{alias}}( [ x, y, beta ] )
+    <ndarray>[ 7.0, 11.0, 15.0, 19.0 ]
+
+    See Also
+    --------
+
