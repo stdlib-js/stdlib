@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/uniform/entropy.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the differential entropy of a uniform distribution.
@@ -37,7 +38,7 @@ double stdlib_base_dists_uniform_entropy( const double a, const double b ) {
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_ln( b - a );
 }

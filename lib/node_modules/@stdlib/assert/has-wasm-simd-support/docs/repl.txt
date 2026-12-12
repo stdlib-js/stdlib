@@ -1,0 +1,21 @@
+
+{{alias}}()
+    Tests for native WebAssembly SIMD support.
+
+    A runtime environment may support standard WebAssembly without supporting
+    WebAssembly SIMD.
+
+    Returns
+    -------
+    bool: boolean
+        Boolean indicating if an environment has native WebAssembly SIMD
+        support.
+
+    Examples
+    --------
+    > var bool = {{alias}}()
+    <boolean>
+
+    See Also
+    --------
+

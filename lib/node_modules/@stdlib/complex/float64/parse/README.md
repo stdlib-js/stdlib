@@ -75,21 +75,11 @@ For details on the string format, see [Complex128][@stdlib/complex/float64/ctor]
 
 ```javascript
 var parseComplex128 = require( '@stdlib/complex/float64/parse' );
-var isComplex128 = require( '@stdlib/assert/is-complex128' );
-var real = require( '@stdlib/complex/float64/real' );
-var imag = require( '@stdlib/complex/float64/imag' );
 
 var str = '1e3 - 2.75i';
 
 var z = parseComplex128( str );
-var bool = isComplex128( z );
-// returns true
-
-bool = ( real( z ) === 1e3 );
-// returns true
-
-bool = ( imag( z ) === -2.75 );
-// returns true
+// returns <Complex128>[ 1000.0, -2.75 ]
 ```
 
 </section>

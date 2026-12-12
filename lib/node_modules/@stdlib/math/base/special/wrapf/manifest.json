@@ -40,7 +40,8 @@
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/math/base/special/truncf",
         "@stdlib/math/base/special/fmodf",
-        "@stdlib/math/base/assert/is-negative-zerof"
+        "@stdlib/math/base/assert/is-negative-zerof",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -57,7 +58,8 @@
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/math/base/special/truncf",
         "@stdlib/math/base/special/fmodf",
-        "@stdlib/math/base/assert/is-negative-zerof"
+        "@stdlib/math/base/assert/is-negative-zerof",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -74,7 +76,8 @@
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/math/base/special/truncf",
         "@stdlib/math/base/special/fmodf",
-        "@stdlib/math/base/assert/is-negative-zerof"
+        "@stdlib/math/base/assert/is-negative-zerof",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]
