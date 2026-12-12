@@ -136,6 +136,9 @@ jobs:
         if: success() || failure()
         env:
           FILES: ${{ steps.changed-files.outputs.files }}
+
+          # Provide a token so that the editorconfig-checker binary download is authenticated, thus avoiding rate limiting:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           make lint-editorconfig-files EDITORCONFIG_FORMAT=github-actions FILES="$FILES"
 
