@@ -22,6 +22,7 @@
 #include "stdlib/math/base/special/lnf.h"
 #include "stdlib/constants/float32/pinf.h"
 #include "stdlib/constants/float32/ninf.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the logit function for a single-precision floating-point number.
@@ -35,10 +36,10 @@
 */
 float stdlib_base_logitf( const float p ) {
 	if ( stdlib_base_is_nanf( p ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( !stdlib_base_is_probabilityf( p ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( p == 0.0f ) {
 		return STDLIB_CONSTANT_FLOAT32_NINF;
