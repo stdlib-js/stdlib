@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/bradford/mean.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the expected value of a Bradford distribution with shape parameter `c`.
@@ -33,7 +34,7 @@
 double stdlib_base_dists_bradford_mean( const double c ) {
 	double k;
 	if ( stdlib_base_is_nan( c ) || c <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	k = stdlib_base_ln( 1.0 + c );
 	return ( c - k ) / ( c * k );

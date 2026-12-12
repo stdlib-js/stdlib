@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/bernoulli/kurtosis.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis of a Bernoulli distribution.
@@ -40,7 +41,7 @@ double stdlib_base_dists_bernoulli_kurtosis( const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	pq = p * ( 1.0 - p );
 	return ( 1.0/pq ) - 6.0;
