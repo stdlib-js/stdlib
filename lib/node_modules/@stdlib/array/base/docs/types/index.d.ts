@@ -1863,7 +1863,7 @@ interface Namespace {
 	* var x3 = [ 2, 9, 3, 6, 5 ];
 	* var x4 = [ false, true, false, true, true ];
 	*
-	* var n = ns.countIfs( x0, predicate0, x1, predicate1, x3, predicate3, x4, predicate4 );
+	* var n = ns.countIfs( x0, predicate0, x1, predicate1, x2, predicate2, x3, predicate3, x4, predicate4 );
 	* // returns 2
 	*/
 	countIfs: typeof countIfs;
@@ -2698,11 +2698,11 @@ interface Namespace {
 	*
 	* @example
 	* var out = ns.fillednd( 0.0, [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3 ] );
-	* // returns [ [ [ [ [ [ [ [ [ [ [ 0.0, 0.0, 0.0 ] ] ] ] ] ] ] ] ] ]
+	* // returns [ [ [ [ [ [ [ [ [ [ [ 0.0, 0.0, 0.0 ] ] ] ] ] ] ] ] ] ] ]
 	*
 	* @example
 	* var out = ns.fillednd( 'beep', [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3 ] );
-	* // returns [ [ [ [ [ [ [ [ [ [ [ 'beep', 'beep', 'beep' ] ] ] ] ] ] ] ] ] ]
+	* // returns [ [ [ [ [ [ [ [ [ [ [ 'beep', 'beep', 'beep' ] ] ] ] ] ] ] ] ] ] ]
 	*/
 	fillednd: typeof fillednd;
 
@@ -2802,7 +2802,7 @@ interface Namespace {
 	* var x = [ [ 1, 2 ], [ 3, 4 ] ];
 	*
 	* var out = ns.flattenBy( x, [ 2, 2 ], false, scale );
-	* // returns [ 1, 2, 3, 4 ]
+	* // returns [ 2, 4, 6, 8 ]
 	*
 	* @example
 	* function scale( v ) {
@@ -2812,7 +2812,7 @@ interface Namespace {
 	* var x = [ [ 1, 2 ], [ 3, 4 ] ];
 	*
 	* var out = ns.flattenBy( x, [ 2, 2 ], true, scale );
-	* // returns [ 1, 3, 2, 4 ]
+	* // returns [ 2, 6, 4, 8 ]
 	*/
 	flattenBy: typeof flattenBy;
 
@@ -4149,10 +4149,14 @@ interface Namespace {
 	* @example
 	* var x = [ 1, 2, 3, 4 ];
 	* var y = [ 5, 6, 7, 8 ];
+	* var z = [ 1, 1, 1, 1 ];
+	* var u = [ 0, 0, 0, 0 ];
+	* var v = [ 1, 2, 3, 4 ];
+	* var w = [ 5, 6, 7, 8 ];
 	* var mask = [ 0, 1, 0, 1 ];
 	*
-	* var out = ns.mskfiltern( x, y, mask );
-	* // returns [ [ 2, 4 ], [ 6, 8 ] ]
+	* var out = ns.mskfiltern( x, y, z, u, v, w, mask );
+	* // returns [ [ 2, 4 ], [ 6, 8 ], [ 1, 1 ], [ 0, 0 ], [ 2, 4 ], [ 6, 8 ] ]
 	*/
 	mskfiltern: typeof mskfiltern;
 
