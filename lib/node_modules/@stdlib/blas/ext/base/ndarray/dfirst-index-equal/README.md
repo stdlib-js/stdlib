@@ -42,14 +42,12 @@ Returns the index of the first element in a one-dimensional double-precision flo
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0 ] );
 var y = new Float64Vector( [ 0.0, 0.0, 3.0, 0.0 ] );
 
-var fromIndex = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var fromIndex = new GenericTensor0D( 0 );
 
 var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 // returns 2
@@ -67,14 +65,12 @@ If the function is unable to find an element in the first one-dimensional input 
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0 ] );
 var y = new Float64Vector( [ 5.0, 6.0, 7.0, 8.0 ] );
 
-var fromIndex = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var fromIndex = new GenericTensor0D( 0 );
 
 var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 // returns -1
@@ -103,7 +99,7 @@ var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
 var dfirstIndexEqual = require( '@stdlib/blas/ext/base/ndarray/dfirst-index-equal' );
@@ -117,9 +113,7 @@ console.log( ndarray2array( x ) );
 var y = discreteUniform( [ 10 ], 0, 10, opts );
 console.log( ndarray2array( y ) );
 
-var fromIndex = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var fromIndex = new GenericTensor0D( 0 );
 console.log( 'From Index:', ndarraylike2scalar( fromIndex ) );
 
 var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
