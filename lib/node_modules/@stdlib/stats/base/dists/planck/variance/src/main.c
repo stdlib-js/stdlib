@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/math/base/special/expm1.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of a Planck distribution.
@@ -34,7 +35,7 @@
 double stdlib_base_dists_planck_variance( const double lambda ) {
 	double temp;
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	temp = stdlib_base_expm1( -lambda );
 	return stdlib_base_exp( -lambda ) / ( temp * temp );
