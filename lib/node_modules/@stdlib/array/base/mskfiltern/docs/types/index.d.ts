@@ -142,7 +142,7 @@ declare function mskfiltern<T = unknown, U = unknown, V = unknown, W = unknown, 
 * var out = mskfiltern( x, y, z, u, v, w, mask );
 * // returns [ [ 2, 4 ], [ 6, 8 ], [ 1, 1 ], [ 0, 0 ], [ 2, 4 ], [ 6, 8 ] ]
 */
-declare function mskfiltern<T = unknown, U = unknown>( x: Collection<T>, y: Collection<U>, ...arrays: Array<Collection<V>> ): Array<Array<T|U|V>>;
+declare function mskfiltern<T = unknown, U = unknown, V = unknown>( x: Collection<T>, y: Collection<U>, ...arrays: Array<Collection<V>> ): Array<Array<T|U|V>>;
 
 
 // EXPORTS //
