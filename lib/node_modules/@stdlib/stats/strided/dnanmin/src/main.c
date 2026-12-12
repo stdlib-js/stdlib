@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/strided/dnanmin.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/assert/is_negative_zero.h"
 #include "stdlib/strided/base/stride2offset.h"
@@ -51,7 +52,7 @@ double API_SUFFIX(stdlib_strided_dnanmin_ndarray)( const CBLAS_INT N, const doub
 	double v;
 
 	if ( N <= 0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return X[ offsetX ];
@@ -65,7 +66,7 @@ double API_SUFFIX(stdlib_strided_dnanmin_ndarray)( const CBLAS_INT N, const doub
 		ix += strideX;
 	}
 	if ( i == N ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	min = v;
 	i += 1;

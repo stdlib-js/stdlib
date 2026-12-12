@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/bernoulli/variance.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of a Bernoulli distribution.
@@ -35,7 +36,7 @@ double stdlib_base_dists_bernoulli_variance( const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return p * ( 1.0-p );
 }

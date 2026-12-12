@@ -20,6 +20,7 @@
 #include "stdlib/complex/float64/ctor.h"
 #include "stdlib/complex/float64/real.h"
 #include "stdlib/complex/float64/imag.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdio.h>
 
 int main( void ) {
@@ -27,7 +28,7 @@ int main( void ) {
 		stdlib_complex128( 3.14, 1.0 ),
 		stdlib_complex128( -3.14, -1.0 ),
 		stdlib_complex128( 0.0, 0.0 ),
-		stdlib_complex128( 0.0/0.0, 0.0/0.0 )
+		stdlib_complex128( STDLIB_CONSTANT_FLOAT64_NAN, STDLIB_CONSTANT_FLOAT64_NAN )
 	};
 
 	float y;

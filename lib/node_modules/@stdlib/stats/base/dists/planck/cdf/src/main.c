@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/floor.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a Planck distribution with shape parameter `lambda` at a value `x`.
@@ -39,7 +40,7 @@ double stdlib_base_dists_planck_cdf( const double x, const double lambda ) {
 		stdlib_base_is_nan( lambda ) ||
 		lambda <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < 0.0 ) {
 		return 0.0;
