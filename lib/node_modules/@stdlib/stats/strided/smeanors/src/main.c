@@ -20,6 +20,7 @@
 #include "stdlib/blas/ext/base/ssumors.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the arithmetic mean of a single-precision floating-point strided array using ordinary recursive summation.
@@ -45,7 +46,7 @@ float API_SUFFIX(stdlib_strided_smeanors)( const CBLAS_INT N, const float *X, co
 */
 float API_SUFFIX(stdlib_strided_smeanors_ndarray)( const CBLAS_INT N, const float *X, const CBLAS_INT strideX, const CBLAS_INT offsetX ) {
 	if ( N <= 0 ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return X[ offsetX ];

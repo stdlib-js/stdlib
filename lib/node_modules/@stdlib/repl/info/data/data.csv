@@ -4118,7 +4118,7 @@ iterPop,"\niterPop( iterator:Object[, clbk:Function[, thisArg:any]] )\n    Retur
 iterPositiveEvenIntegersSeq,"\niterPositiveEvenIntegersSeq( [options:Object] )\n    Returns an iterator which generates a sequence of positive even integers.\n"
 iterPositiveIntegersSeq,"\niterPositiveIntegersSeq( [options:Object] )\n    Returns an iterator which generates a positive integer sequence.\n"
 iterPositiveOddIntegersSeq,"\niterPositiveOddIntegersSeq( [options:Object] )\n    Returns an iterator which generates a sequence of positive odd integers.\n"
-iterPow,"\niterPow( base:Object|number, exponent:Object|number )\n    Returns an iterator which iteratively evaluates the exponential function.\n"
+iterPow,"\niterPow( base:Object|number, exponent:Object|number )\n    Returns an iterator which iteratively evaluates the power function (i.e.,\n    `base` raised to the power `exponent`).\n"
 iterPrimesSeq,"\niterPrimesSeq( [options:Object] )\n    Returns an iterator which generates a sequence of prime numbers.\n"
 iterprod,"\niterprod( iterator:Object )\n    Computes the product of all iterated values.\n"
 iterPulse,"\niterPulse( [options:Object] )\n    Returns an iterator which generates a pulse waveform.\n"
