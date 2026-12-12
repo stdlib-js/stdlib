@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/bernoulli/median.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the median of a Bernoulli distribution.
@@ -27,11 +28,11 @@
 *
 * @example
 * double y = stdlib_base_dists_bernoulli_median( 0.1 );
-* // returns 0
+* // returns 0.0
 *
 * @example
 * double y = stdlib_base_dists_bernoulli_median( 0.8 );
-* // returns 1
+* // returns 1.0
 */
 double stdlib_base_dists_bernoulli_median( const double p ) {
 	if (
@@ -39,7 +40,7 @@ double stdlib_base_dists_bernoulli_median( const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
-	return ( p <= 0.5 ) ? 0 : 1;
+	return ( p <= 0.5 ) ? 0.0 : 1.0;
 }

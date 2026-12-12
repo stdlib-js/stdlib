@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the standard deviation of a Planck distribution with shape parameter `λ`.
@@ -34,7 +35,7 @@
 */
 double stdlib_base_dists_planck_stdev( const double lambda ) {
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_sqrt( stdlib_base_exp( -lambda )  ) / stdlib_base_abs( stdlib_base_expm1( -lambda ) );
 }

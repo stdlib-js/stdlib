@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the differential entropy of a Planck distribution.
@@ -36,7 +37,7 @@ double stdlib_base_dists_planck_entropy( const double lambda ) {
 	double c;
 
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 
 	c = -stdlib_base_expm1( -lambda );
