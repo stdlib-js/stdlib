@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nonnegative_integer.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the moment-generating function (MGF) for an Erlang distribution with shape parameter `k` and rate parameter `lambda`.
@@ -41,7 +42,7 @@ double stdlib_base_dists_erlang_mgf( const double t, const double k, const doubl
 		lambda <= 0.0 ||
 		t >= lambda
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_pow( 1.0 - ( t / lambda ), -k );
 }

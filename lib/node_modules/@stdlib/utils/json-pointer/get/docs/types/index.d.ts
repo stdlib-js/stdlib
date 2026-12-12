@@ -25,14 +25,15 @@
 *
 * -   Implements retrieval per RFC 6901.
 * -   An empty string pointer refers to the root of the document.
+* -   If a pointer references a nonexistent location in the document, the function returns `undefined`.
+* -   `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent prototype pollution.
 *
 * @param document - JSON document
 * @param pointer - JSON Pointer string
-* @throws first argument must be an object or array
+* @throws first argument must be an object or an array
 * @throws second argument must be a string
-* @throws pointer must resolve to an existing location in the document
+* @throws pointer must be an empty string or begin with `/`
 * @throws tokens must not be prototype pollution vectors
-* @throws array index must be within bounds
 * @returns value at the specified location
 *
 * @example
@@ -46,6 +47,10 @@
 * @example
 * var out = get( { 'foo': 'bar' }, '' );
 * // returns { 'foo': 'bar' }
+*
+* @example
+* var out = get( { 'foo': 'bar' }, '/missing' );
+* // returns undefined
 */
 declare function get( document: Record<string, any> | Array<any>, pointer: string ): any;
 

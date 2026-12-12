@@ -55,7 +55,7 @@
     Examples
     --------
     > var x = {{alias:@stdlib/ndarray/array}}( [ 0.0, 2.0, 0.0, 4.0 ] );
-    > var y = {{alias:@stdlib/ndarray/from-scalar}}( 0.0 );
+    > var y = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 0.0 );
     > var out = {{alias}}( x, y )
     <ndarray>[ 2 ]
 
@@ -113,7 +113,7 @@
     Examples
     --------
     > var x = {{alias:@stdlib/ndarray/array}}( [ 0.0, 2.0, 0.0, 4.0 ] );
-    > var y = {{alias:@stdlib/ndarray/from-scalar}}( 0.0 );
+    > var y = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 0.0 );
     > var out = {{alias:@stdlib/ndarray/zeros}}( [], { 'dtype': 'int32' } );
     > var idx = {{alias}}.assign( x, y, out )
     <ndarray>[ 2 ]

@@ -1,0 +1,48 @@
+
+{{alias}}( document, path )
+    Applies a JSON Patch `remove` operation to a document immutably.
+
+    If the target location specifies an object member, the member is removed
+    from the object.
+
+    If the target location specifies an array index, the element at the
+    specified index is removed, and any subsequent elements are shifted one
+    position to the left.
+
+    The target location must exist. As the `-` token on an array references a
+    nonexistent element, a path whose last reference token is `-` is invalid.
+
+    The root of a document cannot be removed.
+
+    The function does not mutate the input document. Only objects and arrays
+    along the target path are shallow-cloned. All other subtrees retain their
+    original references (structural sharing).
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
+    Parameters
+    ----------
+    document: Object|Array
+        Source JSON document.
+
+    path: string
+        JSON Pointer string.
+
+    Returns
+    -------
+    out: Object|Array
+        New document with the value removed.
+
+    Examples
+    --------
+    > var doc = { 'foo': 'bar', 'baz': 'qux' };
+    > var out = {{alias}}( doc, '/baz' )
+    { 'foo': 'bar' }
+    > doc = { 'foo': [ 1, 2, 3 ] };
+    > out = {{alias}}( doc, '/foo/1' )
+    { 'foo': [ 1, 3 ] }
+
+    See Also
+    --------
+

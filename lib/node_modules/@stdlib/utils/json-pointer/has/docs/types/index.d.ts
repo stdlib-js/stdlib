@@ -27,9 +27,14 @@
 * -   The function returns `true` if the pointer resolves to an existing property or array element; otherwise, the function returns `false`.
 * -   An empty string pointer refers to the root of the document, and the function returns `true` for any valid object or array.
 * -   The `-` token on an array references the position after the last element (i.e., a nonexistent element), and, thus, the function returns `false`.
+* -   `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent prototype pollution.
 *
 * @param document - JSON document
 * @param pointer - JSON Pointer string
+* @throws first argument must be an object or an array
+* @throws second argument must be a string
+* @throws pointer must be an empty string or begin with `/`
+* @throws tokens must not be prototype pollution vectors
 * @returns boolean indicating if pointer resolves
 *
 * @example

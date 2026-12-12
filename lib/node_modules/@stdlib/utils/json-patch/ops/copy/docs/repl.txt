@@ -1,0 +1,54 @@
+
+{{alias}}( document, from, path )
+    Applies a JSON Patch `copy` operation to a document immutably.
+
+    The operation copies the value at the `from` location to the target
+    location. The operation is functionally identical to an `add` operation at
+    the target location using the value at the `from` location.
+
+    The `from` location must exist.
+
+    If the target location specifies an array index, the value is inserted
+    into the array at the specified index. The `-` token appends the value to
+    the array.
+
+    The function does not mutate the input document. Only objects and arrays
+    along the target path are shallow-cloned. All other subtrees retain their
+    original references (structural sharing).
+
+    The function deep copies the value at the `from` location.
+
+    The object or array which will contain the value (i.e., the target
+    location's parent) must exist.
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
+    Parameters
+    ----------
+    document: Object|Array
+        Source JSON document.
+
+    from: string
+        JSON Pointer string referencing the location of the value to copy.
+
+    path: string
+        JSON Pointer string referencing the target location.
+
+    Returns
+    -------
+    out: any
+        New document with the value copied.
+
+    Examples
+    --------
+    > var doc = { 'foo': { 'bar': 1 } };
+    > var out = {{alias}}( doc, '/foo/bar', '/baz' )
+    { 'foo': { 'bar': 1 }, 'baz': 1 }
+    > doc = { 'foo': [ 1, 2, 3 ] };
+    > out = {{alias}}( doc, '/foo/2', '/foo/0' )
+    { 'foo': [ 3, 1, 2, 3 ] }
+
+    See Also
+    --------
+

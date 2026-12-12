@@ -732,12 +732,10 @@ interface Namespace {
 	*
 	* @example
 	* var array = require( '@stdlib/ndarray/array' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 	*
 	* var x = array( [ 0.0, 2.0, 0.0 ] );
-	* var y = scalar2ndarray( 0.0, {
-	*     'dtype': 'float64'
-	* } );
+	* var y = new Float64Tensor0D( 0.0 );
 	*
 	* var out = ns.lastIndexEqual( x, y );
 	* // returns <ndarray>[ 2 ]
@@ -745,15 +743,13 @@ interface Namespace {
 	* @example
 	* var zeros = require( '@stdlib/ndarray/zeros' );
 	* var array = require( '@stdlib/ndarray/array' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 	*
 	* var x = array( [ 0.0, 2.0, 0.0, 0.0, 5.0, 6.0 ] );
-	* var y = scalar2ndarray( 0.0, {
-	*     'dtype': 'float64'
-	* } );
+	* var y = new Float64Tensor0D( 0.0 );
 	* var z = zeros( [], {
 	*     'dtype': 'int32'
-	* } );
+	* });
 	*
 	* var out = ns.lastIndexEqual.assign( x, y, 2, z );
 	* // returns <ndarray>[ 2 ]
