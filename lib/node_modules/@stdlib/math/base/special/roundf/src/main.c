@@ -20,6 +20,7 @@
 #include "stdlib/math/base/special/floorf.h"
 #include "stdlib/math/base/assert/is_nanf.h"
 #include "stdlib/math/base/assert/is_negative_zerof.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Rounds a single-precision floating-point number to the nearest integer.
@@ -33,7 +34,7 @@
 */
 float stdlib_base_roundf( const float x ) {
 	if ( stdlib_base_is_nanf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( stdlib_base_is_negative_zerof( x ) || ( x >= -0.5f && x < 0.0f ) ) {
 		return -0.0f; // -0

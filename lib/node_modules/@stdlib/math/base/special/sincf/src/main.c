@@ -21,6 +21,7 @@
 #include "stdlib/math/base/assert/is_nanf.h"
 #include "stdlib/math/base/assert/is_infinitef.h"
 #include "stdlib/constants/float32/pi.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the normalized cardinal sine of a single-precision floating-point number.
@@ -53,7 +54,7 @@
 */
 float stdlib_base_sincf( const float x ) {
 	if ( stdlib_base_is_nanf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( stdlib_base_is_infinitef( x ) ) {
 		return 0.0f;

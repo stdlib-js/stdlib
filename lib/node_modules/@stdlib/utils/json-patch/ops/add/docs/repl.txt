@@ -1,0 +1,59 @@
+
+{{alias}}( document, path, value )
+    Applies a JSON Patch `add` operation to a document immutably.
+
+    If the target location specifies an object member which does not exist, a
+    new member is added to the object. If the member already exists, the
+    member's value is replaced.
+
+    If the target location specifies an array index, the value is inserted
+    into the array at the specified index. The `-` token appends the value to
+    the array.
+
+    If `path` is an empty string (i.e., a root pointer), the function returns a
+    copy of `value` (i.e., root replacement).
+
+    The function does not mutate the input document. Only objects and arrays
+    along the target path are shallow-cloned. All other subtrees retain their
+    original references (structural sharing).
+
+    The function deep-copies the provided `value`.
+
+    The object or array which will contain the value (i.e., the target
+    location's parent) must exist.
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
+    Parameters
+    ----------
+    document: Object|Array
+        Source JSON document.
+
+    path: string
+        JSON Pointer string.
+
+    value: any
+        Value to add.
+
+    Returns
+    -------
+    out: any
+        New document with the value added.
+
+    Examples
+    --------
+    > var doc = { 'foo': 'bar' };
+    > var out = {{alias}}( doc, '/baz', 'qux' )
+    { 'foo': 'bar', 'baz': 'qux' }
+    > doc = { 'foo': [ 1, 2, 3 ] };
+    > out = {{alias}}( doc, '/foo/1', 99 )
+    { 'foo': [ 1, 99, 2, 3 ] }
+    > out = {{alias}}( doc, '/foo/-', 4 )
+    { 'foo': [ 1, 2, 3, 4 ] }
+    > out = {{alias}}( doc, '', [ 1, 2 ] )
+    [ 1, 2 ]
+
+    See Also
+    --------
+
