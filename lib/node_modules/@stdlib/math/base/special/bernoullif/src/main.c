@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/bernoullif.h"
 #include "stdlib/constants/float32/ninf.h"
 #include "stdlib/constants/float32/pinf.h"
+#include "stdlib/constants/float32/nan.h"
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -74,7 +75,7 @@ static const int32_t MAX_BERNOULLI = 64;
 */
 float stdlib_base_bernoullif( const float n ) {
 	if ( !stdlib_base_is_nonnegative_integerf( n ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( n == 1.0f ) {
 		return 0.5f;
