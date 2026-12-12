@@ -31,7 +31,7 @@
     --------
     > var x = new {{alias:@stdlib/ndarray/vector/float64}}( [ 1.0, 2.0, 3.0, 4.0 ] );
     > var y = new {{alias:@stdlib/ndarray/vector/float64}}( [ 0.0, 0.0, 3.0, 0.0 ] );
-    > var i = {{alias:@stdlib/ndarray/from-scalar}}( 0, { 'dtype': 'generic' } );
+    > var i = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 0 );
     > {{alias}}( [ x, y, i ] )
     2
 
