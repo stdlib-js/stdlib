@@ -20,6 +20,7 @@
 #include "stdlib/stats/base/dists/wald/cdf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 static const double MAX_ITERATIONS = 1e4;
 
@@ -94,7 +95,7 @@ double stdlib_base_dists_wald_quantile( const double p, const double mu, const d
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( lambda == 0.0 ) {
 		return mu;
