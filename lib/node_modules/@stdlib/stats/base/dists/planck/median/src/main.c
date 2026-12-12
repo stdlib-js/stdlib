@@ -19,6 +19,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ceil.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the median of a Planck distribution with shape parameter `lambda`.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_planck_median( const double lambda ) {
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_ceil( -stdlib_base_ln( 0.5 ) / lambda ) - 1.0;
 }
