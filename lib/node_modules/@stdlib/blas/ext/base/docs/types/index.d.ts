@@ -7895,23 +7895,27 @@ interface Namespace {
 	* @param N - number of indexed elements
 	* @param x - input array
 	* @param strideX - stride length for `x`
-	* @param out - output array whose first element is the sum and whose second element is the number of non-NaN elements
-	* @param strideOut - stride length for `out`
-	* @returns output array
+	* @param sum - array containing a single element which is overwritten by the sum
+	* @param count - array containing a single element which is overwritten by the number of non-NaN elements
+	* @returns void
 	*
 	* @example
 	* var x = [ 1.0, -2.0, NaN, 2.0 ];
-	* var out = [ 0.0, 0 ];
+	* var sum = [ 0.0 ];
+	* var count = [ 0 ];
 	*
-	* var v = ns.gnannsumkbn( x.length, x, 1, out, 1 );
-	* // returns [ 1.0, 3 ]
+	* ns.gnannsumkbn( x.length, x, 1, sum, count );
+	* // sum => [ 1.0 ]
+	* // count => [ 3 ]
 	*
 	* @example
 	* var x = [ 1.0, -2.0, NaN, 2.0 ];
-	* var out = [ 0.0, 0 ];
+	* var sum = [ 0.0 ];
+	* var count = [ 0 ];
 	*
-	* var v = ns.gnannsumkbn.ndarray( x.length, x, 1, 0, out, 1, 0 );
-	* // returns [ 1.0, 3 ]
+	* ns.gnannsumkbn.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+	* // sum => [ 1.0 ]
+	* // count => [ 3 ]
 	*/
 	gnannsumkbn: typeof gnannsumkbn;
 
