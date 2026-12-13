@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/truncf.h"
 #include "stdlib/math/base/special/fmodf.h"
 #include "stdlib/math/base/assert/is_negative_zerof.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Wraps a single-precision floating-point value to the half-open interval [min,max).
@@ -41,7 +42,7 @@ float stdlib_base_wrapf( const float v, const float min, const float max ) {
 	float vc;
 
 	if ( stdlib_base_is_nanf( v ) || stdlib_base_is_nanf( min ) || stdlib_base_is_nanf( max ) || max <= min ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	maxc = max;
 	minc = min;
