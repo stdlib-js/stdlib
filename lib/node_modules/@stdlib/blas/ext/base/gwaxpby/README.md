@@ -32,6 +32,11 @@ This BLAS extension implements the linear transformation
 \mathbf{w} = \alpha \mathbf{x} + \beta \mathbf{y}
 ```
 
+<!-- <div class="equation" align="center" data-raw-text="\mathbf{w} = \alpha \mathbf{x} + \beta \mathbf{y}" data-equation="eq:waxpby">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@f89bff6f9eb5b66d7285c280a286bd36fc074619/lib/node_modules/@stdlib/blas/ext/base/gwaxpby/docs/img/equation_waxpby.svg" alt="Equation for waxpby operation.">
+    <br>
+</div> -->
+
 <!-- </equation> -->
 
 </section>
