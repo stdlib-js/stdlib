@@ -26,12 +26,7 @@ body:
       value: |
         Use this form when a finite result is inaccurate, or when stdlib returns `Infinity`, `NaN`, or zero where the true result is an ordinary number. For a crash, a wrong type, or other incorrect behavior, use the [bug report](https://github.com/stdlib-js/stdlib/issues/new?template=bug_report.yml) instead.
 
-        Before filing, read the guide to reporting accuracy bugs: [`docs/contributing/reporting_accuracy_bugs.md`](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md). If you are using an AI tool, have it read the guide, too. These sections explain the questions below:
-
-        -   [What a helpful report contains](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#what-a-helpful-report-contains): what to include in each answer, and how to measure error in ULP.
-        -   [Fidelity to the reference implementation](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#fidelity-to-the-reference-implementation): how to find what a package is ported from, for "Other Implementations".
-        -   [Conditioning](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#conditioning): how to tell whether an error comes from the function or the implementation, for "Conditioning".
-        -   [One report at a time](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#one-report-at-a-time): what to do if you found several problems.
+        Before filing, read stdlib's [guide to reporting accuracy bugs](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md).
   - type: textarea
     id: description
     attributes:
