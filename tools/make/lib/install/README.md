@@ -260,15 +260,14 @@ Compiles Node.js native [add-ons][node-js-add-ons].
 $ make install-node-addons
 ```
 
-To compile add-ons which provide an implementation using a SIMD library (e.g., [Highway][highway]), set `SIMD`.
+To compile add-ons with a SIMD library (e.g., [Highway][highway]), install the dependency first and set `SIMD` (and optionally an absolute `SIMD_DIR`):
 
 <!-- run-disable -->
 
 ```bash
+$ make install-deps-highway
 $ make install-node-addons SIMD=highway
 ```
-
-The library is located using `SIMD_DIR`, which is used for both includes and linking. If `SIMD_DIR` is not set and `SIMD=highway`, the directory defaults to the directory created by `make install-deps-highway` (`DEPS_HIGHWAY_BUILD_OUT`), if that directory exists. Otherwise, the compiler's default search paths (e.g., a system installation) are used. Compiling these add-ons requires a C++17-capable compiler. Add-ons which do not provide a SIMD implementation are compiled as usual, and leaving `SIMD` unset preserves the default build.
 
 #### clean-node-addons
 
