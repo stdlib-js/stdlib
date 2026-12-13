@@ -89,6 +89,7 @@ var config = [
 			'**/reports/',
 			'dist/',
 			'.git*',
+			'!.github/',
 
 			// Un-ignore stdlib source (nested `node_modules` directories remain ignored by ESLint's defaults):
 			'!lib/node_modules/'
