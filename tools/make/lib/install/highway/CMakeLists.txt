@@ -20,9 +20,6 @@ project(stdlib_highway LANGUAGES C CXX)
 if(NOT EXISTS "${HIGHWAY_SOURCE}/hwy/highway.h")
     message(FATAL_ERROR "HIGHWAY_SOURCE must refer to a Highway source distribution")
 endif()
-if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release)$")
-    message(FATAL_ERROR "CMAKE_BUILD_TYPE must be Debug or Release")
-endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -41,9 +38,6 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "$<1:${HIGHWAY_SOURCE}>")
 add_subdirectory("${HIGHWAY_SOURCE}" highway)
 add_executable(stdlib_highway_test "${HIGHWAY_TEST_SOURCE}")
 target_link_libraries(stdlib_highway_test PRIVATE hwy)
-if(NOT HIGHWAY_TEST_NAME)
-    set(HIGHWAY_TEST_NAME "test_runtime")
-endif()
 # Write the test executable directly to HIGHWAY_TEST_OUT without per-configuration subdirectories on multi-config generators:
 set_target_properties(stdlib_highway_test PROPERTIES
     OUTPUT_NAME "${HIGHWAY_TEST_NAME}"
