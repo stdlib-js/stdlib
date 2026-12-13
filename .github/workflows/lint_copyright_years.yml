@@ -83,7 +83,7 @@ jobs:
           exit_code=0
 
           echo "## 📄 Copyright Year Check Results" >> $GITHUB_STEP_SUMMARY
-          echo "_Only newly added files are checked for the current year in the copyright notice._" >> $GITHUB_STEP_SUMMARY
+                      echo "_Only newly added files, excluding test fixtures, are checked for the current year in the copyright notice._" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           if [[ -z "$files" ]]; then
@@ -94,6 +94,12 @@ jobs:
 
           for file in $files; do
             if [[ ! -f "$file" ]]; then
+              continue
+            fi
+
+            # Skip test fixtures, as fixtures are frequently copied from other locations and thus intentionally retain their original copyright year:
+            if [[ "$file" == */test/fixtures/* ]]; then
+              echo "⏭️  $file: Skipping test fixture"
               continue
             fi
 
