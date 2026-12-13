@@ -259,6 +259,27 @@ Compiles Node.js native [add-ons][node-js-add-ons].
 $ make install-node-addons
 ```
 
+The command supports the following environment variables:
+
+-   **NODE_ADDONS_PATTERN**: package path pattern; e.g., `blas/base/dasum`.
+-   **NODE_ADDONS_CFLAGS**: C compiler flags to pass to `node-gyp` as `CFLAGS`; e.g., `-ffp-contract=off`.
+-   **NODE_ADDONS_CXXFLAGS**: C++ compiler flags to pass to `node-gyp` as `CXXFLAGS`. Default: the value of `NODE_ADDONS_CFLAGS`.
+-   **FAST_FAIL**: flag indicating whether to immediately exit if unable to install a native add-on.
+
+<!-- run-disable -->
+
+```bash
+$ make install-node-addons NODE_ADDONS_PATTERN='blas/base/dasum'
+```
+
+To disable floating-point contraction when building add-ons locally (e.g., to match CI results on arm64), pass `-ffp-contract=off`:
+
+<!-- run-disable -->
+
+```bash
+$ make install-node-addons NODE_ADDONS_CFLAGS='-ffp-contract=off'
+```
+
 #### clean-node-addons
 
 Removes Node.js native [add-ons][node-js-add-ons].

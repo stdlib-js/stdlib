@@ -58,12 +58,16 @@ The command supports the following environment variables:
 
 -   **TESTS_FILTER**: file path pattern; e.g., `.*/blas/base/dasum/.*`.
 -   **FAST_FAIL**: flag indicating whether to stop running tests upon encountering a test failure.
+-   **TEST_NATIVE_ADDONS**: flag indicating whether to rebuild the native add-ons of the packages under test before running tests. Default: `true` when `TESTS_FILTER` is set to a value other than `.*/.*`; otherwise, `false`.
+-   **TEST_NATIVE_ADDONS_CFLAGS**: C and C++ compiler flags to use when rebuilding native add-ons for testing. Default: `-ffp-contract=off`.
 
 <!-- run-disable -->
 
 ```bash
 $ make test TESTS_FILTER='.*/blas/base/dasum/.*'
 ```
+
+When `TEST_NATIVE_ADDONS` is `true`, the command rebuilds the native add-on of every package containing a matched test file and a `binding.gyp` file, passing `TEST_NATIVE_ADDONS_CFLAGS` as `CFLAGS` and `CXXFLAGS`. This makes local native test results match CI on platforms where the compiler contracts floating-point expressions by default (e.g., clang on arm64), which can otherwise differ from the JavaScript implementation by 1 ulp. Packages without a native add-on are skipped, and release builds are unaffected.
 
 #### test-files
 

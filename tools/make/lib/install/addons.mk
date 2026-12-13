@@ -26,6 +26,25 @@ NODE_GYP ?= $(BIN_DIR)/node-gyp
 # Define command-line options when invoking node-gyp.
 NODE_GYP_FLAGS ?=
 
+# Define additional C compiler flags to use when building add-ons.
+#
+# ## Notes
+#
+# -   Native add-ons read `CFLAGS` from the environment during `node-gyp rebuild`. When set, this variable is passed as `CFLAGS`, replacing any value inherited from the environment.
+# -   Fortran add-ons ignore `CFLAGS`, as their compiler flags are set in each `binding.gyp`.
+#
+# @example
+# make install-node-addons NODE_ADDONS_CFLAGS="-ffp-contract=off"
+NODE_ADDONS_CFLAGS ?=
+
+# Define additional C++ compiler flags to use when building add-ons.
+NODE_ADDONS_CXXFLAGS ?= $(NODE_ADDONS_CFLAGS)
+
+# Define environment variables to pass to node-gyp:
+node_addons_build_env := \
+	$(if $(strip $(NODE_ADDONS_CFLAGS)),CFLAGS="$(NODE_ADDONS_CFLAGS)") \
+	$(if $(strip $(NODE_ADDONS_CXXFLAGS)),CXXFLAGS="$(NODE_ADDONS_CXXFLAGS)")
+
 # Define GYP "defines":
 ifndef NODE_GYP_DEFINES
 	NODE_GYP_DEFINES := fortran_compiler=$(FC)
@@ -80,6 +99,7 @@ ifeq ($(FAIL_FAST), true)
 			MAKEFLAGS= \
 			NODE_PATH="$(NODE_PATH)" \
 			GYP_DEFINES="$(NODE_GYP_DEFINES)" \
+			$(node_addons_build_env) \
 			$(NODE_GYP) $(NODE_GYP_FLAGS) rebuild \
 		|| { echo "Error: failed to build add-on: $$pkg"; exit 1; } \
 	done
@@ -94,6 +114,7 @@ else
 			MAKEFLAGS= \
 			NODE_PATH="$(NODE_PATH)" \
 			GYP_DEFINES="$(NODE_GYP_DEFINES)" \
+			$(node_addons_build_env) \
 			$(NODE_GYP) $(NODE_GYP_FLAGS) rebuild \
 		|| { echo "Error: failed to build add-on: $$pkg"; exit 0; } \
 	done
