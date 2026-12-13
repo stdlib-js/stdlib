@@ -34,7 +34,7 @@ For information about the governance of the stdlib project, see [GOVERNANCE.md][
 -   [anandkaranubc][karan-anand-github] - **Karan Anand** &lt;[anandkarancompsci@gmail.com][karan-anand-email]&gt; (he/him)
 -   [gururaj1512][gururaj-gurram-github] - **Gururaj Gurram** &lt;[gururajgurram1512@gmail.com][gururaj-gurram-email]&gt; (he/him)
 -   [batpigandme][mara-averick-github] - **Mara Averick** &lt;[maraaverick@gmail.com][mara-averick-email]&gt; (she/her)
--   [impawstarlight][abdul-kaium-github] - **AbdulKaium** &lt;[abdulkaium1024@gmail.com][abdul-kaium-email]&gt; (he/him)
+-   [impawstarlight][abdul-kaium-github] - **Abdul Kaium** &lt;[abdulkaium1024@gmail.com][abdul-kaium-email]&gt; (he/him)
 
 <details>
 <summary>Emeriti</summary>
