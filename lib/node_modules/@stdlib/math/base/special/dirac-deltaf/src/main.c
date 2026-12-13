@@ -19,6 +19,7 @@
 #include "stdlib/math/base/special/dirac_deltaf.h"
 #include "stdlib/math/base/assert/is_nanf.h"
 #include "stdlib/constants/float32/pinf.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Evaluates the Dirac delta function for a single-precision floating-point number.
@@ -32,7 +33,7 @@
 */
 float stdlib_base_dirac_deltaf( const float x ) {
 	if ( stdlib_base_is_nanf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( x == 0.0f ) {
 		return STDLIB_CONSTANT_FLOAT32_PINF;
