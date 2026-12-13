@@ -1,0 +1,118 @@
+#/
+# @license Apache-2.0
+#
+# Copyright (c) 2026 The Stdlib Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#/
+
+name: 🎯 Accuracy Report
+description: A function returns a numerically inaccurate result.
+title: "[BUG]: "
+labels: ["Bug", "Numerical Accuracy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a finite result is inaccurate, or when stdlib returns `Infinity`, `NaN`, or zero where the true result is an ordinary number. For a crash, a wrong type, or other incorrect behavior, use the [bug report](https://github.com/stdlib-js/stdlib/issues/new?template=bug_report.yml) instead.
+
+        Before filing, read the guide to reporting accuracy bugs: [`docs/contributing/reporting_accuracy_bugs.md`](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md). If you are using an AI tool, have it read the guide, too. These sections explain the questions below:
+
+        -   [What a helpful report contains](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#what-a-helpful-report-contains): what to include in each answer, and how to measure error in ULP.
+        -   [Fidelity to the reference implementation](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#fidelity-to-the-reference-implementation): how to find what a package is ported from, for "Other Implementations".
+        -   [Conditioning](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#conditioning): how to tell whether an error comes from the function or the implementation, for "Conditioning".
+        -   [One report at a time](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md#one-report-at-a-time): what to do if you found several problems.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Which package is inaccurate, at which inputs, and what goes wrong there? If only the JavaScript or only the C implementation is affected, say which.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide code which runs on `develop`. Write each input so that it parses to the exact value you tested (e.g., 17 significant digits for a double).
+      placeholder: |
+        ```javascript
+        var fcn = require( '@stdlib/path/to/package' );
+
+        var y = fcn( 0.1 );
+        // returns ...
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Results
+      description: What is the reference value at each input, what computed it (e.g., MPFR, Arb, mpmath, or another library, with its version), and to how many digits?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Results
+      description: What does stdlib return at each input, and what is the error in ULP? For double-precision results, `@stdlib/number/float64/base/ulp-difference` computes the error.
+    validations:
+      required: true
+  - type: textarea
+    id: implementations
+    attributes:
+      label: Other Implementations
+      description: What does the implementation this package is ported from return at your inputs? If there is none, what does a well-known library return (e.g., Boost, Julia, R, or SciPy)? Include versions. If you did not check, say so. See "Fidelity to the reference implementation" in the guide.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Does the package call another stdlib function which is inaccurate at the same inputs? If so, report that function instead, and list the packages it affects. Link any related issues.
+  - type: textarea
+    id: conditioning
+    attributes:
+      label: Conditioning
+      description: Optional. If you checked whether the function's conditioning explains the error, how did you check, and what numbers did you get? Any method is fine. See "Conditioning" in the guide.
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions
+      description: Is there anything a maintainer needs to decide before a fix makes sense, such as whether a fix may depart from the reference implementation?
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Which commit on `develop` did you test?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Optional. Which runtime, operating system, and architecture did you use? For the C implementation, include the compiler and its version.
+  - type: textarea
+    id: ai
+    attributes:
+      label: AI Assistance
+      description: If you used AI assistance to find, analyze, or write up this issue, how did you use it?
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      description: Please ensure the following tasks are completed before filing an accuracy report.
+      options:
+        - label: Read and understood the [Code of Conduct](https://github.com/stdlib-js/stdlib/blob/develop/CODE_OF_CONDUCT.md).
+          required: true
+        - label: Searched for existing issues and pull requests.
+          required: true
