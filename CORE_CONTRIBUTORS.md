@@ -30,14 +30,16 @@ For information about the governance of the stdlib project, see [GOVERNANCE.md][
 -   [Planeshifter][philipp-burckhardt-github] - **Philipp Burckhardt** &lt;[pburckhardt@outlook.com][philipp-burckhardt-email]&gt; (he/him)
 -   [gunjjoshi][gunj-joshi-github] - **Gunj Joshi** &lt;[gunjjoshi8372@gmail.com][gunj-joshi-email]&gt; (he/him)
 -   [headlessNode][muhammad-haris-github] - **Muhammad Haris** &lt;[harriskhan047@outlook.com][muhammad-haris-email]&gt; (he/him)
--   [aman-095][aman-bhansali-github] - **Aman Bhansali** &lt;[amanbhansali65@gmail.com][aman-bhansali-email]&gt; (he/him)
 -   [aayush0325][aayush-khanna-github] - **Aayush Khanna** &lt;[aayushiitbhu23@gmail.com][aayush-khanna-email]&gt; (he/him)
 -   [anandkaranubc][karan-anand-github] - **Karan Anand** &lt;[anandkarancompsci@gmail.com][karan-anand-email]&gt; (he/him)
 -   [gururaj1512][gururaj-gurram-github] - **Gururaj Gurram** &lt;[gururajgurram1512@gmail.com][gururaj-gurram-email]&gt; (he/him)
+-   [batpigandme][mara-averick-github] - **Mara Averick** &lt;[maraaverick@gmail.com][mara-averick-email]&gt; (she/her)
+-   [impawstarlight][abdul-kaium-github] - **AbdulKaium** &lt;[abdulkaium1024@gmail.com][abdul-kaium-email]&gt; (he/him)
 
 <details>
 <summary>Emeriti</summary>
 
+-   [aman-095][aman-bhansali-github] - **Aman Bhansali** &lt;[amanbhansali65@gmail.com][aman-bhansali-email]&gt; (he/him)
 -   [rreusser][ricky-reusser-github] - **Ricky Reusser** &lt;[rsreusser@gmail.com][ricky-reusser-email]&gt; (he/him)
 
 </details>
@@ -81,6 +83,14 @@ For information about the governance of the stdlib project, see [GOVERNANCE.md][
 [gururaj-gurram-github]: https://github.com/gururaj1512
 
 [gururaj-gurram-email]: mailto:gururajgurram1512@gmail.com
+
+[mara-averick-github]: https://github.com/batpigandme
+
+[mara-averick-email]: mailto:maraaverick@gmail.com
+
+[abdul-kaium-github]: https://github.com/impawstarlight
+
+[abdul-kaium-email]: mailto:abdulkaium1024@gmail.com
 
 </section>
 
