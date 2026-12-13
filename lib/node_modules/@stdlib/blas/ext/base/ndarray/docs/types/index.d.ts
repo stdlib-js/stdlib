@@ -2027,14 +2027,12 @@ interface Namespace {
 	*
 	* @example
 	* var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	*
 	* var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0 ] );
 	* var y = new Float64Vector( [ 0.0, 0.0, 3.0, 0.0 ] );
 	*
-	* var fromIndex = scalar2ndarray( 0, {
-	*     'dtype': 'generic'
-	* });
+	* var fromIndex = new GenericTensor0D( 0 );
 	*
 	* var idx = ns.dfirstIndexEqual( [ x, y, fromIndex ] );
 	* // returns 2
