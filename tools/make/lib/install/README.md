@@ -269,6 +269,46 @@ Removes Node.js native [add-ons][node-js-add-ons].
 $ make clean-node-addons
 ```
 
+#### rebuild-node-addons
+
+Cleans and compiles Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make rebuild-node-addons
+```
+
+#### install-node-addons-packages
+
+Compiles a specified list of Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make install-node-addons-packages NODE_ADDONS_PACKAGES='@stdlib/blas/base/ddot @stdlib/math/base/assert/is-nan'
+```
+
+#### clean-node-addons-packages
+
+Removes compiled and generated files for a specified list of Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make clean-node-addons-packages NODE_ADDONS_PACKAGES='@stdlib/blas/base/ddot @stdlib/math/base/assert/is-nan'
+```
+
+#### rebuild-node-addons-packages
+
+Cleans and compiles a specified list of Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make rebuild-node-addons-packages NODE_ADDONS_PACKAGES='@stdlib/blas/base/ddot @stdlib/math/base/assert/is-nan'
+```
+
 * * *
 
 <a name="boost"></a>
