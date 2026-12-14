@@ -79,10 +79,13 @@ var out = insert( doc, [ '-' ], 4 );
 ## Notes
 
 -   Only objects and arrays along the path are shallow-cloned. All other subtrees keep their original references (structural sharing).
+-   The function assumes that `tokens` contains valid, safe reference tokens (e.g., excluding `__proto__`, `constructor`, and `prototype`).
 -   The final container must be an array. The value is inserted before the given index via `splice( index, 0, value )`, shifting existing elements right.
 -   The `-` token is resolved to `array.length` (i.e., append).
--   The function throws an `Error` if any token is an unsafe value (e.g., `__proto__`, `constructor`).
--   The function throws a `TypeError` if an intermediate path segment references a non-traversable value (e.g., a string or number).
+-   The function throws a `TypeError` if the first argument is not a plain object or an array.
+-   The function throws an `Error` if `tokens` is empty (i.e., a root pointer), as insertion at the root is not supported.
+-   The function throws a `TypeError` if an intermediate path segment references a non-traversable value (e.g., a string or number) or if the target container is not an array.
+-   The function throws a `RangeError` if the resolved array index exceeds the array length.
 
 </section>
 

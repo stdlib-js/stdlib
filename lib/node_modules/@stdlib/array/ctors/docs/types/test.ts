@@ -33,6 +33,7 @@ import ctors = require( './index' );
 	ctors( 'int16' ); // $ExpectType Int16ArrayConstructor
 	ctors( 'int8' ); // $ExpectType Int8ArrayConstructor
 	ctors( 'uint32' ); // $ExpectType Uint32ArrayConstructor
+	ctors( 'uint64' ); // $ExpectType Uint64ArrayConstructor
 	ctors( 'uint16' ); // $ExpectType Uint16ArrayConstructor
 	ctors( 'uint8' ); // $ExpectType Uint8ArrayConstructor
 	ctors( 'uint8c' ); // $ExpectType Uint8ClampedArrayConstructor
