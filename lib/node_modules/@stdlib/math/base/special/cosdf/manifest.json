@@ -43,7 +43,8 @@
         "@stdlib/math/base/special/kernel-sinf",
         "@stdlib/math/base/special/kernel-cosf",
         "@stdlib/math/base/special/absf",
-        "@stdlib/math/base/special/fmodf"
+        "@stdlib/math/base/special/fmodf",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -63,7 +64,8 @@
         "@stdlib/math/base/special/kernel-sinf",
         "@stdlib/math/base/special/kernel-cosf",
         "@stdlib/math/base/special/absf",
-        "@stdlib/math/base/special/fmodf"
+        "@stdlib/math/base/special/fmodf",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -83,7 +85,8 @@
         "@stdlib/math/base/special/kernel-sinf",
         "@stdlib/math/base/special/kernel-cosf",
         "@stdlib/math/base/special/absf",
-        "@stdlib/math/base/special/fmodf"
+        "@stdlib/math/base/special/fmodf",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]

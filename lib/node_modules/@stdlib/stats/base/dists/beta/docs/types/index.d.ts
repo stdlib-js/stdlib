@@ -183,7 +183,7 @@ interface Namespace {
 	*
 	* @example
 	* var y = ns.logpdf( 0.5, 1.0, 1.0 );
-	* // returns 0.0
+	* // returns -0.0
 	*
 	* y = ns.logpdf( 0.5, 2.0, 4.0 );
 	* // returns ~0.223
