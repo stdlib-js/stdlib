@@ -153,8 +153,8 @@ jobs:
     # Indicate that this job depends on the prior job finishing:
     needs: markdown_src_attributes
 
-    # Run this job regardless of the outcome of the prior job, except on forks:
-    if: github.repository == 'stdlib-js/stdlib' && always()
+    # Run this job regardless of the outcome of the prior job, but only if the repository is not a fork:
+    if: always() && github.repository == 'stdlib-js/stdlib'
 
     # Set defaults:
     defaults:
