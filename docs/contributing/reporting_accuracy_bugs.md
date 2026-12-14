@@ -62,16 +62,19 @@ An analytic condition number, a perturbation experiment, or a comparison of two 
 
 ## What a helpful report contains
 
-Laid out against the fields of the [bug report template][stdlib-bug-report-template]:
+Laid out against the fields of the [accuracy report template][stdlib-accuracy-report-template]:
 
--   **Description:** the function, the region of inputs, and what goes wrong there, in a sentence. Then what the package ports, what that implementation returns at your inputs, and whether stdlib matches it (see [above](#fidelity-to-the-reference-implementation)). If you checked conditioning, say what you found (see [Reporting conditioning](#reporting-conditioning)).
--   **Related Issues:** other reports with the same cause. If several packages fail because they share a dependency, that's one report about the dependency, with the affected packages listed.
--   **Questions:** anything you need a maintainer to decide before a fix makes sense, especially whether a fix may depart from the reference.
+-   **Description:** the function, the region of inputs, and what goes wrong there, in a sentence. If only the JavaScript or only the C implementation is affected, say which.
 -   **Reproduction:** code that runs, with exact inputs (values each argument's dtype represents exactly), written so they parse to the values you tested.
 -   **Expected Results:** the reference value at those exact inputs (not at the decimals you typed), how you computed it, and to how many digits. Prefer a correctly rounded reference, such as MPFR or Arb. Results from mpmath, SciPy, or another library are useful, but say which, since each has errors of its own.
 -   **Actual Results:** stdlib's output, and the error, in the unit stdlib's tests use for that output dtype. stdlib's convention is to compare floating-point results in ULP; for example, a [`stats/base/dists/gamma/pdf` test][stdlib-gamma-pdf-test-ulp] allows 275 ULP. A report in the same unit can be read against those tolerances directly.
+-   **Other Implementations:** what the package ports, what that implementation returns at your inputs, and whether stdlib matches it (see [above](#fidelity-to-the-reference-implementation)). If the package names no reference, what a well-known library returns. Give versions, and if you didn't check, say so.
+-   **Dependencies:** whether the package calls another stdlib function that's inaccurate at the same inputs. If several packages fail because they share a dependency, that's one report about the dependency, with the affected packages listed. Link other reports with the same cause.
+-   **Conditioning:** if you checked it, what you found (see [Reporting conditioning](#reporting-conditioning)).
+-   **Questions:** anything you need a maintainer to decide before a fix makes sense, especially whether a fix may depart from the reference.
 -   **Version:** the `develop` commit you tested.
--   **AI assistance:** if you used it, say how, as the [pull request template][stdlib-pull-request-template]'s "AI Assistance" section asks. The bug report template has no field for it; a line at the end of the Description works.
+-   **Environment:** optional; the runtime, operating system, and architecture. For the C implementation, include the compiler and its version.
+-   **AI Assistance:** if you used it, how, as the [pull request template][stdlib-pull-request-template]'s "AI Assistance" section asks.
 
 Measuring in ULP takes one call to the `ulp-difference` package for the output dtype. For a `float64` result, that's [`@stdlib/number/float64/base/ulp-difference`][@stdlib/number/float64/base/ulp-difference]:
 
@@ -137,7 +140,7 @@ A report showed a special function returning `NaN` or large errors just past neg
 
 [stdlib-contributing-issues]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#issues
 
-[stdlib-bug-report-template]: https://github.com/stdlib-js/stdlib/blob/develop/.github/ISSUE_TEMPLATE/bug_report.yml
+[stdlib-accuracy-report-template]: https://github.com/stdlib-js/stdlib/blob/develop/.github/ISSUE_TEMPLATE/bug_report_accuracy.yml
 
 [stdlib-pull-request-template]: https://github.com/stdlib-js/stdlib/blob/develop/.github/PULL_REQUEST_TEMPLATE.md
 
