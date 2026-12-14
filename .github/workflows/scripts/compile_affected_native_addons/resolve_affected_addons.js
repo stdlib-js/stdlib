@@ -235,7 +235,7 @@ function walk( dir, pkg, state ) {
 	var sub;
 	var j;
 
-	// Note: uses `fs.readdirSync` directly because `@stdlib/fs/read-dir` does not support `{ 'withFileTypes': true }`.
+	// FIXME: replace with `@stdlib/fs/read-dir` once it supports the `withFileTypes` option
 	entries = fs.readdirSync( dir, { // eslint-disable-line no-restricted-syntax
 		'withFileTypes': true
 	});
