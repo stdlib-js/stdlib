@@ -16,6 +16,8 @@
 * limitations under the License.
 */
 
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+
 import RandomStream = require( './index' );
 
 
@@ -23,12 +25,9 @@ import RandomStream = require( './index' );
 
 // The constructor returns a stream...
 {
-	/* eslint-disable @typescript-eslint/no-unused-expressions */
 	new RandomStream( 2.0, 5.0, 4.0 ); // $ExpectType RandomStream
 	new RandomStream( 2.0, 5.0, 4.0, {} ); // $ExpectType RandomStream
 	new RandomStream( 2.0, 5.0, 4.0, { 'iter': 10 } ); // $ExpectType RandomStream
-
-	/* eslint-enable @typescript-eslint/no-unused-expressions */
 }
 
 // The constructor is callable...
@@ -71,7 +70,7 @@ import RandomStream = require( './index' );
 
 	f = RandomStream.factory( {} );
 	f( 2.0, 5.0, 4.0 ); // $ExpectType RandomStream
-	f( 1.0, 2.0 ); // $ExpectType RandomStream
+	f( 1.0, 2.0, 1.5 ); // $ExpectType RandomStream
 	f( 1.0, 3.0, 2.0 ); // $ExpectType RandomStream
 
 	f = RandomStream.factory( { 'iter': 10 } );
@@ -82,8 +81,9 @@ import RandomStream = require( './index' );
 
 // The compiler throws an error if the constructor is provided invalid input arguments...
 {
-	const s1 = new RandomStream( '2.0', 5.0, 4.0 ); // $ExpectError
-	const s2 = new RandomStream( 2.0, '5.0', 4.0 ); // $ExpectError
+	new RandomStream( '2.0', 5.0, 4.0 ); // $ExpectError
+	new RandomStream( 2.0, '5.0', 4.0 ); // $ExpectError
+	new RandomStream( 2.0, 5.0, '4.0' ); // $ExpectError
 }
 
 // The compiler throws an error if the `objectMode` method is provided invalid input arguments...
@@ -112,21 +112,24 @@ import RandomStream = require( './index' );
 	let f = RandomStream.factory();
 	f( '2.0', 5.0, 4.0 ); // $ExpectError
 	f( 2.0, '5.0', 4.0 ); // $ExpectError
+	f( 2.0, 5.0, '4.0' ); // $ExpectError
 
 	f = RandomStream.factory( {} );
 	f( '2.0', 5.0, 4.0 ); // $ExpectError
 	f( 2.0, '5.0', 4.0 ); // $ExpectError
+	f( 2.0, 5.0, '4.0' ); // $ExpectError
 
 	f = RandomStream.factory( { 'iter': 10 } );
 	f( '2.0', 5.0, 4.0 ); // $ExpectError
 	f( 2.0, '5.0', 4.0 ); // $ExpectError
+	f( 2.0, 5.0, '4.0' ); // $ExpectError
 }
 
 // The compiler throws an error if the constructor is provided insufficient arguments...
 {
-	const s1 = new RandomStream(); // $ExpectError
-	const s2 = new RandomStream( 2.0 ); // $ExpectError
-	const s3 = new RandomStream( 2.0, 5.0 ); // $ExpectError
+	new RandomStream(); // $ExpectError
+	new RandomStream( 2.0 ); // $ExpectError
+	new RandomStream( 2.0, 5.0 ); // $ExpectError
 }
 
 // The compiler throws an error if the `objectMode` method is provided insufficient arguments...
