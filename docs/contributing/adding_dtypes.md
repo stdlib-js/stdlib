@@ -165,7 +165,12 @@ For example, [#12703 "feat: add float16 datatype support in `array/ctors`"][stdl
 
 Work through the `@stdlib/array` RFC checklist from step 0 in the order the toposort tool gives: the creation functions (`zeros`, `ones`, `full`, `empty`, `filled`, `nans`, and their `*-like` variants), `convert`, `min-dtype`, `pool`, `take`, and the `@stdlib/array/base/*` and `@stdlib/array/base/assert/*` packages.
 
-Most of these need documentation and test changes only, because they look the dtype up in a registry rather than naming it. For `float16`, [RFC #13193 "add float16 support across the `@stdlib/array` namespace"][stdlib-rfc-float16-array] marked two packages as needing a runtime code change, `array/min-dtype` and `array/base/getter`.
+Most of these need only documentation, TypeScript declaration, test, and benchmark changes, because they look the dtype up in a registry rather than naming it. To find the ones that also need a code change, check each package's `lib/` directory for:
+
+-   **A table keyed by dtype,** such as the byte sizes in `@stdlib/array/pool` or the accessor functions in `@stdlib/array/base/getter`. If the table has no fallback, a missing dtype fails at runtime: before `array/pool` had an entry for `float16`, requesting a `float16` array threw an error.
+-   **A branch on precision or `BYTES_PER_ELEMENT`,** such as the range checks in `@stdlib/array/min-dtype` or the choice of comparison function in `@stdlib/array/base/assert/has-almost-equal-values`. A missing branch can fail silently: before that package had one for `float16`, it compared `float16` arrays in double precision.
+
+Don't rely on the RFC checklist alone for this. For `float16`, [RFC #13193 "add float16 support across the `@stdlib/array` namespace"][stdlib-rfc-float16-array] marked `array/min-dtype` and `array/base/getter` as needing a code change, but three packages it marked as documentation and tests only needed one too: [#14855 "feat: add float16 dtype support to `array/pool`"][stdlib-pr-float16-pool], [#15027 "feat: add float16 dtype support to `array/base/assert/has-almost-equal-values`"][stdlib-pr-float16-has-almost-equal-values], and [#15028 "feat: add float16 dtype support to `array/base/assert/has-almost-same-values`"][stdlib-pr-float16-has-almost-same-values].
 
 For example, [#13056 "feat: add float16 dtype support to `array/zeros`"][stdlib-pr-float16-zeros].
 
@@ -261,6 +266,12 @@ For example, [#2519 "feat: add boolean dtype support to `strided/base/unary`"][s
 [stdlib-pr-float16-dtypes]: https://github.com/stdlib-js/stdlib/pull/9809
 
 [stdlib-pr-float16-zeros]: https://github.com/stdlib-js/stdlib/pull/13056
+
+[stdlib-pr-float16-pool]: https://github.com/stdlib-js/stdlib/pull/14855
+
+[stdlib-pr-float16-has-almost-equal-values]: https://github.com/stdlib-js/stdlib/pull/15027
+
+[stdlib-pr-float16-has-almost-same-values]: https://github.com/stdlib-js/stdlib/pull/15028
 
 [stdlib-pr-float16-strided]: https://github.com/stdlib-js/stdlib/pull/15909
 
