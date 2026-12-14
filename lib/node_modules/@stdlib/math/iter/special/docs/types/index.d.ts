@@ -2198,7 +2198,7 @@ interface Namespace {
 	iterLogit: typeof iterLogit;
 
 	/**
-	* Returns an iterator which iteratively evaluates the exponential function.
+	* Returns an iterator which iteratively evaluates the power function (i.e., `base` raised to the power `exponent`).
 	*
 	* ## Notes
 	*
