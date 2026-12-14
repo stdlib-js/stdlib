@@ -22,6 +22,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/assert/is_nonnegative_integer.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a binomial distribution with number of trials `n` and success probability `p` at a value `x`.
@@ -46,7 +47,7 @@ double stdlib_base_dists_binomial_cdf( const double x, const double n, const dou
 		!stdlib_base_is_nonnegative_integer( n ) ||
 		n == STDLIB_CONSTANT_FLOAT64_PINF
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < 0.0 ) {
 		return 0.0;

@@ -42,7 +42,8 @@
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/math/base/assert/is-infinitef",
         "@stdlib/constants/float32/pi",
-        "@stdlib/math/base/special/sinpif"
+        "@stdlib/math/base/special/sinpif",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -61,7 +62,8 @@
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/math/base/assert/is-infinitef",
         "@stdlib/constants/float32/pi",
-        "@stdlib/math/base/special/sinpif"
+        "@stdlib/math/base/special/sinpif",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -80,7 +82,8 @@
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/math/base/assert/is-infinitef",
         "@stdlib/constants/float32/pi",
-        "@stdlib/math/base/special/sinpif"
+        "@stdlib/math/base/special/sinpif",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]
