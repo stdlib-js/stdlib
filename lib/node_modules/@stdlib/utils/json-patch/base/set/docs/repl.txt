@@ -8,6 +8,10 @@
     If `tokens` is empty (i.e., a root pointer), the function returns `value`
     directly (i.e., root replacement).
 
+    The function assumes that `tokens` is an array of valid, safe reference
+    tokens. For arrays, an index greater than `array.length` throws a
+    RangeError.
+
     Parameters
     ----------
     document: Object|Array

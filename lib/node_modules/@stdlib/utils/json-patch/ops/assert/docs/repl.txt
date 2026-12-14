@@ -1,0 +1,50 @@
+
+{{alias}}( document, path, value )
+    Applies a JSON Patch `assert` operation to a document.
+
+    The operation (named `test` in RFC 6902) tests whether the value at the
+    target location is equal to a specified value.
+
+    Two values are considered equal if they are of the same JSON type and their
+    contents are deeply equal. The order of object members is not significant.
+
+    The function returns a boolean and does not throw when the values differ.
+
+    The target location must exist. As the `-` token on an array references a
+    nonexistent element, a path whose last reference token is `-` is invalid.
+
+    The function does not mutate the input document.
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
+    Parameters
+    ----------
+    document: Object|Array
+        Source JSON document.
+
+    path: string
+        JSON Pointer string.
+
+    value: any
+        Expected value.
+
+    Returns
+    -------
+    bool: boolean
+        Boolean indicating whether the value at the target location equals the
+        expected value.
+
+    Examples
+    --------
+    > var doc = { 'baz': 'qux', 'foo': [ 'a', 2, 'c' ] };
+    > var bool = {{alias}}( doc, '/baz', 'qux' )
+    true
+    > bool = {{alias}}( doc, '/foo/1', 2 )
+    true
+    > bool = {{alias}}( doc, '/foo/1', '2' )
+    false
+
+    See Also
+    --------
+

@@ -38,6 +38,7 @@
 #include "stdlib/constants/float32/abs_mask.h"
 #include "stdlib/constants/float32/exponent_mask.h"
 #include "stdlib/number/float32/base/to_word.h"
+#include "stdlib/constants/float32/nan.h"
 #include <stdint.h>
 
 // PI/4 = 0.7853981256484985 => 0 01111110 10010010000111111011010 => 0x3f490fda = 1061752768
@@ -137,7 +138,7 @@ float stdlib_base_sinf( const float x ) {
 	}
 	// Case: x is NaN or infinity
 	if ( ix >= STDLIB_CONSTANT_FLOAT32_EXPONENT_MASK ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	// Argument reduction...
 	n = stdlib_base_rempio2f( x, &y );
