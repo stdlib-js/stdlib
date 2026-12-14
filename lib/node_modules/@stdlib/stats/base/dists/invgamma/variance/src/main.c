@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/invgamma/variance.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of an inverse gamma distribution.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_invgamma_variance( const double alpha, const double beta ) {
 	if ( alpha <= 2.0 || beta <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( beta * beta ) / ( stdlib_base_pow( alpha - 1.0, 2.0 ) * ( alpha - 2.0 ) );
 }
