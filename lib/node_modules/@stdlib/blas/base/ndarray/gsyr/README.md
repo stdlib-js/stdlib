@@ -43,18 +43,15 @@ Performs the symmetric rank 1 operation `A = alpha*x*x^T + A`, where `alpha` is 
 ```javascript
 var matrix = require( '@stdlib/ndarray/matrix/ctor' );
 var vector = require( '@stdlib/ndarray/vector/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 
 var x = vector( [ 1.0, 2.0, 3.0 ], 'generic' );
 var A = matrix( [ [ 1.0, 2.0, 3.0 ], [ 2.0, 1.0, 2.0 ], [ 3.0, 2.0, 1.0 ] ], 'generic' );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 2.0, {
-    'dtype': 'generic'
-});
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new GenericTensor0D( 2.0 );
 
 var y = gsyr( [ x, A, uplo, alpha ] );
 // returns <ndarray>[ [ 3.0, 6.0, 9.0 ], [ 2.0, 9.0, 14.0 ], [ 3.0, 2.0, 19.0 ] ]
@@ -91,7 +88,8 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
 var zeros = require( '@stdlib/ndarray/zeros' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var gsyr = require( '@stdlib/blas/base/ndarray/gsyr' );
@@ -103,10 +101,8 @@ var opts = {
 var x = discreteUniform( [ 3 ], 0, 10, opts );
 var A = zeros( [ 3, 3 ], opts );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 1.0, opts );
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new GenericTensor0D( 1.0 );
 
 var out = gsyr( [ x, A, uplo, alpha ] );
 console.log( ndarray2array( out ) );
