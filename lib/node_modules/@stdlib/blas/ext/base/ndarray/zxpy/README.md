@@ -33,7 +33,7 @@ This BLAS extension implements the operation
 ```
 
 <!-- <div class="equation" align="center" data-raw-text="\mathbf{y} = \mathbf{x} + \mathbf{y}" data-equation="eq:xpy">
-    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@f89bff6f9eb5b66d7285c280a286bd36fc074619/lib/node_modules/@stdlib/blas/ext/base/ndarray/zxpy/docs/img/equation_xpy.svg" alt="Equation for xpy operation.">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@0814dde581658b5ef3112f3cb16469e390d02529/lib/node_modules/@stdlib/blas/ext/base/ndarray/zxpy/docs/img/equation_xpy.svg" alt="Equation for xpy operation.">
     <br>
 </div> -->
 
