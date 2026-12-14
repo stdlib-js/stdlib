@@ -100,10 +100,7 @@ var xbuf = [ -1.0, 2.0, -3.0 ];
 var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 
 var y = unary( x );
-// returns <ndarray>
-
-var v = y.get();
-// returns 2.0
+// returns <ndarray>[ 2.0 ]
 ```
 
 The function has the following parameters:
@@ -181,10 +178,7 @@ var ybuf = [ 0.0 ];
 var y = new ndarray( 'generic', ybuf, [], [ 0 ], 0, 'row-major' );
 
 var out = unary.assign( x, y );
-// returns <ndarray>
-
-var v = out.get();
-// returns 2.0
+// returns <ndarray>[ 2.0 ]
 
 var bool = ( out === y );
 // returns true

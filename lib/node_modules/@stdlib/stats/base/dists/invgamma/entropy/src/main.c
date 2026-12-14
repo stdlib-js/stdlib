@@ -20,6 +20,7 @@
 #include "stdlib/math/base/special/digamma.h"
 #include "stdlib/math/base/special/gamma.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the differential entropy of an inverse gamma distribution.
@@ -35,7 +36,7 @@
 double stdlib_base_dists_invgamma_entropy( const double alpha, const double beta ) {
 	double out;
 	if ( alpha <= 0.0 || beta <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	out = alpha + stdlib_base_ln( beta * stdlib_base_gamma( alpha ) );
 	out -= ( 1.0 + alpha ) * stdlib_base_digamma( alpha );
