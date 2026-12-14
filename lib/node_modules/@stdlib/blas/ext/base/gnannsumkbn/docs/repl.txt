@@ -1,5 +1,5 @@
 
-{{alias}}( N, x, strideX, out, strideOut )
+{{alias}}( N, x, strideX, sum, count )
     Computes the sum of strided array elements, ignoring `NaN` values and using
     an improved Kahan–Babuška algorithm.
 
@@ -9,7 +9,8 @@
     Indexing is relative to the first index. To introduce an offset, use a typed
     array view.
 
-    If `N <= 0`, the function returns a sum equal to `0.0`.
+    If `N <= 0`, the function sets the sum to `0.0` and the number of non-NaN
+    elements to `0`.
 
     Parameters
     ----------
@@ -22,41 +23,48 @@
     strideX: integer
         Stride length for `x`.
 
-    out: Array<number>|TypedArray
-        Output array.
+    sum: Array<number>|TypedArray
+        Array containing a single element which is overwritten by the sum.
 
-    strideOut: integer
-        Stride length for `out`.
-
-    Returns
-    -------
-    out: Array<number>|TypedArray
-        Output array whose first element is the sum and whose second element is
-        the number of non-NaN elements.
+    count: Array<number>|TypedArray
+        Array containing a single element which is overwritten by the number of
+        non-NaN elements.
 
     Examples
     --------
     // Standard Usage:
     > var x = [ 1.0, -2.0, NaN, 2.0 ];
-    > var out = [ 0.0, 0 ];
-    > {{alias}}( x.length, x, 1, out, 1 )
-    [ 1.0, 3 ]
+    > var sum = [ 0.0 ];
+    > var count = [ 0 ];
+    > {{alias}}( x.length, x, 1, sum, count );
+    > sum
+    [ 1.0 ]
+    > count
+    [ 3 ]
 
     // Using `N` and stride parameters:
     > x = [ -2.0, 1.0, 1.0, -5.0, 2.0, -1.0, NaN, NaN ];
-    > out = [ 0.0, 0 ];
-    > {{alias}}( 4, x, 2, out, 1 )
-    [ 1.0, 3 ]
+    > sum = [ 0.0 ];
+    > count = [ 0 ];
+    > {{alias}}( 4, x, 2, sum, count );
+    > sum
+    [ 1.0 ]
+    > count
+    [ 3 ]
 
     // Using view offsets:
     > var x0 = new {{alias:@stdlib/array/float64}}( [ 1.0, -2.0, 3.0, 2.0, 5.0, 1.0, NaN, NaN ] );
     > var x1 = new {{alias:@stdlib/array/float64}}( x0.buffer, x0.BYTES_PER_ELEMENT*1 );
-    > out = [ 0.0, 0 ];
-    > {{alias}}( 4, x1, 2, out, 1 )
-    [ 1.0, 3 ]
+    > sum = [ 0.0 ];
+    > count = [ 0 ];
+    > {{alias}}( 4, x1, 2, sum, count );
+    > sum
+    [ 1.0 ]
+    > count
+    [ 3 ]
 
 
-{{alias}}.ndarray( N, x, strideX, offsetX, out, strideOut, offsetOut )
+{{alias}}.ndarray( N, x, strideX, offsetX, sum, offsetSum, count, offsetCount )
     Computes the sum of strided array elements, ignoring `NaN` values and using
     an improved Kahan–Babuška algorithm and alternative indexing semantics.
 
@@ -78,34 +86,40 @@
     offsetX: integer
         Starting index for `x`.
 
-    out: Array<number>|TypedArray
-        Output array.
+    sum: Array<number>|TypedArray
+        Array containing an element which is overwritten by the sum.
 
-    strideOut: integer
-        Stride length for `out`.
+    offsetSum: integer
+        Index of the element in `sum`.
 
-    offsetOut: integer
-        Starting index for `out`.
+    count: Array<number>|TypedArray
+        Array containing an element which is overwritten by the number of
+        non-NaN elements.
 
-    Returns
-    -------
-    out: Array<number>|TypedArray
-        Output array whose first element is the sum and whose second element is
-        the number of non-NaN elements.
+    offsetCount: integer
+        Index of the element in `count`.
 
     Examples
     --------
     // Standard Usage:
     > var x = [ 1.0, -2.0, NaN, 2.0 ];
-    > var out = [ 0.0, 0 ];
-    > {{alias}}.ndarray( x.length, x, 1, 0, out, 1, 0 )
-    [ 1.0, 3 ]
+    > var sum = [ 0.0 ];
+    > var count = [ 0 ];
+    > {{alias}}.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+    > sum
+    [ 1.0 ]
+    > count
+    [ 3 ]
 
-    // Using offset parameter:
+    // Using offset parameters:
     > x = [ 1.0, -2.0, 3.0, 2.0, 5.0, 1.0, NaN, NaN ];
-    > out = [ 0.0, 0 ];
-    > {{alias}}.ndarray( 4, x, 2, 1, out, 1, 0 )
-    [ 1.0, 3 ]
+    > sum = [ 0.0, 0.0 ];
+    > count = [ 0, 0, 0 ];
+    > {{alias}}.ndarray( 4, x, 2, 1, sum, 1, count, 2 );
+    > sum
+    [ 0.0, 1.0 ]
+    > count
+    [ 0, 0, 3 ]
 
     See Also
     --------
