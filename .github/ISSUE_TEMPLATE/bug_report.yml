@@ -20,6 +20,10 @@ name: 🐛 Bug Report
 description: Something isn't working as I expected. 🤔
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        If a function returns a numerically inaccurate result, use the [accuracy report](https://github.com/stdlib-js/stdlib/issues/new?template=bug_report_accuracy.yml) instead.
   - type: textarea
     id: description
     attributes:
