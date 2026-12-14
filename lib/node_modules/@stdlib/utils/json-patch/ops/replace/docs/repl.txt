@@ -1,0 +1,55 @@
+
+{{alias}}( document, path, value )
+    Applies a JSON Patch `replace` operation to a document immutably.
+
+    If the target location specifies an object member, the member's value is
+    replaced.
+
+    If the target location specifies an array index, the element at the
+    specified index is replaced, and the array length is unchanged.
+
+    The target location must exist. As the `-` token on an array references a
+    nonexistent element, a path whose last reference token is `-` is invalid.
+
+    If `path` is an empty string (i.e., a root pointer), the function returns a
+    copy of `value` (i.e., root replacement).
+
+    The function does not mutate the input document. Only objects and arrays
+    along the target path are shallow-cloned. All other subtrees retain their
+    original references (structural sharing).
+
+    The function deep copies the provided `value`.
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
+    Parameters
+    ----------
+    document: Object|Array
+        Source JSON document.
+
+    path: string
+        JSON Pointer string.
+
+    value: any
+        Replacement value.
+
+    Returns
+    -------
+    out: any
+        New document with the value replaced.
+
+    Examples
+    --------
+    > var doc = { 'foo': 'bar', 'baz': 'qux' };
+    > var out = {{alias}}( doc, '/baz', 'boo' )
+    { 'foo': 'bar', 'baz': 'boo' }
+    > doc = { 'foo': [ 1, 2, 3 ] };
+    > out = {{alias}}( doc, '/foo/1', 99 )
+    { 'foo': [ 1, 99, 3 ] }
+    > out = {{alias}}( doc, '', [ 1, 2 ] )
+    [ 1, 2 ]
+
+    See Also
+    --------
+
