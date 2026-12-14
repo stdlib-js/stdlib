@@ -33,7 +33,7 @@ This BLAS extension implements the linear transformation
 ```
 
 <!-- <div class="equation" align="center" data-raw-text="\mathbf{w} = \alpha \mathbf{x} + \beta \mathbf{y}" data-equation="eq:waxpby">
-    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@f89bff6f9eb5b66d7285c280a286bd36fc074619/lib/node_modules/@stdlib/blas/ext/base/gwaxpby/docs/img/equation_waxpby.svg" alt="Equation for waxpby operation.">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@0814dde581658b5ef3112f3cb16469e390d02529/lib/node_modules/@stdlib/blas/ext/base/gwaxpby/docs/img/equation_waxpby.svg" alt="Equation for waxpby operation.">
     <br>
 </div> -->
 
