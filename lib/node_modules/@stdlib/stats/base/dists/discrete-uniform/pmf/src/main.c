@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/discrete-uniform/pmf.h"
 #include "stdlib/math/base/assert/is_integer.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -38,7 +39,7 @@ double stdlib_base_dists_discrete_uniform_pmf( const double x, const int32_t a, 
 		stdlib_base_is_nan( x ) ||
 		a > b
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if (
 		x < a ||
