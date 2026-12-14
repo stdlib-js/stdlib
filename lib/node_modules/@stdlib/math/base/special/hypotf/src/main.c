@@ -21,6 +21,7 @@
 #include "stdlib/math/base/assert/is_infinitef.h"
 #include "stdlib/math/base/special/sqrtf.h"
 #include "stdlib/constants/float32/pinf.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the hypotenuse avoiding overflow and underflow (single-precision).
@@ -43,7 +44,7 @@ float stdlib_base_hypotf( const float x, const float y ) {
 		return STDLIB_CONSTANT_FLOAT32_PINF;
 	}
 	if ( stdlib_base_is_nanf( x ) || stdlib_base_is_nanf( y ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	a = x;
 	b = y;
