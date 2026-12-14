@@ -38,12 +38,12 @@
     > var cbuf = [ [ 1.0, 2.0 ], [ 3.0, 4.0 ] ];
     > var C = {{alias:@stdlib/ndarray/matrix/ctor}}( cbuf, 'generic' );
 
-    > var opts = { 'dtype': 'generic' };
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
-    > var beta = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 1.0 );
+    > var beta = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 1.0 );
 
-    > var transA = {{alias:@stdlib/ndarray/from-scalar}}( 'no-transpose' );
-    > var transB = {{alias:@stdlib/ndarray/from-scalar}}( 'no-transpose' );
+    > var t = 'no-transpose';
+    > var transA = new {{alias:@stdlib/ndarray/tensor0d/generic}}( t );
+    > var transB = new {{alias:@stdlib/ndarray/tensor0d/generic}}( t );
 
     > {{alias}}( [ A, B, C, transA, transB, alpha, beta ] );
     > C
