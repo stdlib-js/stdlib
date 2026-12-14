@@ -72,6 +72,7 @@ Be aware that the `@` symbol tags users on GitHub, so **always** surround packag
 **Before** contributing code, be sure to
 
 -   read and understand the [licensing terms][stdlib-license].
+-   read the [Zen of stdlib][stdlib-zen], the design principles from which many project conventions follow.
 -   read and understand the [style guides][stdlib-style-guides].
 -   read and understand the [doctest guide][stdlib-doctest].
 
@@ -428,6 +429,8 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 [stdlib-code-of-conduct]: https://github.com/stdlib-js/stdlib/blob/develop/CODE_OF_CONDUCT.md
 
 [stdlib-license]: https://raw.githubusercontent.com/stdlib-js/stdlib/develop/LICENSE
+
+[stdlib-zen]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/zen_of_stdlib.md
 
 [stdlib-style-guides]: https://github.com/stdlib-js/stdlib/blob/develop/docs/style-guides
 
