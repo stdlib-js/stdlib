@@ -40,15 +40,13 @@ import { typedndarray } from '@stdlib/types/ndarray';
 * @example
 * var matrix = require( '@stdlib/ndarray/matrix/ctor' );
 * var vector = require( '@stdlib/ndarray/vector/ctor' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 *
 * var x = vector( [ 1.0, 2.0 ], 'generic' );
 * var y = vector( [ 3.0, 4.0, 5.0 ], 'generic' );
 * var A = matrix( [ [ 1.0, 2.0, 3.0 ], [ 4.0, 5.0, 6.0 ] ], 'generic' );
 *
-* var alpha = scalar2ndarray( 1.0, {
-*     'dtype': 'generic'
-* });
+* var alpha = new GenericTensor0D( 1.0 );
 *
 * var z = gger( [ x, y, A, alpha ] );
 * // returns <ndarray>[ [ 4.0, 6.0, 8.0 ], [ 10.0, 13.0, 16.0 ] ]
