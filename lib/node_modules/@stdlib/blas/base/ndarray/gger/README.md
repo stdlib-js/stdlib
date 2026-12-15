@@ -43,15 +43,13 @@ Performs the rank 1 operation `A = alpha*x*y^T + A`, where `alpha` is a scalar, 
 ```javascript
 var matrix = require( '@stdlib/ndarray/matrix/ctor' );
 var vector = require( '@stdlib/ndarray/vector/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var x = vector( [ 1.0, 2.0 ], 'generic' );
 var y = vector( [ 3.0, 4.0, 5.0 ], 'generic' );
 var A = matrix( [ [ 1.0, 2.0, 3.0 ], [ 4.0, 5.0, 6.0 ] ], 'generic' );
 
-var alpha = scalar2ndarray( 1.0, {
-    'dtype': 'generic'
-});
+var alpha = new GenericTensor0D( 1.0 );
 
 var z = gger( [ x, y, A, alpha ] );
 // returns <ndarray>[ [ 4.0, 6.0, 8.0 ], [ 10.0, 13.0, 16.0 ] ]
@@ -87,7 +85,7 @@ The function has the following parameters:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var gger = require( '@stdlib/blas/base/ndarray/gger' );
 
@@ -99,7 +97,7 @@ var x = discreteUniform( [ 3 ], 0, 10, opts );
 var y = discreteUniform( [ 4 ], 0, 10, opts );
 var A = discreteUniform( [ 3, 4 ], 0, 10, opts );
 
-var alpha = scalar2ndarray( 1.0, opts );
+var alpha = new GenericTensor0D( 1.0 );
 
 var out = gger( [ x, y, A, alpha ] );
 console.log( ndarray2array( out ) );

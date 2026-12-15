@@ -45,6 +45,9 @@ jobs:
     # Define job name:
     name: 'Check PRs for tracking issue closure'
 
+    # Ensure the job does not run on forks:
+    if: github.repository == 'stdlib-js/stdlib'
+
     # Define job permissions:
     permissions:
       contents: read
