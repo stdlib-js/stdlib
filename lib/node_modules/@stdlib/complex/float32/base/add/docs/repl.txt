@@ -20,11 +20,7 @@
     > var z = new {{alias:@stdlib/complex/float32/ctor}}( 5.0, 3.0 )
     <Complex64>
     > var out = {{alias}}( z, z )
-    <Complex64>
-    > var re = {{alias:@stdlib/complex/float32/real}}( out )
-    10.0
-    > var im = {{alias:@stdlib/complex/float32/imag}}( out )
-    6.0
+    <Complex64>[ 10.0, 6.0 ]
 
 
 {{alias}}.assign( re1, im1, re2, im2, out, strideOut, offsetOut )
