@@ -20,6 +20,10 @@ name: 🐛 Bug Report
 description: Something isn't working as I expected. 🤔
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        If a function returns a numerically inaccurate result, use the [accuracy report](https://github.com/stdlib-js/stdlib/issues/new?template=bug_report_accuracy.yml) instead.
   - type: textarea
     id: description
     attributes:
@@ -57,7 +61,6 @@ body:
         - a
         - b
         - c
-      render: shell
   - type: textarea
     id: expected
     attributes:
@@ -86,12 +89,14 @@ body:
       options:
         - N/A
         - Node.js
+        - Deno
         - Firefox
         - Chrome
         - Safari
         - Microsoft Edge
         - Internet Explorer
         - Other Browser
+        - Other Server Runtime
     validations:
       required: true
   - type: input
