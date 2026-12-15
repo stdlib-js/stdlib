@@ -80,7 +80,7 @@ jobs:
         with:
           path: |
             ${{ github.workspace }}/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package.json') }}
+          key: ${{ runner.os }}-node-${{ hashFiles('.npmrc', 'package.json', 'etc/eslint/plugin/package.json', 'lib/node_modules/@stdlib/_tools/scripts/print_npm_install_deps') }}
           restore-keys: |
             ${{ runner.os }}-node-
 
@@ -136,6 +136,9 @@ jobs:
         if: success() || failure()
         env:
           FILES: ${{ steps.changed-files.outputs.files }}
+
+          # Provide a token so that the editorconfig-checker binary download is authenticated, thus avoiding rate limiting:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           make lint-editorconfig-files EDITORCONFIG_FORMAT=github-actions FILES="$FILES"
 

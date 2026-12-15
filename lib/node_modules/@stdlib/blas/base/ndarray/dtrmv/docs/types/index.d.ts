@@ -41,7 +41,7 @@ import { float64ndarray, ndarray } from '@stdlib/types/ndarray';
 * @example
 * var Float64Matrix = require( '@stdlib/ndarray/matrix/float64' );
 * var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 * var resolveTriangle = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 * var resolveTranspose = require( '@stdlib/blas/base/transpose-operation-resolve-enum' );
 * var resolveDiagonal = require( '@stdlib/blas/base/diagonal-type-resolve-enum' );
@@ -49,15 +49,9 @@ import { float64ndarray, ndarray } from '@stdlib/types/ndarray';
 * var A = new Float64Matrix( [ [ 1.0, 2.0, 3.0 ], [ 0.0, 1.0, 2.0 ], [ 0.0, 0.0, 1.0 ] ] );
 * var x = new Float64Vector( [ 1.0, 2.0, 3.0 ] );
 *
-* var uplo = scalar2ndarray( resolveTriangle( 'upper' ), {
-*     'dtype': 'int32'
-* });
-* var trans = scalar2ndarray( resolveTranspose( 'no-transpose' ), {
-*     'dtype': 'int32'
-* });
-* var diag = scalar2ndarray( resolveDiagonal( 'unit' ), {
-*     'dtype': 'int32'
-* });
+* var uplo = new Int32Tensor0D( resolveTriangle( 'upper' ) );
+* var trans = new Int32Tensor0D( resolveTranspose( 'no-transpose' ) );
+* var diag = new Int32Tensor0D( resolveDiagonal( 'unit' ) );
 *
 * var z = dtrmv( [ A, x, uplo, trans, diag ] );
 * // returns <ndarray>[ 14.0, 8.0, 3.0 ]

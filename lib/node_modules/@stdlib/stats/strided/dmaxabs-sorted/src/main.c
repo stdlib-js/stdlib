@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/strided/dmaxabs_sorted.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/abs.h"
 #include "stdlib/blas/base/shared.h"
@@ -49,7 +50,7 @@ double API_SUFFIX(stdlib_strided_dmaxabs_sorted_ndarray)( const CBLAS_INT N, con
 	double v2;
 
 	if ( N <= 0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return X[ 0 ];
@@ -57,7 +58,7 @@ double API_SUFFIX(stdlib_strided_dmaxabs_sorted_ndarray)( const CBLAS_INT N, con
 	v1 = X[ offsetX ];
 	v2 = X[ ( ( N - 1 ) * strideX ) + offsetX ];
 	if ( stdlib_base_is_nan( v1 ) || stdlib_base_is_nan( v2 ) ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	v1 = stdlib_base_abs( v1 );
 	v2 = stdlib_base_abs( v2 );
