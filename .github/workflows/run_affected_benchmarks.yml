@@ -96,7 +96,7 @@ jobs:
         with:
           path: |
             ${{ github.workspace }}/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('.npmrc', 'package.json', 'etc/eslint/plugin/package.json', 'lib/node_modules/@stdlib/_tools/scripts/print_npm_install_deps') }}
+          key: ${{ runner.os }}-node-${{ hashFiles('.npmrc', 'package.json', 'etc/eslint/plugin/package.json', 'etc/patches/**', 'lib/node_modules/@stdlib/_tools/scripts/print_npm_install_deps') }}
           restore-keys: |
             ${{ runner.os }}-node-
 
