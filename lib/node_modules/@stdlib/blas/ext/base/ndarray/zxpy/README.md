@@ -32,6 +32,11 @@ This BLAS extension implements the operation
 \mathbf{y} = \mathbf{x} + \mathbf{y}
 ```
 
+<!-- <div class="equation" align="center" data-raw-text="\mathbf{y} = \mathbf{x} + \mathbf{y}" data-equation="eq:xpy">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@f89bff6f9eb5b66d7285c280a286bd36fc074619/lib/node_modules/@stdlib/blas/ext/base/ndarray/zxpy/docs/img/equation_xpy.svg" alt="Equation for xpy operation.">
+    <br>
+</div> -->
+
 <!-- </equation> -->
 
 This API is a specialized version of the package [`@stdlib/blas/ext/base/ndarray/zaxpby`][@stdlib/blas/ext/base/ndarray/zaxpby] with `α = 1` and `β = 1` and performs element-wise addition between two complex vectors.
