@@ -39,7 +39,8 @@
         "@stdlib/math/base/napi/unary",
         "@stdlib/math/base/special/floorf",
         "@stdlib/math/base/assert/is-nanf",
-        "@stdlib/math/base/assert/is-negative-zerof"
+        "@stdlib/math/base/assert/is-negative-zerof",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -55,7 +56,8 @@
       "dependencies": [
         "@stdlib/math/base/special/floorf",
         "@stdlib/math/base/assert/is-nanf",
-        "@stdlib/math/base/assert/is-negative-zerof"
+        "@stdlib/math/base/assert/is-negative-zerof",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -71,7 +73,8 @@
       "dependencies": [
         "@stdlib/math/base/special/floorf",
         "@stdlib/math/base/assert/is-nanf",
-        "@stdlib/math/base/assert/is-negative-zerof"
+        "@stdlib/math/base/assert/is-negative-zerof",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]
