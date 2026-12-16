@@ -35,11 +35,11 @@
     > var ybuf = [ 3.0, 4.0 ];
     > var y = new {{alias:@stdlib/ndarray/vector/float32}}( ybuf );
 
-    > var opts = { 'dtype': 'float32' };
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 2.0, opts );
-    > var beta = {{alias:@stdlib/ndarray/from-scalar}}( 3.0, opts );
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 2.0 );
+    > var beta = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 3.0 );
 
-    > var uplo = {{alias:@stdlib/ndarray/from-scalar}}( 'upper' );
+    > var re = {{alias:@stdlib/blas/base/matrix-triangle-resolve-enum}};
+    > var uplo = new {{alias:@stdlib/ndarray/tensor0d/int32}}( re( 'upper' ) );
 
     > {{alias}}( [ A, x, y, uplo, alpha, beta ] );
     > y
