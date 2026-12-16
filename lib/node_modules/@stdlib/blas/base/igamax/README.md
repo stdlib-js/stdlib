@@ -72,7 +72,7 @@ var idx = igamax( 3, x1, 2 );
 // returns 2
 ```
 
-#### igamax.ndarray( N, x, strideX, offset )
+#### igamax.ndarray( N, x, strideX, offsetX )
 
 Finds the index of the first element having the maximum absolute value using alternative indexing semantics.
 
