@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/invgamma/kurtosis.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis of an inverse gamma distribution.
@@ -37,7 +38,7 @@ double stdlib_base_dists_invgamma_kurtosis( const double alpha, const double bet
 		alpha <= 4.0 ||
 		beta <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( ( 30.0*alpha ) - 66.0 ) / ( ( alpha-3.0 ) * ( alpha-4.0 ) );
 }
