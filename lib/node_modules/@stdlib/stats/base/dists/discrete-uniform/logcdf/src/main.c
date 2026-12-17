@@ -21,6 +21,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/constants/float64/ninf.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -40,7 +41,7 @@ double stdlib_base_dists_discrete_uniform_logcdf( const double x, const int32_t 
 		stdlib_base_is_nan( x ) ||
 		a > b
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < a ) {
 		return STDLIB_CONSTANT_FLOAT64_NINF;

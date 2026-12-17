@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/uniform/kurtosis.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis of a uniform distribution.
@@ -36,7 +37,7 @@ double stdlib_base_dists_uniform_kurtosis( const double a, const double b ) {
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return -1.2;
 }

@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/chi/mean.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/gamma.h"
 #include "stdlib/math/base/special/sqrt.h"
@@ -33,7 +34,7 @@
 */
 double stdlib_base_dists_chi_mean( const double k ) {
 	if ( stdlib_base_is_nan( k ) || k <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_sqrt( 2.0 ) * stdlib_base_gamma( ( k + 1.0 ) / 2.0 ) / stdlib_base_gamma( k / 2.0 );
 }
