@@ -35,8 +35,7 @@
     --------
     > var x = new {{alias:@stdlib/ndarray/vector/float64}}( [ 2.0, 1.0, 2.0, -2.0 ] );
     > var out = new {{alias:@stdlib/ndarray/vector/float64}}( 2 );
-    > var opts = { 'dtype': 'float64' };
-    > var correction = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var correction = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
     > {{alias}}( [ x, out, correction ] );
     > out
     <ndarray>[ ~0.75, ~1.8930 ]

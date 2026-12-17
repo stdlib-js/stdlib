@@ -63,6 +63,7 @@ The function returns constructors for the following data types:
 -   `int8`: signed 8-bit integers.
 -   `uint16`: unsigned 16-bit integers.
 -   `uint32`: unsigned 32-bit integers.
+-   `uint64`: unsigned 64-bit integers.
 -   `uint8`: unsigned 8-bit integers.
 -   `uint8c`: unsigned clamped 8-bit integers.
 

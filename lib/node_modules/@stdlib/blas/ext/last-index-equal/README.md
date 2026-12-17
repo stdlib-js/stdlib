@@ -35,7 +35,7 @@ var lastIndexEqual = require( '@stdlib/blas/ext/last-index-equal' );
 Returns the index of the last element in an [ndarray][@stdlib/ndarray/ctor] which is equal to a corresponding element in another [ndarray][@stdlib/ndarray/ctor] along an [ndarray][@stdlib/ndarray/ctor] dimension.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 
 // Create an input ndarray:
@@ -43,9 +43,7 @@ var x = array( [ 0.0, 2.0, 0.0, 4.0, 5.0, 6.0 ] );
 // returns <ndarray>
 
 // Create a second input ndarray:
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 // Perform operation:
 var out = lastIndexEqual( x, y );
@@ -68,7 +66,7 @@ The function accepts the following options:
 If the function is unable to find an element which is equal to a corresponding element in the second input [ndarray][@stdlib/ndarray/ctor] along an [ndarray][@stdlib/ndarray/ctor] dimension, the corresponding element in the returned [ndarray][@stdlib/ndarray/ctor] is `-1`.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 
 // Create an input ndarray:
@@ -76,9 +74,7 @@ var x = array( [ 1.0, 2.0, 3.0, 4.0 ] );
 // returns <ndarray>
 
 // Create a second input ndarray:
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 // Perform operation:
 var out = lastIndexEqual( x, y );
@@ -88,7 +84,7 @@ var out = lastIndexEqual( x, y );
 By default, the function begins searching from the last element along the reduction dimension. To begin searching from a different index, provide a `fromIndex` argument.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 
 // Create an input ndarray:
@@ -96,9 +92,7 @@ var x = array( [ 0.0, 2.0, 0.0, 0.0, 2.0, 6.0 ] );
 // returns <ndarray>
 
 // Create a second input ndarray:
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 // Perform operation:
 var out = lastIndexEqual( x, y, 1 );
@@ -108,14 +102,12 @@ var out = lastIndexEqual( x, y, 1 );
 By default, the function performs the operation over elements in the last dimension. To perform the operation over a different dimension, provide a `dim` option.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 
 var x = array( [ [ 0.0, 2.0 ], [ 0.0, 4.0 ] ] );
 
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 var out = lastIndexEqual( x, y, {
     'dim': 0
@@ -126,14 +118,12 @@ var out = lastIndexEqual( x, y, {
 By default, the function excludes reduced dimensions from the output [ndarray][@stdlib/ndarray/ctor]. To include the reduced dimensions as singleton dimensions, set the `keepdims` option to `true`.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 
 var x = array( [ [ 0.0, 2.0 ], [ 0.0, 4.0 ] ] );
 
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 var opts = {
     'dim': 0,
@@ -147,15 +137,13 @@ var out = lastIndexEqual( x, y, opts );
 By default, the function returns an [ndarray][@stdlib/ndarray/ctor] having a [data type][@stdlib/ndarray/dtypes] determined by the function's output data type [policy][@stdlib/ndarray/output-dtype-policies]. To override the default behavior, set the `dtype` option.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var dtype = require( '@stdlib/ndarray/dtype' );
 var array = require( '@stdlib/ndarray/array' );
 
 var x = array( [ 1.0, 0.0, 3.0, 4.0 ] );
 
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 var idx = lastIndexEqual( x, y, {
     'dtype': 'generic'
@@ -171,15 +159,13 @@ var dt = String( dtype( idx ) );
 Returns the index of the last element in an [ndarray][@stdlib/ndarray/ctor] which is equal to a corresponding element in another [ndarray][@stdlib/ndarray/ctor] along an [ndarray][@stdlib/ndarray/ctor] dimension and assigns results to a provided output [ndarray][@stdlib/ndarray/ctor].
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 
 var x = array( [ 0.0, 2.0, 0.0, 4.0 ] );
 
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 var z = zeros( [], {
     'dtype': 'int32'
@@ -228,7 +214,7 @@ The method accepts the following options:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var lastIndexEqual = require( '@stdlib/blas/ext/last-index-equal' );
 
@@ -239,9 +225,7 @@ var x = discreteUniform( [ 5, 2 ], 0, 5, {
 console.log( ndarray2array( x ) );
 
 // Create a second input ndarray:
-var y = scalar2ndarray( 2.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 2.0 );
 
 // Perform operation:
 var idx = lastIndexEqual( x, y, {
