@@ -231,10 +231,7 @@ declare class UnaryStrided1dDispatchBy<T, U> {
 	* }
 	*
 	* var y = maxBy.apply( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*/
 	constructor( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies );
 
@@ -272,10 +269,7 @@ declare class UnaryStrided1dDispatchBy<T, U> {
 	* }
 	*
 	* var y = maxBy.apply( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*/
 	apply<ThisArg = unknown>( x: InputArray<T>, ...args: Array<InputArray<T> | Options | Callback<T, U, ThisArg> | ThisParameterType<Callback<T, U, ThisArg>>> ): OutputArray<U>; // NOTE: we lose type specificity here, but retaining specificity would likely be difficult and/or tedious to completely enumerate, as the output ndarray data type is dependent on how `x` interacts with output data type policy and whether that policy has been overridden by `options.dtype`. In principle, as well, based on the policy, it is possible to know more exactly which `InputArray` types are actually allowed.
 
@@ -316,10 +310,7 @@ declare class UnaryStrided1dDispatchBy<T, U> {
 	* }
 	*
 	* var out = maxBy.assign( x, y, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -364,10 +355,7 @@ declare class UnaryStrided1dDispatchBy<T, U> {
 	* }
 	*
 	* var out = maxBy.assign( x, y, {}, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -412,10 +400,7 @@ declare class UnaryStrided1dDispatchBy<T, U> {
 	* }
 	*
 	* var out = maxBy.assign( x, y, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -461,10 +446,7 @@ interface UnaryStrided1dDispatchByConstructor {
 	* }
 	*
 	* var y = maxBy.apply( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*/
 	new<T = unknown, U = unknown>( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies ): UnaryStrided1dDispatchBy<T, U>;
 
@@ -502,10 +484,7 @@ interface UnaryStrided1dDispatchByConstructor {
 	* }
 	*
 	* var y = maxBy.apply( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 4.0
+	* // returns <ndarray>[ 4.0 ]
 	*/
 	<T = unknown, U = unknown>( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies ): UnaryStrided1dDispatchBy<T, U>;
 }
@@ -544,10 +523,7 @@ interface UnaryStrided1dDispatchByConstructor {
 * }
 *
 * var y = maxBy.apply( x, clbk );
-* // returns <ndarray>
-*
-* var v = y.get();
-* // returns 4.0
+* // returns <ndarray>[ 4.0 ]
 */
 declare var ctor: UnaryStrided1dDispatchByConstructor;
 

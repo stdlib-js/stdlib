@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/invgamma/stdev.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the standard deviation of an inverse gamma distribution.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_invgamma_stdev( const double alpha, const double beta ) {
 	if ( alpha <= 2.0 || beta <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return beta / ( ( alpha-1.0 ) * stdlib_base_sqrt( alpha-2.0 ) );
 }
