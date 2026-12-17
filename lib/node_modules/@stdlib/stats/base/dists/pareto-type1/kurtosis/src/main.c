@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/pareto-type1/kurtosis.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis of a Pareto (Type I) distribution.
@@ -39,7 +40,7 @@ double stdlib_base_dists_pareto_type1_kurtosis( const double alpha, const double
 		stdlib_base_is_nan( beta ) ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	out = 6.0 * ( stdlib_base_pow( alpha, 3.0 ) + stdlib_base_pow( alpha, 2.0 ) - ( 6.0*alpha ) - 2.0 );
 	out /= alpha * ( alpha-3.0 ) * ( alpha-4.0 );
