@@ -785,7 +785,7 @@ interface Namespace {
 	* var C = new Float64Array( 2 );
 	* var S = new Float64Array( 2 );
 	*
-	* ns.drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+	* ns.drotg.ndarray( A, 1, B, 1, C, 1, S, 1 );
 	* // A => <Float64Array>[ 0.0, 2.0 ]
 	* // B => <Float64Array>[ 0.0, 1.0 ]
 	* // C => <Float64Array>[ 0.0, 0.0 ]
