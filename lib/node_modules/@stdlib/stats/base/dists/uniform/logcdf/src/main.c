@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/constants/float64/ninf.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the natural logarithm of the cumulative distribution function (CDF) for a uniform distribution with minimum support `a` and maximum support `b` at a value `x`.
@@ -40,7 +41,7 @@ double stdlib_base_dists_uniform_logcdf( const double x, const double a, const d
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < a ) {
 		return STDLIB_CONSTANT_FLOAT64_NINF;
