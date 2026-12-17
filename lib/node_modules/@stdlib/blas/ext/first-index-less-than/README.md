@@ -66,7 +66,7 @@ The function accepts the following options:
 The shape of the second input [ndarray][@stdlib/ndarray/ctor] must be [broadcast-compatible][@stdlib/ndarray/base/broadcast-shapes] with the shape of the first input [ndarray][@stdlib/ndarray/ctor]. For example, to compare each element in the first input [ndarray][@stdlib/ndarray/ctor] with the same value, provide a zero-dimensional [ndarray][@stdlib/ndarray/ctor].
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var array = require( '@stdlib/ndarray/array' );
 
 // Create an input ndarray:
@@ -74,9 +74,7 @@ var x = array( [ 1.0, 2.0, -3.0, 4.0, 5.0, 6.0 ] );
 // returns <ndarray>
 
 // Create a zero-dimensional ndarray:
-var y = scalar2ndarray( 0.0, {
-    'dtype': 'float64'
-});
+var y = new Float64Tensor0D( 0.0 );
 
 // Perform operation:
 var out = firstIndexLessThan( x, y );
