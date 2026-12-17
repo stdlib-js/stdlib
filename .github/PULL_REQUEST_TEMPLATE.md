@@ -16,7 +16,7 @@ This pull request has the following related issues:
 
 -   #{{TODO: add related issue number}}
 
-## Reference Packages
+## References
 
 > Did the content of this pull request follow one or more existing packages? Answering is optional.
 
