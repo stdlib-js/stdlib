@@ -1,4 +1,4 @@
-/* eslint-disable stdlib/jsdoc-doctest-marker, stdlib/jsdoc-doctest, stdlib/jsdoc-example-require-spacing, stdlib/jsdoc-no-tabs */
+/* eslint-disable stdlib/jsdoc-doctest-marker, stdlib/jsdoc-example-require-spacing, stdlib/jsdoc-no-tabs */
 
 /**
 * @license Apache-2.0
@@ -274,6 +274,28 @@ rules[ 'stdlib/empty-line-before-comment' ] = 'error';
 * }]);
 */
 rules[ 'stdlib/eol-open-bracket-spacing' ] = 'error';
+
+/**
+* Require that format calls are provided an expected number of arguments.
+*
+* @name format-args
+* @memberof rules
+* @type {string}
+* @default 'error'
+*
+* @example
+* // Bad...
+* var format = require( '@stdlib/string/format' );
+*
+* var str = format( '%s %s', 'foo' );
+*
+* @example
+* // Good...
+* var format = require( '@stdlib/string/format' );
+*
+* var str = format( '%s %s', 'foo', 'bar' );
+*/
+rules[ 'stdlib/format-args' ] = 'error';
 
 /**
 * Require blockquotes to have `2` character indentation.
@@ -866,6 +888,38 @@ rules[ 'stdlib/jsdoc-emphasis-marker' ] = [ 'error', '_' ];
 * var ceil = Math.ceil;
 */
 rules[ 'stdlib/jsdoc-empty-line-before-example' ] = 'error';
+
+/**
+* Lint JavaScript code in JSDoc example blocks using ESLint.
+*
+* @name jsdoc-example-eslint
+* @memberof rules
+* @type {string}
+* @default 'warn'
+*
+* @example
+* // Bad...
+*
+* /**
+* * Squares a number.
+* *
+* * @example
+* * var y = square( 3.0 )
+* *\/
+* function square( x ) {}
+*
+* @example
+* // Good...
+*
+* /**
+* * Squares a number.
+* *
+* * @example
+* * var y = square( 3.0 );
+* *\/
+* function square( x ) {}
+*/
+rules[ 'stdlib/jsdoc-example-eslint' ] = 'off';
 
 /**
 * Enforce empty lines between requires and code in JSDoc examples.
@@ -1720,7 +1774,7 @@ rules[ 'stdlib/jsdoc-list-item-spacing' ] = 'error';
 */
 rules[ 'stdlib/jsdoc-markdown-remark' ] = [ 'error',
 	{
-		'config': require( './../../remark/.remarkrc.jsdoc.js' )
+		'configPath': require.resolve( './../../remark/.remarkrc.jsdoc.js' )
 	}
 ];
 
@@ -4441,6 +4495,26 @@ rules[ 'stdlib/no-nested-require' ] = 'error';
 * }
 */
 rules[ 'stdlib/no-unnecessary-nested-functions' ] = 'error';
+
+/**
+* Disallow format calls that do not perform string interpolation.
+*
+* @name no-unnecessary-format
+* @memberof rules
+* @type {string}
+* @default 'error'
+*
+* @example
+* // Bad...
+* var format = require( '@stdlib/string/format' );
+*
+* throw new Error( format( 'invalid argument.' ) );
+*
+* @example
+* // Good...
+* throw new Error( 'invalid argument.' );
+*/
+rules[ 'stdlib/no-unnecessary-format' ] = 'error';
 
 /**
 * Disallow the use of the `new Array()` constructor.
