@@ -113,7 +113,7 @@ interface OutputArrayObject<T> extends InputArrayObject<T> {
 * ## Notes
 *
 * -   Beware that this function may reallocate module memory, resulting in `ArrayBuffer` detachment and the invalidation of any typed array views which were views of the previously allocated memory. Additionally, this function may write to module memory and does so without regard for any existing memory content. Users are thus encouraged to take suitable precautions (e.g., copying results out of module memory prior to subsequent invocation) in order to avoid unexpected results.
-* -   If an array's data is copied to module memory, the data is copied to a contiguous segment of module memory, and the respective array object in the returned array will have unit stride and an offset of zero.
+* -   If an array's data is copied to module memory, the data is copied to a contiguous segment of module memory, and the respective array object in the returned array will have an offset of zero and, if the input array has a non-zero stride, unit stride. If the input array has a stride of zero, only a single element is copied (when the number of indexed elements is greater than zero), and the returned array object retains a stride of zero.
 *
 * @param ctx - module context
 * @param list - list of array objects
