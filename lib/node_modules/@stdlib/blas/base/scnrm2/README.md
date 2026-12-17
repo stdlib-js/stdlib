@@ -76,7 +76,7 @@ var norm = scnrm2( 2, x1, 1 );
 // returns ~9.3
 ```
 
-#### scnrm2.ndarray( N, x, strideX, offset )
+#### scnrm2.ndarray( N, x, strideX, offsetX )
 
 Computes the L2-norm of a single-precision complex floating-point vector using alternative indexing semantics.
 

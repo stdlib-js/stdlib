@@ -76,7 +76,7 @@ var norm = dznrm2( 2, x1, 1 );
 // returns ~9.3
 ```
 
-#### dznrm2.ndarray( N, x, strideX, offset )
+#### dznrm2.ndarray( N, x, strideX, offsetX )
 
 Computes the L2-norm of a double-precision complex floating-point vector using alternative indexing semantics.
 
