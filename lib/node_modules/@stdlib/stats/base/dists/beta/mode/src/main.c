@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/beta/mode.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the mode of a beta distribution.
@@ -31,7 +32,7 @@
 */
 double stdlib_base_dists_beta_mode( const double alpha, const double beta ) {
 	if ( alpha <= 1.0 || beta <= 1.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( alpha-1.0 ) / ( alpha+beta-2.0 );
 }

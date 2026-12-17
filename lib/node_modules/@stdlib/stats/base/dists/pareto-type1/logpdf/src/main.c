@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/constants/float64/ninf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the natural logarithm of the probability density function (PDF) for a Pareto (Type I) distribution with shape parameter `alpha` and scale parameter `beta` at a value `x`.
@@ -43,7 +44,7 @@ double stdlib_base_dists_pareto_type1_logpdf( const double x, const double alpha
 		alpha <= 0.0 ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x >= beta ) {
 		num = stdlib_base_ln( alpha ) + ( alpha * stdlib_base_ln( beta ) );
