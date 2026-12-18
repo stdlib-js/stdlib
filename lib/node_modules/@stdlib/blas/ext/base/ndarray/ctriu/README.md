@@ -44,14 +44,12 @@ Copies the upper triangular part of a single-precision complex floating-point ma
 
 ```javascript
 var Complex64Matrix = require( '@stdlib/ndarray/matrix/complex64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var A = new Complex64Matrix( [ [ 1.0, 2.0, 3.0, 4.0 ], [ 5.0, 6.0, 7.0, 8.0 ] ] );
 var B = new Complex64Matrix( [ [ 0.0, 0.0, 0.0, 0.0 ], [ 0.0, 0.0, 0.0, 0.0 ] ] );
 
-var k = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var k = new GenericTensor0D( 0 );
 
 var out = ctriu( [ A, B, k ] );
 // returns <ndarray>[ [ <Complex64>[ 1.0, 2.0 ], <Complex64>[ 3.0, 4.0 ] ], [ <Complex64>[ 0.0, 0.0 ], <Complex64>[ 7.0, 8.0 ] ] ]
@@ -93,7 +91,7 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/array/discrete-uniform' );
 var Complex64Matrix = require( '@stdlib/ndarray/matrix/complex64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ctriu = require( '@stdlib/blas/ext/base/ndarray/ctriu' );
 
@@ -107,9 +105,7 @@ console.log( ndarray2array( A ) );
 var B = new Complex64Matrix( discreteUniform( 5*5*2, -50, 50, opts ).buffer, 0, 5, 5 );
 console.log( ndarray2array( B ) );
 
-var k = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var k = new GenericTensor0D( 0 );
 
 var out = ctriu( [ A, B, k ] );
 console.log( ndarray2array( out ) );

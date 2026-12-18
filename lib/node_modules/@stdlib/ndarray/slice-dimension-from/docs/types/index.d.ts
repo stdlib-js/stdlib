@@ -45,7 +45,6 @@ interface Options {
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ], 'float64' );
 * var shape = [ 3, 2 ];
@@ -53,22 +52,16 @@ interface Options {
 * var offset = 0;
 *
 * var x = ndarray( 'float64', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 */
 declare function sliceDimensionFrom( x: float64ndarray, dim: number, start: number, options?: Options ): float64ndarray;
 
@@ -85,7 +78,6 @@ declare function sliceDimensionFrom( x: float64ndarray, dim: number, start: numb
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ], 'float32' );
 * var shape = [ 3, 2 ];
@@ -93,22 +85,16 @@ declare function sliceDimensionFrom( x: float64ndarray, dim: number, start: numb
 * var offset = 0;
 *
 * var x = ndarray( 'float32', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 */
 declare function sliceDimensionFrom( x: float32ndarray, dim: number, start: number, options?: Options ): float32ndarray;
 
@@ -125,7 +111,6 @@ declare function sliceDimensionFrom( x: float32ndarray, dim: number, start: numb
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ], 'float16' );
 * var shape = [ 3, 2 ];
@@ -133,22 +118,16 @@ declare function sliceDimensionFrom( x: float32ndarray, dim: number, start: numb
 * var offset = 0;
 *
 * var x = ndarray( 'float16', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 */
 declare function sliceDimensionFrom( x: float16ndarray, dim: number, start: number, options?: Options ): float16ndarray;
 
@@ -165,7 +144,6 @@ declare function sliceDimensionFrom( x: float16ndarray, dim: number, start: numb
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'int32' );
 * var shape = [ 3, 2 ];
@@ -173,22 +151,16 @@ declare function sliceDimensionFrom( x: float16ndarray, dim: number, start: numb
 * var offset = 0;
 *
 * var x = ndarray( 'int32', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: int32ndarray, dim: number, start: number, options?: Options ): int32ndarray;
 
@@ -205,7 +177,6 @@ declare function sliceDimensionFrom( x: int32ndarray, dim: number, start: number
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'int16' );
 * var shape = [ 3, 2 ];
@@ -213,22 +184,16 @@ declare function sliceDimensionFrom( x: int32ndarray, dim: number, start: number
 * var offset = 0;
 *
 * var x = ndarray( 'int16', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: int16ndarray, dim: number, start: number, options?: Options ): int16ndarray;
 
@@ -245,7 +210,6 @@ declare function sliceDimensionFrom( x: int16ndarray, dim: number, start: number
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'int8' );
 * var shape = [ 3, 2 ];
@@ -253,22 +217,16 @@ declare function sliceDimensionFrom( x: int16ndarray, dim: number, start: number
 * var offset = 0;
 *
 * var x = ndarray( 'int8', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: int8ndarray, dim: number, start: number, options?: Options ): int8ndarray;
 
@@ -285,7 +243,6 @@ declare function sliceDimensionFrom( x: int8ndarray, dim: number, start: number,
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'uint32' );
 * var shape = [ 3, 2 ];
@@ -293,22 +250,16 @@ declare function sliceDimensionFrom( x: int8ndarray, dim: number, start: number,
 * var offset = 0;
 *
 * var x = ndarray( 'uint32', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: uint32ndarray, dim: number, start: number, options?: Options ): uint32ndarray;
 
@@ -325,7 +276,6 @@ declare function sliceDimensionFrom( x: uint32ndarray, dim: number, start: numbe
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'uint16' );
 * var shape = [ 3, 2 ];
@@ -333,22 +283,16 @@ declare function sliceDimensionFrom( x: uint32ndarray, dim: number, start: numbe
 * var offset = 0;
 *
 * var x = ndarray( 'uint16', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: uint16ndarray, dim: number, start: number, options?: Options ): uint16ndarray;
 
@@ -365,7 +309,6 @@ declare function sliceDimensionFrom( x: uint16ndarray, dim: number, start: numbe
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'uint8' );
 * var shape = [ 3, 2 ];
@@ -373,22 +316,16 @@ declare function sliceDimensionFrom( x: uint16ndarray, dim: number, start: numbe
 * var offset = 0;
 *
 * var x = ndarray( 'uint8', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: uint8ndarray, dim: number, start: number, options?: Options ): uint8ndarray;
 
@@ -405,7 +342,6 @@ declare function sliceDimensionFrom( x: uint8ndarray, dim: number, start: number
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1, 2, 3, 4, 5, 6 ], 'uint8c' );
 * var shape = [ 3, 2 ];
@@ -413,22 +349,16 @@ declare function sliceDimensionFrom( x: uint8ndarray, dim: number, start: number
 * var offset = 0;
 *
 * var x = ndarray( 'uint8c', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom( x: uint8cndarray, dim: number, start: number, options?: Options ): uint8cndarray;
 
@@ -445,7 +375,6 @@ declare function sliceDimensionFrom( x: uint8cndarray, dim: number, start: numbe
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 ], 'complex128' );
 * var shape = [ 3, 2 ];
@@ -479,7 +408,6 @@ declare function sliceDimensionFrom( x: complex128ndarray, dim: number, start: n
 * @example
 * var typedarray = require( '@stdlib/array/typed' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = typedarray( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 ], 'complex64' );
 * var shape = [ 3, 2 ];
@@ -512,7 +440,6 @@ declare function sliceDimensionFrom( x: complex64ndarray, dim: number, start: nu
 *
 * @example
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = [ 1, 2, 3, 4, 5, 6 ];
 * var shape = [ 3, 2 ];
@@ -520,22 +447,16 @@ declare function sliceDimensionFrom( x: complex64ndarray, dim: number, start: nu
 * var offset = 0;
 *
 * var x = ndarray( 'generic', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom<T = unknown>( x: genericndarray<T>, dim: number, start: number, options?: Options ): genericndarray<T>;
 
@@ -551,7 +472,6 @@ declare function sliceDimensionFrom<T = unknown>( x: genericndarray<T>, dim: num
 *
 * @example
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var ndarray2array = require( '@stdlib/ndarray/to-array' );
 *
 * var buffer = [ 1, 2, 3, 4, 5, 6 ];
 * var shape = [ 3, 2 ];
@@ -559,22 +479,16 @@ declare function sliceDimensionFrom<T = unknown>( x: genericndarray<T>, dim: num
 * var offset = 0;
 *
 * var x = ndarray( 'generic', buffer, shape, strides, offset, 'row-major' );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
 *
 * var sh = x.shape;
 * // returns [ 3, 2 ]
 *
-* var arr = ndarray2array( x );
-* // returns [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ]
-*
 * var y = sliceDimensionFrom( x, 0, 1 );
-* // returns <ndarray>
+* // returns <ndarray>[ [ 3, 4 ], [ 5, 6 ] ]
 *
 * sh = y.shape;
 * // returns [ 2, 2 ]
-*
-* arr = ndarray2array( y );
-* // returns [ [ 3, 4 ], [ 5, 6 ] ]
 */
 declare function sliceDimensionFrom<T = unknown>( x: typedndarray<T>, dim: number, start: number, options?: Options ): typedndarray<T>;
 
