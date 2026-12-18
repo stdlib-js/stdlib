@@ -42,7 +42,8 @@
         "@stdlib/napi/argv-bool",
         "@stdlib/napi/create-double",
         "@stdlib/math/base/assert/is-nan",
-        "@stdlib/math/base/special/kernel-betaincinv"
+        "@stdlib/math/base/special/kernel-betaincinv",
+        "@stdlib/constants/float64/nan"
       ]
     },
     {
@@ -58,7 +59,8 @@
       "dependencies": [
         "@stdlib/math/base/assert/is-nan",
         "@stdlib/math/base/special/kernel-betaincinv",
-        "@stdlib/constants/float64/eps"
+        "@stdlib/constants/float64/eps",
+        "@stdlib/constants/float64/nan"
       ]
     },
     {
@@ -74,7 +76,8 @@
       "dependencies": [
         "@stdlib/math/base/assert/is-nan",
         "@stdlib/math/base/special/kernel-betaincinv",
-        "@stdlib/constants/float64/eps"
+        "@stdlib/constants/float64/eps",
+        "@stdlib/constants/float64/nan"
       ]
     }
   ]
