@@ -21,7 +21,8 @@
 /// <reference types="@stdlib/types"/>
 
 import { ComplexLike } from '@stdlib/types/complex';
-import { Complex64Array, Complex128Array, AccessorArrayLike } from '@stdlib/types/array';
+import { Int64, Uint64 } from '@stdlib/types/number';
+import { BooleanArray, Complex64Array, Complex128Array, Int64Array, Uint64Array, AccessorArrayLike } from '@stdlib/types/array';
 
 /**
 * Sets an element in a `Complex128Array`.
@@ -40,6 +41,33 @@ type SetComplex128 = ( arr: Complex128Array, idx: number, value: ComplexLike ) =
 * @param value - value to set
 */
 type SetComplex64 = ( arr: Complex64Array, idx: number, value: ComplexLike ) => void;
+
+/**
+* Sets an element in a `Uint64Array`.
+*
+* @param arr - input array
+* @param idx - element index
+* @param value - value to set
+*/
+type SetUint64 = ( arr: Uint64Array, idx: number, value: Uint64 | number | bigint ) => void;
+
+/**
+* Sets an element in an `Int64Array`.
+*
+* @param arr - input array
+* @param idx - element index
+* @param value - value to set
+*/
+type SetInt64 = ( arr: Int64Array, idx: number, value: Int64 | number | bigint ) => void;
+
+/**
+* Sets an element in a `BooleanArray`.
+*
+* @param arr - input array
+* @param idx - element index
+* @param value - value to set
+*/
+type SetBoolean = ( arr: BooleanArray, idx: number, value: boolean ) => void;
 
 /**
 * Sets an element in an array-like object supporting the get/set protocol.
@@ -89,6 +117,65 @@ declare function setter( dtype: 'complex128' ): SetComplex128;
 * // returns <Complex64>[ 10.0, 11.0 ]
 */
 declare function setter( dtype: 'complex64' ): SetComplex64;
+
+/**
+* Returns an accessor function for setting an element in a `Uint64Array`.
+*
+* @param dtype - data type
+* @returns accessor function
+*
+* @example
+* var Uint64Array = require( '@stdlib/array/uint64' );
+* var Uint64 = require( '@stdlib/number/uint64/ctor' );
+*
+* var arr = new Uint64Array( [ 1, 2, 3, 4 ] );
+*
+* var set = setter( 'uint64' );
+* set( arr, 1, new Uint64( 10 ) );
+*
+* var v = arr.get( 1 );
+* // returns <Uint64>[ 10n ]
+*/
+declare function setter( dtype: 'uint64' ): SetUint64;
+
+/**
+* Returns an accessor function for setting an element in an `Int64Array`.
+*
+* @param dtype - data type
+* @returns accessor function
+*
+* @example
+* var Int64Array = require( '@stdlib/array/int64' );
+* var Int64 = require( '@stdlib/number/int64/ctor' );
+*
+* var arr = new Int64Array( [ 1, 2, 3, 4 ] );
+*
+* var set = setter( 'int64' );
+* set( arr, 1, new Int64( 10 ) );
+*
+* var v = arr.get( 1 );
+* // returns <Int64>[ 10n ]
+*/
+declare function setter( dtype: 'int64' ): SetInt64;
+
+/**
+* Returns an accessor function for setting an element in a `BooleanArray`.
+*
+* @param dtype - data type
+* @returns accessor function
+*
+* @example
+* var BooleanArray = require( '@stdlib/array/bool' );
+*
+* var arr = new BooleanArray( [ true, false, true, false ] );
+*
+* var set = setter( 'bool' );
+* set( arr, 1, true );
+*
+* var v = arr.get( 1 );
+* // returns true
+*/
+declare function setter( dtype: 'bool' ): SetBoolean;
 
 /**
 * Returns an accessor function for setting an element in an array-like object supporting the get/set protocol.

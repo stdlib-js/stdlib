@@ -76,7 +76,7 @@ var out = scasum( 2, x1, 1 );
 // returns 18.0
 ```
 
-#### scasum.ndarray( N, x, strideX, offset )
+#### scasum.ndarray( N, x, strideX, offsetX )
 
 Computes the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point vector using alternative indexing semantics.
 
