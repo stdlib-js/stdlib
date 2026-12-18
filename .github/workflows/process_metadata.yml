@@ -54,7 +54,7 @@ jobs:
         id: assert-write-access
 
         # Pin action to full length commit SHA
-        uses: lannonbr/repo-permission-check-action@2bb8c89ba8bf115c4bfab344d6a6f442b24c9a1f # v2.0.2
+        uses: lannonbr/repo-permission-check-action@2.0.2
         with:
           permission: 'write'
         env:
@@ -70,7 +70,7 @@ jobs:
         if: steps.assert-write-access.outcome == 'success'
 
         # Pin action to full length commit SHA
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@v6.0.2
         with:
           # Specify whether to remove untracked files before checking out the repository:
           clean: false
@@ -90,7 +90,7 @@ jobs:
         if: steps.assert-write-access.outcome == 'success'
 
         # Pin action to full length commit SHA
-        uses: stdlib-js/metadata-action@3ccf68f24c51ae23470319e8e5619d539df8212b # v3.0.0
+        uses: stdlib-js/metadata-action@v3.0.0
 
       # Check the metadata for directives to send tweets:
       - name: 'Send tweets'
@@ -99,7 +99,7 @@ jobs:
         if: steps.assert-write-access.outcome == 'success'
 
         # Pin action to full length commit SHA
-        uses: stdlib-js/metadata-tweet-action@8e9b688c86150797c1c7f60bc8f7c9a9a30e10fe # v2.0.0
+        uses: stdlib-js/metadata-tweet-action@v2
         with:
           metadata: ${{ steps.extract-metadata.outputs.metadata }}
           TWITTER_CONSUMER_KEY: ${{ secrets.TWITTER_CONSUMER_KEY }}
@@ -132,7 +132,7 @@ jobs:
       - name: 'Dispatch workflow with inputs'
 
         # Pin action to full length commit SHA
-        uses: benc-uk/workflow-dispatch@31e2b3319479a63f0ab15bf800eff9e913504e26 # v1.3.2
+        uses: benc-uk/workflow-dispatch@v1.3.2
         if: ${{ steps.assert-write-access.outcome == 'success' && steps.check-workflow-dispatch.outputs.dispatch == 'true' }}
         with:
           workflow: ${{ steps.check-workflow-dispatch.outputs.workflow }}
