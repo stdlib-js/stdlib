@@ -1,0 +1,34 @@
+
+{{alias}}( value )
+    Tests whether a value is an array of safe JSON Pointer reference tokens.
+
+    A reference token is safe if it is a string primitive which is not one of
+    `__proto__`, `constructor`, or `prototype`.
+
+    The function returns `true` if provided an empty array, as an empty array
+    contains no unsafe reference tokens.
+
+    Parameters
+    ----------
+    value: any
+        Value to test.
+
+    Returns
+    -------
+    bool: boolean
+        Boolean indicating whether a value is an array of safe reference tokens.
+
+    Examples
+    --------
+    > var bool = {{alias}}( [ 'foo', '0', '-' ] )
+    true
+    > bool = {{alias}}( [ 'foo', '__proto__' ] )
+    false
+    > bool = {{alias}}( [ 'foo', 0 ] )
+    false
+    > bool = {{alias}}( [] )
+    true
+
+    See Also
+    --------
+
