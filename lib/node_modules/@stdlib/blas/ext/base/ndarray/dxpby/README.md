@@ -32,6 +32,11 @@ This BLAS extension implements the operation
 \mathbf{y} = \mathbf{x} + \beta \mathbf{y}
 ```
 
+<!-- <div class="equation" align="center" data-raw-text="\mathbf{y} = \mathbf{x} + \beta \mathbf{y}" data-equation="eq:xpby">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@e7c81b7fe65e473466cac0b9a6d34da77db49cd5/lib/node_modules/@stdlib/blas/ext/base/ndarray/dxpby/docs/img/equation_xpby.svg" alt="Equation for xpby operation.">
+    <br>
+</div> -->
+
 <!-- </equation> -->
 
 </section>
