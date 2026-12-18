@@ -42,6 +42,9 @@ jobs:
     # Define a display name:
     name: 'Check `src` attribute URLs'
 
+    # Ensure the job does not run on forks:
+    if: github.repository == 'stdlib-js/stdlib'
+
     # Define the type of virtual host machine:
     runs-on: ubuntu-latest
 
@@ -98,13 +101,17 @@ jobs:
       # Log the results:
       - name: 'Log results'
         run: |
-          echo ${{ steps.results.outputs.failures }} >> "${{ env.LOG_FILE_FAILURES }}"
-          echo ${{ steps.results.outputs.warnings }} >> "${{ env.LOG_FILE_WARNINGS }}"
+          cat >> "${{ env.LOG_FILE_FAILURES }}" <<'STDLIB_FAILURES_EOF'
+          ${{ steps.results.outputs.failures }}
+          STDLIB_FAILURES_EOF
+          cat >> "${{ env.LOG_FILE_WARNINGS }}" <<'STDLIB_WARNINGS_EOF'
+          ${{ steps.results.outputs.warnings }}
+          STDLIB_WARNINGS_EOF
         timeout-minutes: 2
 
       # Fail the workflow if the status is not "success":
       - name: 'Check status'
-        if: ${{ steps.results.outputs.status }} != 'success'
+        if: ${{ steps.results.outputs.status != 'success' }}
         run: |
           exit 1
 
@@ -146,8 +153,8 @@ jobs:
     # Indicate that this job depends on the prior job finishing:
     needs: markdown_src_attributes
 
-    # Run this job regardless of the outcome of the prior job:
-    if: always()
+    # Run this job regardless of the outcome of the prior job, but only if the repository is not a fork:
+    if: always() && github.repository == 'stdlib-js/stdlib'
 
     # Set defaults:
     defaults:
