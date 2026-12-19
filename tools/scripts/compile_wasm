@@ -42,7 +42,6 @@
 #   LIBPATH         Library paths (e.g., `-L /foo/bar -L /a/b`).
 #   SIMD            SIMD library (e.g., `highway`).
 #   SIMD_DIR        Path to a SIMD library directory.
-#   DEPS_HIGHWAY_BUILD_OUT  Fallback path to an installed Highway build directory.
 #
 
 # shellcheck disable=SC2181,SC2153
@@ -118,9 +117,6 @@ simd="${SIMD}"
 
 # Define the path to a SIMD library directory:
 simd_dir="${SIMD_DIR}"
-
-# Define the fallback path to an installed Highway build directory:
-deps_highway_build_out="${DEPS_HIGHWAY_BUILD_OUT}"
 
 
 # FUNCTIONS #
@@ -285,13 +281,8 @@ main() {
 	if [[ "${manifest_simd}" == '__NONE__' ]]; then
 		simd=''
 		simd_dir=''
-	else
-		if [[ -z "${simd}" && -n "${manifest_simd}" ]]; then
-			simd="${manifest_simd}"
-		fi
-		if [[ "${simd}" == 'highway' && -z "${simd_dir}" && -d "${deps_highway_build_out}" ]]; then
-			simd_dir="${deps_highway_build_out}"
-		fi
+	elif [[ -z "${simd}" && -n "${manifest_simd}" ]]; then
+		simd="${manifest_simd}"
 	fi
 	if [[ -z "${include}" ]]; then
 		echo 'Resolving external include directories...' >&2
