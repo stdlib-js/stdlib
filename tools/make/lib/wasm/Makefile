@@ -42,12 +42,17 @@ compile_wasm_bin := $(TOOLS_DIR)/scripts/compile_wasm
 # -   If unable to compile WebAssembly artifacts, the recipe prints an error message and tries compiling WebAssembly artifacts for the next package.
 #
 # @param {string} [PKGS_WASM_PATTERN] - package pattern (e.g., `blas/base/daxpy-wasm`)
+# @param {string} [SIMD] - SIMD library (e.g., `highway`)
+# @param {string} [SIMD_DIR] - path to a SIMD library directory
 #
 # @example
 # make wasm
 #
 # @example
 # make wasm PKGS_WASM_PATTERN="blas/base/daxpy-wasm"
+#
+# @example
+# make wasm PKGS_WASM_PATTERN="stats/strided/wasm/simd/dmeanpw" SIMD=highway
 #/
 wasm: $(NODE_MODULES)
 	$(QUIET) $(MAKE) LIST_PKGS_WASM_FLAGS=$(pkgs_wasm_list_wasm_flags) -f $(this_file) list-pkgs-wasm | while read -r pkg; do \
@@ -62,8 +67,12 @@ wasm: $(NODE_MODULES)
 		CLANG_COMPILER="$(DEPS_LLVM_CLANG)" \
 		CLANG_SYSROOT="$(DEPS_WASI_LIBC_SYSROOT)" \
 		EMCC_COMPILER="$(DEPS_EMSDK_EMSCRIPTEN_EMCC)" \
+		EMXX_COMPILER="$(DEPS_EMSDK_EMSCRIPTEN_EMXX)" \
 		WASM2WAT="$(DEPS_WABT_WASM2WAT)" \
 		WASM2JS="$(DEPS_EMSDK_EMSCRIPTEN_WASM2JS)" \
+		SIMD="$(SIMD)" \
+		SIMD_DIR="$(SIMD_DIR)" \
+		DEPS_HIGHWAY_BUILD_OUT="$(DEPS_HIGHWAY_BUILD_OUT)" \
 		"${compile_wasm_bin}" $$pkg \
 		|| { echo "Error: failed to compile WebAssembly: $$pkg"; exit 0; } \
 	done
