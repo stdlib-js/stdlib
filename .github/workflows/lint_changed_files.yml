@@ -161,7 +161,7 @@ jobs:
             # Partition Markdown files by scope to match remark configs:
             pkg_readme_files=$(echo "${files}" | tr ' ' '\n' | grep '^lib/node_modules/@stdlib/.*/README\.md$' | tr '\n' ' ' | sed 's/ $//' || true)
             docs_files=$(echo "${files}" | tr ' ' '\n' | grep '^docs/' | tr '\n' ' ' | sed 's/ $//' || true)
-            other_files=$(echo "${files}" | tr ' ' '\n' | grep -v '\.github/workflows/.*\.md$' | grep -v 'lib/node_modules/@stdlib/.*/README\.md$' | grep -v '^docs/' | tr '\n' ' ' | sed 's/ $//' || true)
+            other_files=$(echo "${files}" | tr ' ' '\n' | grep -v '\.github/workflows/.*\.md$' | grep -v '^\.github/PULL_REQUEST_TEMPLATE\.md$' | grep -v 'lib/node_modules/@stdlib/.*/README\.md$' | grep -v '^docs/' | tr '\n' ' ' | sed 's/ $//' || true)
 
             status=0
             if [ -n "${pkg_readme_files}" ]; then
@@ -428,7 +428,7 @@ jobs:
         env:
           FILES: ${{ steps.changed-files.outputs.files }}
         run: |
-          files=$(echo "$FILES" | tr ' ' '\n' | grep -v '\.github/workflows/.*\.md$' | grep -v '\.lock\.yml$' | tr '\n' ' ' | sed 's/ $//')
+          files=$(echo "$FILES" | tr ' ' '\n' | grep -v '\.github/workflows/.*\.md$' | grep -v '^\.github/PULL_REQUEST_TEMPLATE\.md$' | grep -v '\.lock\.yml$' | tr '\n' ' ' | sed 's/ $//')
           if [[ -n "${files}" ]]; then
             make lint-license-headers-files FILES="${files}"
           fi
