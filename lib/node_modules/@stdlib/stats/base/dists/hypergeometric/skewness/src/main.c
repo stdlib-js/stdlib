@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/hypergeometric/skewness.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -40,7 +41,7 @@ double stdlib_base_dists_hypergeometric_skewness( const int32_t N, const int32_t
 	double q;
 
 	if (  N < 0 || K < 0 || n < 0 || K > N || n > N ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	N_d = (double)N;
 	K_d = (double)K;
