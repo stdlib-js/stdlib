@@ -33,6 +33,8 @@ import { float32ndarray, typedndarray } from '@stdlib/types/ndarray';
 *     -   a zero-dimensional ndarray containing the search element.
 *     -   a zero-dimensional ndarray containing the index from which to begin searching.
 *
+* -   When comparing elements, the function uses the less-than operator `<`. As a consequence, comparisons involving `NaN` always evaluate to `false`, and `-0` and `+0` are considered the same.
+*
 * @param arrays - array-like object containing ndarrays
 * @returns index
 *
