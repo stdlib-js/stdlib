@@ -42,19 +42,13 @@ Performs an in-place copy of elements within a one-dimensional double-precision 
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
-var target = scalar2ndarray( 3, {
-    'dtype': 'generic'
-});
-var start = scalar2ndarray( 1, {
-    'dtype': 'generic'
-});
-var end = scalar2ndarray( 4, {
-    'dtype': 'generic'
-});
+var target = new GenericTensor0D( 3 );
+var start = new GenericTensor0D( 1 );
+var end = new GenericTensor0D( 4 );
 
 var w = zeros( [ 6 ], {
     'dtype': 'float64'
@@ -98,7 +92,7 @@ The function has the following parameters:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 var dcopyWithin = require( '@stdlib/blas/ext/base/ndarray/dcopy-within' );
@@ -108,15 +102,9 @@ var x = discreteUniform( [ 10 ], -100, 100, {
 });
 console.log( ndarray2array( x ) );
 
-var target = scalar2ndarray( 5, {
-    'dtype': 'generic'
-});
-var start = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
-var end = scalar2ndarray( 3, {
-    'dtype': 'generic'
-});
+var target = new GenericTensor0D( 5 );
+var start = new GenericTensor0D( 0 );
+var end = new GenericTensor0D( 3 );
 
 var w = zeros( [ 10 ], {
     'dtype': 'float64'
