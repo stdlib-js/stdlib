@@ -22,13 +22,15 @@
 
 // MODULES //
 
+var execFileSync = require( 'child_process' ).execFileSync;
+var statSync = require( 'fs' ).statSync;
 var path = require( 'path' );
-var fs = require( 'fs' );
 var hasOwnProp = require( '@stdlib/assert/has-own-property' );
 var readFileSync = require( '@stdlib/fs/read-file' ).sync;
 var readJSONSync = require( '@stdlib/fs/read-json' ).sync;
 var instanceOf = require( '@stdlib/assert/instance-of' );
 var objectKeys = require( '@stdlib/utils/keys' );
+var dirname = require( '@stdlib/utils/dirname' );
 var format = require( '@stdlib/string/format' );
 var trim = require( '@stdlib/string/trim' );
 
@@ -37,13 +39,14 @@ var trim = require( '@stdlib/string/trim' );
 
 var RE_OPENBLAS_INFRA = /^(?:deps\/checksums\/openblas_[^/]+\/.+|deps\/test\/openblas\/.+|tools\/make\/lib\/install\/openblas\.mk)$/;
 var RE_LOCAL = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/(?:binding\.gyp|include\.gypi|src\/addon\.c(?:pp)?|src\/Makefile|lib\/(?:[^/]+\.)?native\.js|test\/(?:test[^/]*\.native\.js|fixtures\/.+))$/;
-var RE_SKIP_DIR = /^(?:benchmark|bin|build|data|docs|etc|examples|include|lib|node_modules|scripts|src|test|wasm|_tools)$/;
 var RE_TRANSITIVE = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/(?:include|src)\/(.+)$/;
 var RE_TEST_DIR = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/test(?:\/fixtures(?:\/.*)?)?$/;
 var RE_DIR = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)(?:\/(?:include|lib|src)(?:\/.*)?)?$/;
 var RE_MANIFEST = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/manifest\.json$/;
 var BLAS_BASE_DIR = 'lib/node_modules/@stdlib/blas/base';
+var MANIFEST_SUFFIX = '/manifest.json';
 var BLAS_BASE_NS = '@stdlib/blas/base';
+var PKG_PREFIX = 'lib/node_modules/';
 var RE_DOC = /\.(?:md|txt)$/i;
 var COND = {
 	'task': 'build',
@@ -64,7 +67,7 @@ var COND = {
 */
 function isFile( p ) {
 	try {
-		return fs.statSync( p ).isFile();
+		return statSync( p ).isFile();
 	} catch ( err ) { // eslint-disable-line no-unused-vars
 		return false;
 	}
@@ -79,7 +82,7 @@ function isFile( p ) {
 */
 function isDir( p ) {
 	try {
-		return fs.statSync( p ).isDirectory();
+		return statSync( p ).isDirectory();
 	} catch ( err ) { // eslint-disable-line no-unused-vars
 		return false;
 	}
@@ -119,7 +122,7 @@ function parseInputs( root, inputs ) {
 			continue;
 		}
 		if ( raw.indexOf( '@stdlib/' ) === 0 ) {
-			raw = 'lib/node_modules/' + raw;
+			raw = PKG_PREFIX + raw;
 		}
 		if ( raw === BLAS_BASE_DIR ) {
 			namespaces[ BLAS_BASE_NS + '/' ] = true;
@@ -235,60 +238,60 @@ function recordManifestDeps( dir, pkg, state ) {
 }
 
 /**
-* Recursively walks `@stdlib/blas/base` to index Linux `openblas` native add-ons and reverse `manifest.json` dependencies.
+* Discovers `@stdlib/blas/base` manifests via `git ls-files` and indexes Linux `openblas` native add-ons and reverse `manifest.json` dependencies.
 *
 * @private
-* @param {string} dir - current directory path
-* @param {string} pkg - canonical package prefix
+* @param {string} root - resolved repository root directory
 * @param {Object} state - traversal state
+* @throws {Error} unable to parse `package.json` or `manifest.json`
 */
-function walk( dir, pkg, state ) {
-	var entries;
-	var hasGyp;
-	var hasMan;
-	var hasPkg;
-	var ent;
-	var sub;
-	var j;
+function indexManifests( root, state ) {
+	var pkgData;
+	var pkgPath;
+	var files;
+	var args;
+	var dir;
+	var pkg;
+	var rel;
+	var i;
 
-	// Replace with `@stdlib/fs/read-dir` once it supports the `withFileTypes` option:
-	entries = fs.readdirSync( dir, { // eslint-disable-line no-restricted-syntax
-		'withFileTypes': true
-	});
-	hasPkg = false;
-	hasGyp = false;
-	hasMan = false;
-	sub = [];
-	for ( j = 0; j < entries.length; j++ ) {
-		ent = entries[ j ];
-		if ( ent.isDirectory() ) {
-			if ( !RE_SKIP_DIR.test( ent.name ) && ent.name.charAt( 0 ) !== '.' ) {
-				sub.push( ent.name );
-			}
-		} else if ( ent.isFile() ) {
-			if ( ent.name === 'package.json' ) {
-				hasPkg = true;
-			} else if ( ent.name === 'binding.gyp' ) {
-				hasGyp = true;
-			} else if ( ent.name === 'manifest.json' ) {
-				hasMan = true;
-			}
+	args = [ '-C', root, 'ls-files', '-z', '--cached', '--others' ];
+	args.push( '--exclude-standard', '--' );
+	args.push( ':(glob)' + BLAS_BASE_DIR + '/**/manifest.json' );
+	files = execFileSync( 'git', args, {
+		'encoding': 'utf8',
+		'maxBuffer': 16 * 1024 * 1024
+	}).split( '\0' );
+	for ( i = 0; i < files.length; i++ ) {
+		rel = files[ i ];
+		if ( !rel || !isFile( path.join( root, rel ) ) ) {
+			continue;
 		}
-	}
-	if ( hasMan ) {
+		dir = dirname( path.join( root, rel ) );
+		pkg = rel.slice( PKG_PREFIX.length, -MANIFEST_SUFFIX.length );
+		pkgPath = path.join( dir, 'package.json' );
+		if ( hasOwnProp( state.manifests, pkg ) || !isFile( pkgPath ) ) {
+			continue;
+		}
+		pkgData = readJSONSync( pkgPath );
+		if ( instanceOf( pkgData, Error ) ) {
+			throw new Error( format( 'Failed to parse %s: %s', pkgPath, pkgData.message ) );
+		}
+		if ( !pkgData || pkgData.name !== pkg ) {
+			continue;
+		}
 		state.manifests[ pkg ] = true;
 		recordManifestDeps( dir, pkg, state );
-	}
 
-	// Match standard add-on package detection in `@stdlib/_tools/pkgs/addons/lib/sync.js`:
-	if (
-		state.openblasManifests[ pkg ] && hasPkg && hasGyp && isFile( path.join( dir, 'src', 'Makefile' ) ) &&
-		( isFile( path.join( dir, 'src', 'addon.c' ) ) || isFile( path.join( dir, 'src', 'addon.cpp' ) ) )
-	) {
-		state.openblasAddons[ pkg ] = true;
-	}
-	for ( j = 0; j < sub.length; j++ ) {
-		walk( path.join( dir, sub[ j ] ), pkg + '/' + sub[ j ], state );
+		// Match standard add-on package detection in `@stdlib/_tools/pkgs/addons/lib/sync.js`:
+		if (
+			state.openblasManifests[ pkg ] &&
+			isFile( path.join( dir, 'binding.gyp' ) ) &&
+			isFile( path.join( dir, 'src', 'Makefile' ) ) &&
+			( isFile( path.join( dir, 'src', 'addon.c' ) ) || isFile( path.join( dir, 'src', 'addon.cpp' ) ) )
+		) {
+			state.openblasAddons[ pkg ] = true;
+		}
 	}
 }
 
@@ -333,10 +336,9 @@ function resolveAffected( rootDir, inputFile ) {
 		'manifests': Object.create( null ),
 		'revDeps': Object.create( null )
 	};
-	walk( path.join( root, 'lib', 'node_modules', '@stdlib', 'blas', 'base' ), BLAS_BASE_NS, state );
+	indexManifests( root, state );
 	if ( nsList.length > 0 ) {
 		list = objectKeys( state.manifests );
-		list = list.concat( objectKeys( state.openblasAddons ) );
 		for ( i = 0; i < nsList.length; i++ ) {
 			for ( j = 0; j < list.length; j++ ) {
 				if ( list[ j ].indexOf( nsList[ i ] ) === 0 ) {
