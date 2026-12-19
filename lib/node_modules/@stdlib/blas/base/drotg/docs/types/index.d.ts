@@ -25,64 +25,94 @@ interface Routine {
 	/**
 	* Constructs a Givens plane rotation.
 	*
-	* @param a - rotational elimination parameter
-	* @param b - rotational elimination parameter
-	* @returns output array
-	*
-	* @example
-	* var out = drotg( 0.0, 2.0 );
-	* // returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
-	*
-	* @example
-	* var out = drotg( 6.0, -8.0 );
-	* // returns <Float64Array>[ ~-10.0, ~-1.667, ~-0.6, ~0.8 ]
-	*/
-	( a: number, b: number ): Float64Array;
-
-	/**
-	* Constructs a Givens plane rotation.
-	*
-	* @param a - rotational elimination parameter
-	* @param b - rotational elimination parameter
-	* @param out - output array
-	* @param stride - index increment
-	* @param offset - starting index
-	* @returns output array
+	* @param A - array containing a single element which specifies the first rotational elimination parameter and is overwritten by `r`
+	* @param B - array containing a single element which specifies the second rotational elimination parameter and is overwritten by `z`
+	* @param C - array containing a single element which is overwritten by the cosine of the rotation
+	* @param S - array containing a single element which is overwritten by the sine of the rotation
+	* @returns void
 	*
 	* @example
 	* var Float64Array = require( '@stdlib/array/float64' );
 	*
-	* var out = new Float64Array( 4 );
+	* var A = new Float64Array( [ 0.0 ] );
+	* var B = new Float64Array( [ 2.0 ] );
+	* var C = new Float64Array( 1 );
+	* var S = new Float64Array( 1 );
 	*
-	* var y = drotg.assign( 0.0, 2.0, out, 1, 0 );
-	* // returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
-	*
-	* var bool = ( y === out );
-	* // returns true
+	* drotg( A, B, C, S );
+	* // A => <Float64Array>[ 2.0 ]
+	* // B => <Float64Array>[ 1.0 ]
+	* // C => <Float64Array>[ 0.0 ]
+	* // S => <Float64Array>[ 1.0 ]
 	*/
-	assign( a: number, b: number, out: Float64Array, stride: number, offset: number ): Float64Array;
+	( A: Float64Array, B: Float64Array, C: Float64Array, S: Float64Array ): void;
+
+	/**
+	* Constructs a Givens plane rotation and assigns results to output arrays.
+	*
+	* @param A - array containing an element which specifies the first rotational elimination parameter and is overwritten by `r`
+	* @param offsetA - index of the element in `A`
+	* @param B - array containing an element which specifies the second rotational elimination parameter and is overwritten by `z`
+	* @param offsetB - index of the element in `B`
+	* @param C - array containing an element which is overwritten by the cosine of the rotation
+	* @param offsetC - index of the element in `C`
+	* @param S - array containing an element which is overwritten by the sine of the rotation
+	* @param offsetS - index of the element in `S`
+	* @returns void
+	*
+	* @example
+	* var Float64Array = require( '@stdlib/array/float64' );
+	*
+	* var A = new Float64Array( [ 0.0, 0.0 ] );
+	* var B = new Float64Array( [ 0.0, 2.0 ] );
+	* var C = new Float64Array( 2 );
+	* var S = new Float64Array( 2 );
+	*
+	* drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+	* // A => <Float64Array>[ 0.0, 2.0 ]
+	* // B => <Float64Array>[ 0.0, 1.0 ]
+	* // C => <Float64Array>[ 0.0, 0.0 ]
+	* // S => <Float64Array>[ 0.0, 1.0 ]
+	*/
+	assign( A: Float64Array, offsetA: number, B: Float64Array, offsetB: number, C: Float64Array, offsetC: number, S: Float64Array, offsetS: number ): void;
 }
 
 /**
 * Constructs a Givens plane rotation.
 *
-* @param a - rotational elimination parameter
-* @param b - rotational elimination parameter
-* @returns output array
-*
-* @example
-* var out = drotg( 0.0, 2.0 );
-* // returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
+* @param A - array containing a single element which specifies the first rotational elimination parameter and is overwritten by `r`
+* @param B - array containing a single element which specifies the second rotational elimination parameter and is overwritten by `z`
+* @param C - array containing a single element which is overwritten by the cosine of the rotation
+* @param S - array containing a single element which is overwritten by the sine of the rotation
+* @returns void
 *
 * @example
 * var Float64Array = require( '@stdlib/array/float64' );
 *
-* var out = new Float64Array( 4 );
-* var y = drotg.assign( 0.0, 2.0, out, 1, 0 );
-* // returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
+* var A = new Float64Array( [ 0.0 ] );
+* var B = new Float64Array( [ 2.0 ] );
+* var C = new Float64Array( 1 );
+* var S = new Float64Array( 1 );
 *
-* var bool = ( y === out );
-* // returns true
+* drotg( A, B, C, S );
+* // A => <Float64Array>[ 2.0 ]
+* // B => <Float64Array>[ 1.0 ]
+* // C => <Float64Array>[ 0.0 ]
+* // S => <Float64Array>[ 1.0 ]
+*
+* @example
+* var Float64Array = require( '@stdlib/array/float64' );
+*
+* var A = new Float64Array( [ 0.0, 0.0 ] );
+* var B = new Float64Array( [ 0.0, 2.0 ] );
+* var C = new Float64Array( 2 );
+* var S = new Float64Array( 2 );
+*
+* drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+* // A => <Float64Array>[ 0.0, 2.0 ]
+* // B => <Float64Array>[ 0.0, 1.0 ]
+* // C => <Float64Array>[ 0.0, 0.0 ]
+* // S => <Float64Array>[ 0.0, 1.0 ]
 */
 declare var drotg: Routine;
 

@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/bernoulli/pmf.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the probability mass function (PMF) for a Bernoulli distribution with success probability `p` at a value `x`.
@@ -37,7 +38,7 @@ double stdlib_base_dists_bernoulli_pmf( const double x, const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x == 0.0 ) {
 		return 1.0 - p;
