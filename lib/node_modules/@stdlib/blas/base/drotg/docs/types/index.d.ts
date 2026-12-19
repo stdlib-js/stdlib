@@ -48,7 +48,7 @@ interface Routine {
 	( A: Float64Array, B: Float64Array, C: Float64Array, S: Float64Array ): void;
 
 	/**
-	* Constructs a Givens plane rotation and assigns results to output arrays.
+	* Constructs a Givens plane rotation using alternative indexing semantics.
 	*
 	* @param A - array containing an element which specifies the first rotational elimination parameter and is overwritten by `r`
 	* @param offsetA - index of the element in `A`
@@ -68,13 +68,13 @@ interface Routine {
 	* var C = new Float64Array( 2 );
 	* var S = new Float64Array( 2 );
 	*
-	* drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+	* drotg.ndarray( A, 1, B, 1, C, 1, S, 1 );
 	* // A => <Float64Array>[ 0.0, 2.0 ]
 	* // B => <Float64Array>[ 0.0, 1.0 ]
 	* // C => <Float64Array>[ 0.0, 0.0 ]
 	* // S => <Float64Array>[ 0.0, 1.0 ]
 	*/
-	assign( A: Float64Array, offsetA: number, B: Float64Array, offsetB: number, C: Float64Array, offsetC: number, S: Float64Array, offsetS: number ): void;
+	ndarray( A: Float64Array, offsetA: number, B: Float64Array, offsetB: number, C: Float64Array, offsetC: number, S: Float64Array, offsetS: number ): void;
 }
 
 /**
@@ -108,7 +108,7 @@ interface Routine {
 * var C = new Float64Array( 2 );
 * var S = new Float64Array( 2 );
 *
-* drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+* drotg.ndarray( A, 1, B, 1, C, 1, S, 1 );
 * // A => <Float64Array>[ 0.0, 2.0 ]
 * // B => <Float64Array>[ 0.0, 1.0 ]
 * // C => <Float64Array>[ 0.0, 0.0 ]
