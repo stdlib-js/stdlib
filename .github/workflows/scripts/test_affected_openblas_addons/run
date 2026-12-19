@@ -1,0 +1,655 @@
+#!/usr/bin/env bash
+#
+# @license Apache-2.0
+#
+# Copyright (c) 2026 The Stdlib Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Script to compile affected Linux OpenBLAS `@stdlib/blas/base/*` native
+# add-ons (including transitive `manifest.json` dependents), verify OpenBLAS
+# linkage and eager loading, and execute native unit tests with zero skips.
+#
+# Usage:
+#
+#   . .github/workflows/scripts/test_affected_openblas_addons/run [path1 path2 ...]
+#   . .github/workflows/scripts/test_affected_openblas_addons/run --resolve <changed_files.txt>
+#   . .github/workflows/scripts/test_affected_openblas_addons/run --resolve-ci
+#
+# Environment variables:
+#
+#   ADDONS_FILE    Path to a newline-delimited list of pre-resolved add-on package names.
+#   BLAS_DIR       Optional path to a built OpenBLAS directory (default: `${root}/deps/build/openblas_<version_slug>`).
+#   CC             Optional C compiler override forwarded to Make.
+#   CLEAN_ADDONS   Set to `0` to keep `src/addon.node` after verification and testing (default: `1`).
+#   CXX            Optional C++ compiler override forwarded to Make.
+#   DIRECTORIES    Space-separated paths used by `--resolve-ci` for `workflow_dispatch`.
+#   EVENT_NAME     GitHub Actions event name used by `--resolve-ci` (`pull_request`, `push`, `workflow_dispatch`).
+#   EXPECTED_COUNT Expected total resolved add-on count used to guard against cross-shard drift.
+#   FAST_FAIL      Set to `0` to continue verifying and testing remaining add-ons after a failure (default: `1`).
+#   FC             Optional Fortran compiler override forwarded to Make.
+#   JOBS           Parallel compile jobs passed to `node-gyp` via Make (default: `max`).
+#   NODE_PATH      Optional module search path forwarded to Make and Node.js.
+#   PR_BASE_SHA    Pull request base commit SHA used by `--resolve-ci`.
+#   PR_HEAD_SHA    Pull request head commit SHA used by `--resolve-ci`.
+#   PUSH_AFTER        Push after commit SHA used by `--resolve-ci`.
+#   PUSH_BEFORE       Push before commit SHA used by `--resolve-ci`.
+#   PUSH_FIRST_COMMIT Oldest commit SHA in a new-branch push used by `--resolve-ci`.
+#   SHARD_INDEX    1-based shard index to test (default: `1`).
+#   SHARD_TOTAL    Total number of round-robin shards (default: `1`).
+
+# Ensure that pipelines fail on error and ERR traps propagate into functions:
+set -Eo pipefail
+
+
+# VARIABLES #
+
+# Resolve the absolute directory of this script whether sourced or executed:
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Define a heartbeat interval to prevent CI timeouts during long builds:
+heartbeat_interval='30s'
+
+# Store the heartbeat process id:
+heartbeat_pid=""
+
+# Track temporary directory for clean-up:
+tmp_dir=""
+
+
+# FUNCTIONS #
+
+# Error handler.
+#
+# $1 - error status
+on_error() {
+	local status
+
+	status="${1:-1}"
+	echo 'ERROR: An error was encountered during execution.' >&2
+	cleanup
+	exit "${status}"
+}
+
+# Runs clean-up tasks (idempotent, registered on EXIT and ERR).
+cleanup() {
+	stop_heartbeat
+	if [ -n "${tmp_dir}" ] && [ -d "${tmp_dir}" ]; then
+		rm -rf "${tmp_dir}"
+		tmp_dir=""
+	fi
+}
+
+# Starts a heartbeat.
+#
+# $1 - heartbeat interval
+start_heartbeat() {
+	echo 'Starting heartbeat...' >&2
+	heartbeat "$1" >/dev/null &
+	heartbeat_pid=$!
+	echo "Heartbeat pid: ${heartbeat_pid}" >&2
+}
+
+# Runs an infinite print loop.
+#
+# $1 - heartbeat interval
+heartbeat() {
+	local sleep_pid
+
+	sleep_pid=""
+	trap 'if [ -n "${sleep_pid}" ]; then kill "${sleep_pid}" 2>/dev/null || true; fi; exit 0' TERM INT
+	while true; do
+		echo "$(date) - heartbeat..." >&2
+		sleep "$1" &
+		sleep_pid=$!
+		wait "${sleep_pid}" 2>/dev/null || true
+	done
+}
+
+# Stops the heartbeat print loop.
+stop_heartbeat() {
+	if [ -n "${heartbeat_pid}" ]; then
+		echo 'Stopping heartbeat...' >&2
+		kill "${heartbeat_pid}" 2>/dev/null || true
+		wait "${heartbeat_pid}" 2>/dev/null || true
+		heartbeat_pid=""
+	fi
+}
+
+# Prints a success message.
+print_success() {
+	echo 'Success!' >&2
+}
+
+# Collects changed paths from GitHub Actions event environment variables.
+#
+# $1 - repository root directory
+# $2 - destination file path
+collect_changed_paths() {
+	local ancestor_commit
+	local first_commit
+	local base_commit
+	local shallow_file
+	local common_dir
+	local event_name
+	local push_after
+	local root_dir
+	local out_file
+
+	root_dir="$1"
+	out_file="$2"
+	event_name="${EVENT_NAME:-}"
+
+	if [ "${event_name}" = "workflow_dispatch" ]; then
+		printf '%s\n' "${DIRECTORIES:-}" | tr ' ' '\n' > "${out_file}"
+		return 0
+	fi
+	if [ "${event_name}" = "pull_request" ]; then
+		if git -C "${root_dir}" rev-parse --verify -q HEAD^2 >/dev/null 2>&1; then
+			git -C "${root_dir}" diff --no-renames --name-only HEAD^1 HEAD > "${out_file}"
+		else
+			if ! ancestor_commit="$(git -C "${root_dir}" merge-base "${PR_BASE_SHA}" "${PR_HEAD_SHA}" 2>/dev/null)"; then
+				git -C "${root_dir}" fetch --no-tags --depth=50 origin "${PR_BASE_SHA}" "${PR_HEAD_SHA}" || true
+				ancestor_commit="$(git -C "${root_dir}" merge-base "${PR_BASE_SHA}" "${PR_HEAD_SHA}")"
+			fi
+			git -C "${root_dir}" diff --no-renames --name-only "${ancestor_commit}" "${PR_HEAD_SHA}" > "${out_file}"
+		fi
+		return 0
+	fi
+
+	push_after="${PUSH_AFTER:-HEAD}"
+	if [ "${PUSH_BEFORE:-}" = "0000000000000000000000000000000000000000" ] || [ -z "${PUSH_BEFORE:-}" ]; then
+		first_commit="${PUSH_FIRST_COMMIT:-}"
+		if [ -z "${first_commit}" ]; then
+			echo 'ERROR: Unable to determine base commit for push event (PUSH_BEFORE is missing or zero and PUSH_FIRST_COMMIT is empty).' >&2
+			return 1
+		fi
+		if ! git -C "${root_dir}" cat-file -e "${first_commit}^{commit}" 2>/dev/null; then
+			git -C "${root_dir}" fetch --no-tags --depth=2 origin "${first_commit}" 2>/dev/null || true
+		fi
+		if ! git -C "${root_dir}" cat-file -e "${first_commit}^{commit}" 2>/dev/null; then
+			echo "ERROR: First pushed commit ${first_commit} could not be resolved." >&2
+			return 1
+		fi
+		if ! base_commit="$(git -C "${root_dir}" rev-parse --verify -q "${first_commit}^" 2>/dev/null)"; then
+			git -C "${root_dir}" fetch --no-tags --depth=2 origin "${first_commit}" 2>/dev/null || true
+			base_commit="$(git -C "${root_dir}" rev-parse --verify -q "${first_commit}^" 2>/dev/null || true)"
+		fi
+		if [ -n "${base_commit}" ]; then
+			git -C "${root_dir}" diff --no-renames --name-only "${base_commit}" "${push_after}" > "${out_file}"
+			return 0
+		fi
+		if [ "$(git -C "${root_dir}" rev-parse --is-shallow-repository)" = "true" ]; then
+			common_dir="$(git -C "${root_dir}" rev-parse --git-common-dir)"
+			case "${common_dir}" in
+				/*) shallow_file="${common_dir}/shallow" ;;
+				*) shallow_file="${root_dir}/${common_dir}/shallow" ;;
+			esac
+			if [ -f "${shallow_file}" ] && grep -qx "${first_commit}" "${shallow_file}"; then
+				echo "ERROR: Parent of first pushed commit ${first_commit} could not be resolved in shallow clone." >&2
+				return 1
+			fi
+		fi
+		git -C "${root_dir}" ls-tree -r --name-only "${push_after}" > "${out_file}"
+		return 0
+	fi
+	if ! git -C "${root_dir}" cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+		git -C "${root_dir}" fetch --no-tags --depth=1 origin "${PUSH_BEFORE}" 2>/dev/null || true
+	fi
+	if ! git -C "${root_dir}" cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+		echo "ERROR: Push base commit ${PUSH_BEFORE} could not be resolved." >&2
+		return 1
+	fi
+	git -C "${root_dir}" diff --no-renames --name-only "${PUSH_BEFORE}" "${push_after}" > "${out_file}"
+}
+
+# Resolves affected OpenBLAS native add-on package names from changed paths using `manifest.json` reverse dependencies.
+#
+# $1 - repository root directory
+# $2 - path to newline-delimited file of changed paths
+resolve_affected_addons() {
+	local input_file
+	local root_dir
+
+	root_dir="$1"
+	input_file="$2"
+
+	NODE_PATH="${NODE_PATH:-${root_dir}/lib/node_modules}" node "${script_dir}/resolve_affected_addons.js" "${root_dir}" "${input_file}"
+}
+
+# Resolves the OpenBLAS build directory from `BLAS_DIR` or `tools/make/common.mk`.
+#
+# $1 - repository root directory
+resolve_blas_dir() {
+	local root_dir
+	local version
+	local slug
+
+	root_dir="$1"
+	if [ -n "${BLAS_DIR:-}" ]; then
+		printf '%s' "${BLAS_DIR}"
+		return 0
+	fi
+	version="$(awk -F'[?=:[:space:]]+' '/^DEPS_OPENBLAS_VERSION[[:space:]]*\?=/ { print $2; exit }' "${root_dir}/tools/make/common.mk")"
+	if [ -z "${version}" ]; then
+		echo 'ERROR: Unable to determine DEPS_OPENBLAS_VERSION from tools/make/common.mk.' >&2
+		return 1
+	fi
+	slug="${version//./_}"
+	printf '%s' "${root_dir}/deps/build/openblas_${slug}"
+}
+
+# Cleans intermediate build output and any object files written outside `<pkg>/build/` by relative GYP source paths.
+#
+# $1 - repository root directory
+# $2 - package directory
+# $3 - whether to remove `src/addon.node` (`1` or `0`)
+clean_build_artifacts() {
+	local clean_addon
+	local target_mk
+	local build_dir
+	local obj_path
+	local root_dir
+	local pkg_dir
+	local cur_dir
+	local rel
+
+	root_dir="$1"
+	pkg_dir="$2"
+	clean_addon="$3"
+	build_dir="${pkg_dir}/build"
+	target_mk="${build_dir}/addon.target.mk"
+
+	if [ -f "${target_mk}" ]; then
+		while IFS= read -r rel; do
+			obj_path="$(realpath -m "${build_dir}/${rel}")"
+			case "${obj_path}" in
+				"${build_dir}"/*) ;;
+				*.o)
+					rm -f "${obj_path}"
+					cur_dir="$(dirname "${obj_path}")"
+					while [ "${cur_dir}" != "${pkg_dir}" ] && [ "${cur_dir}" != "${root_dir}" ] && [ "${cur_dir}" != "/" ] && rmdir "${cur_dir}" 2>/dev/null; do
+						cur_dir="$(dirname "${cur_dir}")"
+					done
+					;;
+			esac
+		done < <(awk 'BEGIN { t="addon" } /^TARGET :=/ { t=$3; next } /^OBJS :=/ { f=1; next } f && /\\$/ { sub(/^[[:space:]]+/, ""); sub(/[[:space:]]*\\$/, ""); gsub(/\$\(obj\)/, "Release/obj"); gsub(/\$\(TARGET\)/, t); print; next } f { sub(/^[[:space:]]+/, ""); gsub(/\$\(obj\)/, "Release/obj"); gsub(/\$\(TARGET\)/, t); if (NF) print; f=0 }' "${target_mk}")
+	fi
+
+	rm -rf "${build_dir}"
+	if [ "${clean_addon}" != "0" ]; then
+		rm -f "${pkg_dir}/src/addon.node"
+	fi
+}
+
+# Verifies that a compiled native add-on exists, links against `libopenblas`, resolves all symbols eagerly via `RTLD_NOW`, and loads via `lib/native.js`.
+#
+# $1 - repository root directory
+# $2 - package name
+# $3 - NODE_PATH value
+verify_addon() {
+	local node_path
+	local root_dir
+	local pkg
+
+	root_dir="$1"
+	pkg="$2"
+	node_path="$3"
+
+	NODE_PATH="${node_path}" node "${script_dir}/verify_addon.js" "${root_dir}" "${pkg}"
+}
+
+# Checks raw TAP output for skipped tests and asserts at least one passing test.
+#
+# $1 - test file path
+# $2 - TAP output file path
+check_tap_output() {
+	local test_file
+	local tap_out
+
+	test_file="$1"
+	tap_out="$2"
+
+	if grep -Eiq '(^|[[:space:]])#[[:space:]]*skip([[:space:]]|$)' "${tap_out}"; then
+		echo "ERROR: Skipped test detected in ${test_file}:" >&2
+		cat "${tap_out}" >&2
+		return 1
+	fi
+	if ! grep -Eq '^# pass[[:space:]]+[1-9][0-9]*$' "${tap_out}"; then
+		echo "ERROR: No passing tests reported for ${test_file}:" >&2
+		cat "${tap_out}" >&2
+		return 1
+	fi
+}
+
+# Executes native unit tests for a package via Make and asserts zero skips and non-zero passes.
+#
+# $1 - repository root directory
+# $2 - package name
+# $3 - package directory
+# $4 - TAP output file path
+# $5 - FAST_FAIL setting (`1` or `0`)
+run_native_tests() {
+	local test_make_args
+	local test_files
+	local fast_fail
+	local test_file
+	local find_out
+	local root_dir
+	local pkg_dir
+	local tap_out
+	local pkg_rc
+	local rc
+	local pkg
+
+	root_dir="$1"
+	pkg="$2"
+	pkg_dir="$3"
+	tap_out="$4"
+	fast_fail="$5"
+
+	find_out="$(find "${pkg_dir}/test" -type f -name 'test*.native.js' ! -path '*/fixtures/*' | sort)" || {
+		echo "ERROR: Failed to search for native unit tests in ${pkg_dir}/test." >&2
+		return 1
+	}
+	test_files=()
+	while IFS= read -r test_file; do
+		if [ -n "${test_file}" ]; then
+			test_files+=("${test_file}")
+		fi
+	done <<< "${find_out}"
+
+	if [ "${#test_files[@]}" -eq 0 ]; then
+		if [ "${pkg}" = "@stdlib/blas/base/xerbla" ]; then
+			echo "No native unit test files for ${pkg}; build and load verification passed." >&2
+			return 0
+		fi
+		echo "ERROR: Expected at least one native unit test file for ${pkg} in ${pkg_dir}/test." >&2
+		return 1
+	fi
+
+	pkg_rc=0
+	for test_file in "${test_files[@]}"; do
+		test_make_args=(
+			-C "${root_dir}"
+			test-javascript-files-tap
+			'FAST_FAIL=1'
+			"FILES=${test_file}"
+		)
+		if [ -n "${NODE_PATH:-}" ]; then
+			test_make_args+=("NODE_PATH=${NODE_PATH}")
+		fi
+
+		echo "Running native test: ${test_file}" >&2
+		rc=0
+		make "${test_make_args[@]}" > "${tap_out}" || rc=$?
+		if [ "${rc}" -ne 0 ]; then
+			if [ -s "${tap_out}" ]; then
+				cat "${tap_out}" >&2
+			fi
+			echo "ERROR: Native test failed (exit ${rc}): ${test_file}" >&2
+			pkg_rc=1
+			if [ "${fast_fail}" != "0" ]; then
+				return 1
+			fi
+			continue
+		fi
+
+		if ! check_tap_output "${test_file}" "${tap_out}"; then
+			pkg_rc=1
+			if [ "${fast_fail}" != "0" ]; then
+				return 1
+			fi
+			continue
+		fi
+
+		"${root_dir}/node_modules/.bin/tap-min" < "${tap_out}" || {
+			pkg_rc=1
+			if [ "${fast_fail}" != "0" ]; then
+				return 1
+			fi
+		}
+	done
+
+	return "${pkg_rc}"
+}
+
+# Main execution sequence.
+main() {
+	local clean_addons
+	local failed_count
+	local shard_addons
+	local shard_count
+	local shard_index
+	local shard_total
+	local failed_pkgs
+	local addons_file
+	local input_file
+	local shard_pkgs
+	local fast_fail
+	local make_args
+	local node_path
+	local blas_dir
+	local gyp_jobs
+	local make_rc
+	local pkg_dir
+	local tap_out
+	local addons
+	local total
+	local root
+	local arg
+	local pkg
+	local rc
+	local i
+	local j
+
+	root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+	if [ "${1:-}" = "--resolve" ]; then
+		if [ -z "${2:-}" ] || [ ! -f "$2" ]; then
+			echo 'ERROR: --resolve requires an existing file path.' >&2
+			exit 1
+		fi
+		resolve_affected_addons "${root}" "$2"
+		exit 0
+	fi
+
+	if [ "${1:-}" = "--resolve-ci" ]; then
+		tmp_dir="$(mktemp -d)"
+		input_file="${tmp_dir}/changed_paths.txt"
+		collect_changed_paths "${root}" "${input_file}"
+		resolve_affected_addons "${root}" "${input_file}"
+		cleanup
+		exit 0
+	fi
+
+	if [ -z "${tmp_dir}" ]; then
+		tmp_dir="$(mktemp -d)"
+	fi
+
+	if [ -n "${ADDONS_FILE:-}" ]; then
+		if [ ! -f "${ADDONS_FILE}" ]; then
+			echo "ERROR: ADDONS_FILE does not exist: ${ADDONS_FILE}" >&2
+			on_error 1
+		fi
+		addons_file="${ADDONS_FILE}"
+	else
+		input_file="${tmp_dir}/changed_paths.txt"
+		addons_file="${tmp_dir}/affected_addons.txt"
+		: > "${input_file}"
+		for arg in "$@"; do
+			printf '%s\n' "${arg}" | tr ' ' '\n' >> "${input_file}"
+		done
+		echo 'Resolving affected OpenBLAS native add-ons...' >&2
+		resolve_affected_addons "${root}" "${input_file}" > "${addons_file}" || on_error 1
+	fi
+
+	addons=()
+	while IFS= read -r pkg; do
+		if [ -n "${pkg}" ]; then
+			addons+=("${pkg}")
+		fi
+	done < "${addons_file}"
+
+	total="${#addons[@]}"
+	if [ -n "${EXPECTED_COUNT:-}" ]; then
+		if ! [[ "${EXPECTED_COUNT}" =~ ^[0-9]{1,6}$ ]] || [ "${total}" -ne "${EXPECTED_COUNT}" ]; then
+			echo "ERROR: Resolved add-on count (${total}) does not match EXPECTED_COUNT (${EXPECTED_COUNT})." >&2
+			on_error 1
+		fi
+	fi
+	if [ "${total}" -eq 0 ]; then
+		echo 'No affected OpenBLAS native add-ons to test.' >&2
+		cleanup
+		print_success
+		exit 0
+	fi
+
+	shard_index="${SHARD_INDEX:-1}"
+	shard_total="${SHARD_TOTAL:-1}"
+	if ! [[ "${shard_total}" =~ ^[1-9][0-9]{0,3}$ ]] || ! [[ "${shard_index}" =~ ^[1-9][0-9]{0,3}$ ]] || [ "${shard_index}" -gt "${shard_total}" ]; then
+		echo "ERROR: Invalid shard configuration: SHARD_INDEX=${shard_index}, SHARD_TOTAL=${shard_total}." >&2
+		on_error 1
+	fi
+
+	shard_addons=()
+	for (( i = 0; i < total; i++ )); do
+		if [ $(( (i % shard_total) + 1 )) -eq "${shard_index}" ]; then
+			shard_addons+=("${addons[i]}")
+		fi
+	done
+
+	shard_count="${#shard_addons[@]}"
+	if [ "${shard_count}" -eq 0 ]; then
+		echo "No affected OpenBLAS native add-ons assigned to shard ${shard_index}/${shard_total}." >&2
+		cleanup
+		print_success
+		exit 0
+	fi
+
+	if [ "${shard_total}" -gt 1 ]; then
+		echo "Found ${total} affected OpenBLAS native add-on(s); testing shard ${shard_index}/${shard_total} (${shard_count} add-on(s)):" >&2
+	else
+		echo "Found ${total} affected OpenBLAS native add-on(s):" >&2
+	fi
+	for pkg in "${shard_addons[@]}"; do
+		echo "  - ${pkg}" >&2
+	done
+
+	if [ ! -d "${root}/node_modules" ]; then
+		echo "ERROR: node_modules directory not found at ${root}/node_modules. Run 'make install-node-modules' first." >&2
+		on_error 1
+	fi
+
+	blas_dir="$(resolve_blas_dir "${root}")" || on_error 1
+	if [ ! -d "${blas_dir}" ] || [ ! -f "${blas_dir}/libopenblas.so" ]; then
+		echo "ERROR: OpenBLAS library not found at ${blas_dir}/libopenblas.so. Install OpenBLAS first (e.g., via 'make deps-install-openblas')." >&2
+		on_error 1
+	fi
+	export LD_LIBRARY_PATH="${blas_dir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
+	node_path="${NODE_PATH:-${root}/lib/node_modules}"
+	gyp_jobs="${JOBS:-max}"
+	fast_fail="${FAST_FAIL:-1}"
+	clean_addons="${CLEAN_ADDONS:-1}"
+	tap_out="${tmp_dir}/tap.out"
+
+	shard_pkgs="$(IFS=' '; printf '%s' "${shard_addons[*]}")"
+	make_args=(
+		-C "${root}"
+		rebuild-node-addons-packages
+		"NODE_ADDONS_PACKAGES=${shard_pkgs}"
+		'BLAS=openblas'
+		"BLAS_DIR=${blas_dir}"
+		"FAST_FAIL=${fast_fail}"
+	)
+	if [ -n "${NODE_PATH:-}" ]; then
+		make_args+=("NODE_PATH=${NODE_PATH}")
+	fi
+	if [ -n "${CC:-}" ]; then
+		make_args+=("CC=${CC}")
+	fi
+	if [ -n "${CXX:-}" ]; then
+		make_args+=("CXX=${CXX}")
+	fi
+	if [ -n "${FC:-}" ]; then
+		make_args+=("FC=${FC}")
+	fi
+
+	start_heartbeat "${heartbeat_interval}"
+
+	make_rc=0
+	(
+		trap - ERR EXIT
+		JOBS="${gyp_jobs}" make "${make_args[@]}"
+	) || make_rc=$?
+
+	if [ "${make_rc}" -ne 0 ] && [ "${fast_fail}" != "0" ]; then
+		for pkg in "${shard_addons[@]}"; do
+			clean_build_artifacts "${root}" "${root}/lib/node_modules/${pkg}" "${clean_addons}"
+		done
+		on_error "${make_rc}"
+	fi
+
+	failed_count=0
+	failed_pkgs=()
+	for (( i = 0; i < shard_count; i++ )); do
+		pkg="${shard_addons[i]}"
+		pkg_dir="${root}/lib/node_modules/${pkg}"
+
+		rc=0
+		(
+			trap - ERR EXIT
+			verify_addon "${root}" "${pkg}" "${node_path}" &&
+				run_native_tests "${root}" "${pkg}" "${pkg_dir}" "${tap_out}" "${fast_fail}"
+		) || rc=$?
+
+		clean_build_artifacts "${root}" "${pkg_dir}" "${clean_addons}"
+
+		if [ "${rc}" -eq 0 ]; then
+			echo "PASS [$(( i + 1 ))/${shard_count}]: ${pkg}" >&2
+		else
+			echo "FAIL [$(( i + 1 ))/${shard_count}]: ${pkg}" >&2
+			failed_count=$(( failed_count + 1 ))
+			failed_pkgs+=("${pkg}")
+			if [ "${fast_fail}" != "0" ]; then
+				for (( j = i + 1; j < shard_count; j++ )); do
+					clean_build_artifacts "${root}" "${root}/lib/node_modules/${shard_addons[j]}" "${clean_addons}"
+				done
+				break
+			fi
+		fi
+	done
+
+	if [ "${failed_count}" -gt 0 ] || [ "${make_rc}" -ne 0 ]; then
+		if [ "${failed_count}" -gt 0 ]; then
+			echo "ERROR: ${failed_count} OpenBLAS native add-on(s) failed compilation, load verification, or tests:" >&2
+			for pkg in "${failed_pkgs[@]}"; do
+				echo "  - ${pkg}" >&2
+			done
+		fi
+		on_error 1
+	fi
+
+	echo "Successfully compiled, verified, and tested ${shard_count} OpenBLAS native add-on(s)." >&2
+	cleanup
+	print_success
+	exit 0
+}
+
+# Set exit and error handlers to guarantee heartbeat and temporary directory clean-up:
+trap 'cleanup' EXIT
+trap 'on_error $?' ERR
+
+# Run main:
+main "$@"
