@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/burr-type3/cdf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a Burr (type III) distribution with first shape parameter `c` and second shape parameter `d` at a value `x`.
@@ -40,7 +41,7 @@ double stdlib_base_dists_burr_type3_cdf( const double x, const double c, const d
 		c <= 0.0 ||
 		d <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x <= 0.0 ) {
 		return 0.0;
