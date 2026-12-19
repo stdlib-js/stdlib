@@ -111,7 +111,6 @@
     "glob": "^7.0.5",
     "minimist": "^1.2.0",
     "readable-stream": "^2.1.4",
-    "resolve": "^1.1.7",
     "vdom-to-html": "^2.3.0",
     "virtual-dom": "^2.1.1"
   },
