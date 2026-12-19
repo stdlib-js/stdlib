@@ -25,6 +25,22 @@ JAVASCRIPT_TEST_NODE_VERSIONS ?= $(TOOLS_DIR)/tests/scripts/test_node_versions
 JAVASCRIPT_TEST_NODE_VERSIONS_FLAGS ?= \
 	--versions $(NODE_VERSIONS)
 
+# Define C compiler flags to use when rebuilding native add-ons for testing:
+TEST_NATIVE_ADDONS_CFLAGS ?= -ffp-contract=off
+
+# Define whether to rebuild native add-ons before running tests.
+#
+# ## Notes
+#
+# -   Rebuilding is skipped when running the entire test suite (i.e., when `TESTS_FILTER` is set to its default value), as doing so would recompile every add-on.
+ifndef TEST_NATIVE_ADDONS
+	ifneq ($(strip $(TESTS_FILTER)),.*/.*)
+		TEST_NATIVE_ADDONS := true
+	else
+		TEST_NATIVE_ADDONS := false
+	endif
+endif
+
 
 # DEPENDENCIES #
 
@@ -96,6 +112,9 @@ test-javascript-files: test-javascript-files-local
 # @example
 # make test-javascript-local TESTS_FILTER=".*/blas/base/dasum/.*"
 #/
+ifeq ($(TEST_NATIVE_ADDONS), true)
+test-javascript-local: test-node-addons-local
+endif
 test-javascript-local: $(NODE_MODULES)
 ifeq ($(FAIL_FAST), true)
 	$(QUIET) $(FIND_TESTS_CMD) | grep '^[\/]\|^[a-zA-Z]:[/\]' | while read -r test; do \
@@ -122,6 +141,39 @@ else
 endif
 
 .PHONY: test-javascript-local
+
+#/
+# Rebuilds the native add-ons of packages containing JavaScript test files.
+#
+# ## Notes
+#
+# -   Native add-ons are rebuilt with `TEST_NATIVE_ADDONS_CFLAGS` as `CFLAGS` and `CXXFLAGS`, so that local test builds round floating-point operations the same way as the JavaScript reference implementation. By default, floating-point contraction is disabled, as clang on arm64 otherwise fuses multiply-add operations into single FMA instructions, which can differ by 1 ulp from the JavaScript implementation.
+# -   Packages without a `binding.gyp` file are skipped.
+# -   Release builds are not affected.
+#
+# @example
+# make test-node-addons-local TESTS_FILTER=".*/blas/base/dasum/.*"
+#/
+test-node-addons-local: $(NODE_MODULES)
+	$(QUIET) $(FIND_TESTS_CMD) | grep '^[\/]\|^[a-zA-Z]:[/\]' | while read -r test; do \
+		dirname "$$test"; \
+	done | sort -u | while read -r dir; do \
+		pkg="$$dir/.."; \
+		if [ -f "$$pkg/binding.gyp" ]; then \
+			echo ''; \
+			echo "Rebuilding add-on: $$pkg"; \
+			( cd "$$pkg" && \
+				MAKEFLAGS= \
+				NODE_PATH="$(NODE_PATH)" \
+				GYP_DEFINES="$(NODE_GYP_DEFINES)" \
+				CFLAGS="$(TEST_NATIVE_ADDONS_CFLAGS)" \
+				CXXFLAGS="$(TEST_NATIVE_ADDONS_CFLAGS)" \
+				$(NODE_GYP) $(NODE_GYP_FLAGS) rebuild \
+			) || exit 1; \
+		fi; \
+	done
+
+.PHONY: test-node-addons-local
 
 #/
 # Runs, in the local environment, a specified list of files containing JavaScript unit tests.
