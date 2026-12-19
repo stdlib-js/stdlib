@@ -41,7 +41,6 @@ var RE_SKIP_DIR = /^(?:benchmark|bin|build|data|docs|etc|examples|include|lib|no
 var RE_TRANSITIVE = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/(?:include|src)\/(.+)$/;
 var RE_TEST_DIR = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/test(?:\/fixtures(?:\/.*)?)?$/;
 var RE_DIR = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)(?:\/(?:include|lib|src)(?:\/.*)?)?$/;
-var RE_EXCLUDED = /(?:^|\/)(?:_tools|benchmark|docs|examples|node_modules|wasm)(?:\/|$)/;
 var RE_MANIFEST = /^lib\/node_modules\/(@stdlib\/blas\/base\/[^/]+)\/manifest\.json$/;
 var BLAS_BASE_DIR = 'lib/node_modules/@stdlib/blas/base';
 var BLAS_BASE_NS = '@stdlib/blas/base';
@@ -126,10 +125,7 @@ function parseInputs( root, inputs ) {
 			namespaces[ BLAS_BASE_NS + '/' ] = true;
 			continue;
 		}
-		if (
-			raw.indexOf( BLAS_BASE_DIR + '/' ) !== 0 ||
-			RE_EXCLUDED.test( raw.slice( 'lib/node_modules/'.length ) )
-		) {
+		if ( raw.indexOf( BLAS_BASE_DIR + '/' ) !== 0 ) {
 			continue;
 		}
 		m = RE_LOCAL.exec( raw );
