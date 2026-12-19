@@ -41,3 +41,17 @@ scaffold:
 	$(QUIET) $(SCAFFOLD_API_KEY) $(SCAFFOLD_SCRIPT) $(SCAFFOLD_PKG)
 
 .PHONY: scaffold
+
+#/
+# Generates C build configuration files for a package.
+#
+# @param {string} MANIFEST_PKG - package path, e.g. math/base/special/abs
+# @param {string} MANIFEST_FORCE - set to 1 to replace existing files
+#
+# @example
+# make genmanifest MANIFEST_PKG=math/base/special/abs
+#/
+genmanifest:
+	$(QUIET) $(NODE) "$(ROOT_DIR)/tools/scripts/generate_manifest.js" "$(MANIFEST_PKG)" "$(MANIFEST_FORCE)"
+
+.PHONY: genmanifest
