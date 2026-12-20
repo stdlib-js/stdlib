@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/beta/variance.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of a beta distribution.
@@ -33,7 +34,7 @@ double stdlib_base_dists_beta_variance( const double alpha, const double beta ) 
 	double apb;
 	double out;
 	if ( alpha <= 0.0 || beta <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	apb = alpha + beta;
 	out = alpha * beta;
