@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/planck/kurtosis.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/cosh.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis of a Planck distribution.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_planck_kurtosis( const double lambda ) {
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 4.0 + ( 2.0 * stdlib_base_cosh( lambda ) );
 }

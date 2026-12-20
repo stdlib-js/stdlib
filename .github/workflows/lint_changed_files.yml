@@ -80,7 +80,7 @@ jobs:
         with:
           path: |
             ${{ github.workspace }}/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package.json') }}
+          key: ${{ runner.os }}-node-${{ hashFiles('.npmrc', 'package.json', 'etc/eslint/plugin/package.json', 'etc/patches/**', 'lib/node_modules/@stdlib/_tools/scripts/print_npm_install_deps') }}
           restore-keys: |
             ${{ runner.os }}-node-
 
@@ -136,6 +136,9 @@ jobs:
         if: success() || failure()
         env:
           FILES: ${{ steps.changed-files.outputs.files }}
+
+          # Provide a token so that the editorconfig-checker binary download is authenticated, thus avoiding rate limiting:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           make lint-editorconfig-files EDITORCONFIG_FORMAT=github-actions FILES="$FILES"
 
@@ -305,7 +308,7 @@ jobs:
       - name: 'Setup R'
         if: ( success() || failure() ) && steps.check-r-files.outputs.files != ''
         # Pin action to full length commit SHA
-        uses: r-lib/actions/setup-r@a51a8012b0aab7c32ef9d19bf54da93f3254335e # v2.12.0
+        uses: r-lib/actions/setup-r@d3c5be51b12e724e68f33216ca3c148b66d5f0b6 # v2.12.1
         with:
           r-version: '4.3.3'
 

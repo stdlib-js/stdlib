@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/uniform/mgf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/exp.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the moment-generating function (MGF) of a uniform distribution with minimum support `a` and maximum support `b` at a value `t`.
@@ -39,7 +40,7 @@ double stdlib_base_dists_uniform_mgf( const double t, const double a, const doub
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( t == 0.0 ) {
 		return 1.0;
