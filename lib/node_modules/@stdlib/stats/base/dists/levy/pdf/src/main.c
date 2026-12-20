@@ -22,6 +22,7 @@
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/math/base/special/pow.h"
 #include "stdlib/constants/float64/two_pi.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the probability density function (PDF) for a Lévy distribution with location parameter `mu` and scale parameter `c` at a value `x`.
@@ -42,7 +43,7 @@ double stdlib_base_dists_levy_pdf( const double x, const double mu, const double
 		stdlib_base_is_nan( c ) ||
 		c <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x <= mu ) {
 		return 0.0;
