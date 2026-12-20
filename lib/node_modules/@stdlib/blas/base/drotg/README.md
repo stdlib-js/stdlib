@@ -56,23 +56,23 @@ The function has the following parameters:
 -   **C**: [`Float64Array`][mdn-float64array] containing a single element which is overwritten by the cosine of the rotation.
 -   **S**: [`Float64Array`][mdn-float64array] containing a single element which is overwritten by the sine of the rotation.
 
-#### drotg.assign( A, offsetA, B, offsetB, C, offsetC, S, offsetS )
+#### drotg.ndarray( A, offsetA, B, offsetB, C, offsetC, S, offsetS )
 
-Constructs a Givens plane rotation and assigns results to output arrays.
+Constructs a Givens plane rotation using alternative indexing semantics.
 
 ```javascript
 var Float64Array = require( '@stdlib/array/float64' );
 
-var A = new Float64Array( [ 0.0, 0.0 ] );
-var B = new Float64Array( [ 0.0, 2.0 ] );
-var C = new Float64Array( 2 );
-var S = new Float64Array( 2 );
+var A = new Float64Array( [ 0.0 ] );
+var B = new Float64Array( [ 2.0 ] );
+var C = new Float64Array( 1 );
+var S = new Float64Array( 1 );
 
-drotg.assign( A, 1, B, 1, C, 1, S, 1 );
-// A => <Float64Array>[ 0.0, 2.0 ]
-// B => <Float64Array>[ 0.0, 1.0 ]
-// C => <Float64Array>[ 0.0, 0.0 ]
-// S => <Float64Array>[ 0.0, 1.0 ]
+drotg.ndarray( A, 0, B, 0, C, 0, S, 0 );
+// A => <Float64Array>[ 2.0 ]
+// B => <Float64Array>[ 1.0 ]
+// C => <Float64Array>[ 0.0 ]
+// S => <Float64Array>[ 1.0 ]
 ```
 
 The function has the following parameters:
@@ -85,6 +85,23 @@ The function has the following parameters:
 -   **offsetC**: index of the element in `C`.
 -   **S**: [`Float64Array`][mdn-float64array] containing an element which is overwritten by the sine of the rotation.
 -   **offsetS**: index of the element in `S`.
+
+While [`typed array`][mdn-typed-array] views mandate a view offset based on the underlying buffer, the offset parameters support indexing semantics based on starting indices. For example,
+
+```javascript
+var Float64Array = require( '@stdlib/array/float64' );
+
+var A = new Float64Array( [ 0.0, 0.0 ] );
+var B = new Float64Array( [ 0.0, 2.0 ] );
+var C = new Float64Array( 2 );
+var S = new Float64Array( 2 );
+
+drotg.ndarray( A, 1, B, 1, C, 1, S, 1 );
+// A => <Float64Array>[ 0.0, 2.0 ]
+// B => <Float64Array>[ 0.0, 1.0 ]
+// C => <Float64Array>[ 0.0, 0.0 ]
+// S => <Float64Array>[ 0.0, 1.0 ]
+```
 
 </section>
 
@@ -144,6 +161,8 @@ for ( i = 0; i < 100; i++ ) {
 [blas-drotg]: https://www.netlib.org/lapack/explore-html/d7/dc5/group__rotg_gaafa91c51f75df6c3f2182032a221c2db.html#gaafa91c51f75df6c3f2182032a221c2db
 
 [mdn-float64array]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array
+
+[mdn-typed-array]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray
 
 </section>
 
