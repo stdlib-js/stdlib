@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/log-logistic/mode.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the mode of a log-logistic distribution with scale parameter `alpha` and shape parameter `beta`.
@@ -38,7 +39,7 @@ double stdlib_base_dists_log_logistic_mode( const double alpha, const double bet
 		alpha <= 0.0 ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( beta <= 1.0 ) {
 		return 0.0;
