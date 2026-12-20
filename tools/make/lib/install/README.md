@@ -37,6 +37,7 @@ This directory contains [`make`][make] rules for running the project's installat
     -   [Cppcheck](#cppcheck)
     -   [Electron](#electron)
     -   [Emscripten SDK](#emscripten-sdk)
+    -   [Highway](#highway)
     -   [LLVM](#llvm)
     -   [OpenBLAS](#openblas)
     -   [Python](#python)
@@ -259,6 +260,24 @@ Compiles Node.js native [add-ons][node-js-add-ons].
 $ make install-node-addons
 ```
 
+To compile add-ons against a BLAS library (e.g., [OpenBLAS][openblas]), install the dependency first and set `BLAS` (and optionally an absolute `BLAS_DIR`):
+
+<!-- run-disable -->
+
+```bash
+$ make install-deps-openblas
+$ make install-node-addons BLAS=openblas
+```
+
+To compile add-ons against a SIMD library (e.g., [Highway][highway]), install the dependency first and set `SIMD` (and optionally an absolute `SIMD_DIR`):
+
+<!-- run-disable -->
+
+```bash
+$ make install-deps-highway
+$ make install-node-addons SIMD=highway
+```
+
 #### clean-node-addons
 
 Removes Node.js native [add-ons][node-js-add-ons].
@@ -457,6 +476,36 @@ Removes [Emscripten SDK][emscripten-sdk] installation tests.
 
 ```bash
 $ make clean-deps-emscripten-tests
+```
+
+* * *
+
+<a name="highway"></a>
+
+### Highway
+
+#### install-deps-highway
+
+Installs [Highway][highway].
+
+```bash
+$ make install-deps-highway
+```
+
+#### clean-deps-highway
+
+Removes an installed [Highway][highway] distribution.
+
+```bash
+$ make clean-deps-highway
+```
+
+#### clean-deps-highway-tests
+
+Removes compiled [Highway][highway] installation tests.
+
+```bash
+$ make clean-deps-highway-tests
 ```
 
 * * *
@@ -696,6 +745,8 @@ $ make clean-deps-wasi-libc-tests
 [electron]: https://www.electronjs.org/
 
 [emscripten-sdk]: https://github.com/emscripten-core/emsdk
+
+[highway]: https://github.com/google/highway
 
 [llvm]: https://llvm.org
 
