@@ -149,7 +149,9 @@ usage() {
 
 # Resolves the `simd` option declared in a package manifest.
 #
-# Prints `__NONE__` when `manifest.json` does not declare `options.simd`.
+# ## Notes
+#
+# -   Prints `__NONE__` when `manifest.json` does not declare `options.simd`.
 #
 # $1 - package directory
 resolve_manifest_simd() {
