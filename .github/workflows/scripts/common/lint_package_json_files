@@ -68,6 +68,10 @@ dirs=$(echo "${files_to_process}" | tr ' ' '\n' | \
 
 echo "Checking package.json files in directories: ${dirs}"
 for dir in ${dirs}; do
+	# Skip the package scaffolding template, whose `package.json` is intentionally incomplete:
+	if [ "${dir}" = "tools/snippets" ]; then
+		continue
+	fi
 	echo "Checking package.json in ${dir}..."
 	package_json="${dir}/package.json"
 	if [ ! -f "${package_json}" ]; then

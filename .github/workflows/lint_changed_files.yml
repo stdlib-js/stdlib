@@ -279,6 +279,9 @@ jobs:
         env:
           FILES: ${{ steps.changed-files.outputs.files }}
         run: |
+          # Exclude package scaffolding templates, which contain placeholder code:
+          FILES=$(echo "$FILES" | tr ' ' '\n' | grep -v '^tools/snippets/' | tr '\n' ' ' | sed 's/ $//')
+
           files=$(echo "$FILES" | tr ' ' '\n' | grep -E '\.py$' | tr '\n' ' ' | sed 's/ $//')
           if [[ -n "${files}" ]]; then
             # Install Python dependencies:
@@ -330,6 +333,9 @@ jobs:
         env:
           FILES: ${{ steps.changed-files.outputs.files }}
         run: |
+          # Exclude package scaffolding templates, which contain placeholder code:
+          FILES=$(echo "$FILES" | tr ' ' '\n' | grep -v '^tools/snippets/' | tr '\n' ' ' | sed 's/ $//')
+
           # Determine root directory:
           root=$(git rev-parse --show-toplevel)
 
