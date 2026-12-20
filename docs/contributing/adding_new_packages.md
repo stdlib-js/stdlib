@@ -28,7 +28,7 @@ This guide is for anyone about to add a package that stdlib doesn't have yet, su
 
 Much of stdlib's new work is planned and tracked in issues. A list of what another library has and stdlib lacks can't show you what's already underway. Before proposing anything:
 
--   **Search both issue trackers,** [`stdlib-js/stdlib`][stdlib-issues] and [`stdlib-js/metr-issue-tracker`][stdlib-metr-issues], for issues and pull requests, open and closed, including pull requests closed without merging. Search by the package's path (for example, `math/base/special/<name>`), by the function's name, and by the names other libraries give it. Include RFCs and tracking issues; some are years old and still collecting packages.
+-   **Search stdlib's [issues][stdlib-issues] and [pull requests][stdlib-pulls],** open and closed, including pull requests closed without merging. Search by the package's path (for example, `math/base/special/<name>`), by the function's name, and by the names other libraries give it. Include RFCs and tracking issues; some are years old and still collecting packages.
 -   **Read the review threads** on the closest existing packages, and on any open pull request for the function or for anything it depends on. Reviews record what maintainers asked for and what turned out to be hard.
 -   **Search [Zulip][stdlib-zulip]** for the function and its family.
 
@@ -118,7 +118,7 @@ A large error at one of these places isn't always the implementation's fault. Ne
 
 [stdlib-issues]: https://github.com/stdlib-js/stdlib/issues
 
-[stdlib-metr-issues]: https://github.com/stdlib-js/metr-issue-tracker/issues
+[stdlib-pulls]: https://github.com/stdlib-js/stdlib/pulls
 
 [stdlib-zulip]: https://stdlib.zulipchat.com
 
