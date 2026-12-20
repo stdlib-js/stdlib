@@ -35,6 +35,7 @@
 #   BLAS_DIR      BLAS library path (if custom).
 #   CEPHES        Cephes mathematical library path.
 #   CEPHES_SRC    List of Cephes source files.
+#   FFTPACK_SRC   List of FFTPACK source files.
 #   BENCHMARK_NAME  Benchmark name. Default: enclosing package name.
 #   INCLUDE       Includes (e.g., `-I /foo/bar -I /a/b`).
 #   SOURCE_FILES  Source file list.
@@ -86,6 +87,9 @@ cephes="${CEPHES}"
 
 # List of Cephes source files:
 cephes_src="${CEPHES_SRC}"
+
+# List of FFTPACK source files:
+fftpack_src="${FFTPACK_SRC}"
 
 # Define the benchmark name:
 benchmark_name="${BENCHMARK_NAME}"
@@ -286,7 +290,7 @@ resolve_libpaths() {
 # $1 - source directory
 # $2 - package name
 compile() {
-	cd "$1" && C_COMPILER="${c_compiler}" INCLUDE="${include}" SOURCE_FILES="${source_files}" LIBRARIES="${libraries}" LIBPATH="${libpath}" CEPHES="${cephes}" CEPHES_SRC="${cephes_src}" BENCHMARK_NAME="$2" make 2>&1
+	cd "$1" && C_COMPILER="${c_compiler}" INCLUDE="${include}" SOURCE_FILES="${source_files}" LIBRARIES="${libraries}" LIBPATH="${libpath}" CEPHES="${cephes}" CEPHES_SRC="${cephes_src}" FFTPACK_SRC="${fftpack_src}" BENCHMARK_NAME="$2" make 2>&1
 	if [[ "$?" -ne 0 ]]; then
 		echo 'Error when attempting to compile benchmark.' >&2
 		return 1

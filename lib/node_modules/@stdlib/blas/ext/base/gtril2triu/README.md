@@ -180,6 +180,8 @@ console.log( ndarray2array( B, shapeB, stridesB, 0, order ) );
 
 <!-- /.related -->
 
+<!-- Section for all links. Make sure to keep an empty line after the `section` element and another before the `/section` close. -->
+
 <section class="links">
 
 [mdn-typed-array]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray

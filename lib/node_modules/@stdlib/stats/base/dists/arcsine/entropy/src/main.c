@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/constants/float64/fourth_pi.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the differential entropy of an arcsine distribution.
@@ -38,7 +39,7 @@ double stdlib_base_dists_arcsine_entropy( const double a, const double b ) {
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_ln( STDLIB_CONSTANT_FLOAT64_FOURTH_PI ) + stdlib_base_ln( b - a );
 }

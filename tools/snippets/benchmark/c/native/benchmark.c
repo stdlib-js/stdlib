@@ -31,12 +31,11 @@
 * Define prototypes for local functions.
 */
 static void print_version( void );
-static void print_summary( int total, int passing );
-static void print_results( double elapsed );
+static void print_summary( const int total, const int passing, const int failed );
+static void print_results( const double elapsed );
 static double tic( void );
-static float rand_float( void );
-static double rand_double( void );
-static double benchmark( void );
+static double random_uniform( const double min, const double max );
+static int benchmark( double *elapsed, const char **msg );
 
 /**
 * Prints the TAP version.
@@ -50,14 +49,20 @@ static void print_version( void ) {
 *
 * @param total     total number of tests
 * @param passing   total number of passing tests
+* @param failed    total number of failed tests
 */
-static void print_summary( int total, int passing ) {
+static void print_summary( const int total, const int passing, const int failed ) {
 	printf( "#\n" );
 	printf( "1..%d\n", total ); // TAP plan
 	printf( "# total %d\n", total );
 	printf( "# pass  %d\n", passing );
+	printf( "# fail  %d\n", failed );
 	printf( "#\n" );
-	printf( "# ok\n" );
+	if ( failed > 0 ) {
+		printf( "# not ok\n" );
+	} else {
+		printf( "# ok\n" );
+	}
 }
 
 /**
@@ -65,7 +70,7 @@ static void print_summary( int total, int passing ) {
 *
 * @param elapsed   elapsed time in seconds
 */
-static void print_results( double elapsed ) {
+static void print_results( const double elapsed ) {
 	double rate = (double)ITERATIONS / elapsed;
 	printf( "  ---\n" );
 	printf( "  iterations: %d\n", ITERATIONS );
@@ -86,32 +91,25 @@ static double tic( void ) {
 }
 
 /**
-* Generates a random number on the interval [0,1].
+* Generates a random number on the interval [min,max).
 *
-* @return random number
+* @param min    minimum value (inclusive)
+* @param max    maximum value (exclusive)
+* @return       random number
 */
-static float rand_float( void ) {
-	int r = rand();
-	return (float)r / ( (float)RAND_MAX + 1.0f );
-}
-
-/**
-* Generates a random number on the interval [0,1].
-*
-* @return random number
-*/
-static double rand_double( void ) {
-	int r = rand();
-	return (double)r / ( (double)RAND_MAX + 1.0 );
+static double random_uniform( const double min, const double max ) {
+	double v = (double)rand() / ( (double)RAND_MAX + 1.0 );
+	return min + ( v*(max-min) );
 }
 
 /**
 * Runs a benchmark.
 *
-* @return elapsed time in seconds
+* @param elapsed   pointer for storing the elapsed time in seconds
+* @param msg       pointer for storing an error message
+* @return          status code
 */
-static double benchmark( void ) {
-	double elapsed;
+static int benchmark( double *elapsed, const char **msg ) {
 	double x;
 	double y;
 	double t;
@@ -121,34 +119,44 @@ static double benchmark( void ) {
 	for ( i = 0; i < ITERATIONS; i++ ) {
 		x = 0.0; // TODO
 		y = 0.0; // TODO
-		if ( y != y ) {
-			printf( "should not return NaN\n" );
-			break;
+		if ( y != y ) { // TODO
+			*msg = "should not return NaN\n";
+			return 1;
 		}
 	}
-	elapsed = tic() - t;
-	if ( y != y ) {
-		printf( "should not return NaN\n" );
+	*elapsed = tic() - t;
+	if ( y != y ) { // TODO
+		*msg = "should not return NaN\n";
+		return 1;
 	}
-	return elapsed;
+	return 0;
 }
 
 /**
 * Main execution sequence.
 */
 int main( void ) {
+	const char *msg;
 	double elapsed;
+	int failures;
+	int status;
 	int i;
 
 	// Use the current time to seed the random number generator:
 	srand( time( NULL ) );
 
 	print_version();
+	failures = 0;
 	for ( i = 0; i < REPEATS; i++ ) {
 		printf( "# c::native::%s\n", NAME );
-		elapsed = benchmark();
-		print_results( elapsed );
-		printf( "ok %d benchmark finished\n", i+1 );
+		status = benchmark( &elapsed, &msg );
+		if ( status > 0 ) {
+			failures += 1;
+			printf( "not ok %d %s", i+1, msg );
+		} else {
+			print_results( elapsed );
+			printf( "ok %d benchmark finished\n", i+1 );
+		}
 	}
-	print_summary( REPEATS, REPEATS );
+	print_summary( REPEATS, REPEATS-failures, failures );
 }

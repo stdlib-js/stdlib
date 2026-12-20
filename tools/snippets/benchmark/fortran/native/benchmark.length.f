@@ -49,11 +49,12 @@ contains
   !
   ! @param {integer} total - total number of tests
   ! @param {integer} passing - total number of passing tests
+  ! @param {integer} failed - total number of failed tests
   ! ..
-  subroutine print_summary( total, passing )
+  subroutine print_summary( total, passing, failed )
     ! ..
     ! Scalar arguments:
-    integer, intent(in) :: total, passing
+    integer, intent(in) :: total, passing, failed
     ! ..
     ! Local variables:
     character(len=999) :: str, tmp
@@ -73,8 +74,16 @@ contains
     tmp = adjustl( str )
     print '(A,A)', '# pass  ', trim( tmp )
     ! ..
+    write (str, '(I15)') failed
+    tmp = adjustl( str )
+    print '(A,A)', '# fail  ', trim( tmp )
+    ! ..
     print '(A)', '#'
-    print '(A)', '# ok'
+    if ( failed > 0 ) then
+      print '(A)', '# not ok'
+    else
+      print '(A)', '# ok'
+    end if
   end subroutine print_summary
   ! ..
   ! Prints benchmarks results.
@@ -118,9 +127,11 @@ contains
   !
   ! @param {integer} iterations - number of iterations
   ! @param {integer} len - array length
-  ! @return {double} elapsed time in seconds
+  ! @param {double} elapsed - elapsed time in seconds
+  ! @param {string} msg - error message
+  ! @return {integer} status code
   ! ..
-  double precision function benchmark( iterations, len )
+  integer function benchmark( iterations, len, elapsed, msg )
     ! ..
     ! External functions:
     interface
@@ -132,9 +143,11 @@ contains
     ! ..
     ! Scalar arguments:
     integer, intent(in) :: iterations, len
+    double precision, intent(out) :: elapsed
+    character(len=999), intent(out) :: msg
     ! ..
     ! Local scalars:
-    double precision :: elapsed, y, r
+    double precision :: y, r
     real :: t1, t2
     integer :: i
     ! ..
@@ -154,12 +167,15 @@ contains
     ! ..
     y = 0.0d0
     ! ..
+    benchmark = 0
+    ! ..
     call cpu_time( t1 )
     ! ..
     do i = 1, iterations
       y = TODO( x );
-      if ( y /= y ) then
-        print '(A)', 'should not return NaN'
+      if ( y /= y ) then ! TODO
+        msg = 'should not return NaN'
+        benchmark = 1
         exit
       end if
     end do
@@ -168,14 +184,13 @@ contains
     ! ..
     elapsed = t2 - t1
     ! ..
-    if ( y /= y ) then
-      print '(A)', 'should not return NaN'
+    if ( y /= y ) then ! TODO
+      msg = 'should not return NaN'
+      benchmark = 1
     end if
     ! ..
     ! Deallocate arrays:
     deallocate( x )
-    ! ..
-    benchmark = elapsed
     return
   end function benchmark
   ! ..
@@ -184,15 +199,16 @@ contains
   subroutine main()
     ! ..
     ! Local variables:
-    integer :: count, iter, len, i, j
+    integer :: failures, status, count, iter, len, i, j
     double precision :: elapsed
-    character(len=999) :: str, tmp
+    character(len=999) :: str, tmp, msg
     ! ..
     ! Intrinsic functions:
     intrinsic adjustl, trim
     ! ..
     call print_version()
     count = 0
+    failures = 0
     do i = min, max
       len = 10**i
       iter = iterations / 10**(i-1)
@@ -203,15 +219,24 @@ contains
         tmp = adjustl( str )
         print '(A,A,A,A)', '# fortran::native::', name, ':len=', trim( tmp )
         ! ..
-        elapsed = benchmark( iter, len )
+        status = benchmark( iter, len, elapsed, msg )
         ! ..
-        call print_results( iter, elapsed )
-        ! ..
-        write (str, '(I15)') count
-        tmp = adjustl( str )
-        print '(A,A,A)', 'ok ', trim( tmp ), ' benchmark finished'
+        if ( status > 0 ) then
+          failures = failures + 1
+          ! ..
+          write (str, '(I15)') count
+          tmp = adjustl( str )
+          print '(A,A,A,A)', 'not ok ', trim( tmp ), ' ', trim( msg )
+        else
+          call print_results( iter, elapsed )
+          ! ..
+          write (str, '(I15)') count
+          tmp = adjustl( str )
+          print '(A,A,A)', 'ok ', trim( tmp ), ' benchmark finished'
+          ! ..
+        end if
       end do
     end do
-    call print_summary( count, count )
+    call print_summary( count, count-failures, failures )
   end subroutine main
 end program bench
