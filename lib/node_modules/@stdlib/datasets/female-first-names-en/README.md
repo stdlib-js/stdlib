@@ -135,7 +135,7 @@ Abagail
 
 ## References
 
--   Ward, Grady. 2002. "Moby Word II." <http://www.gutenberg.org/files/3201/3201.txt>.
+-   Ward, Grady. 2002. "Moby Word II." <https://www.gutenberg.org/files/3201/3201-0.txt>.
 
 </section>
 
@@ -175,7 +175,7 @@ The data files (databases) are licensed under an [Open Data Commons Public Domai
 
 [given-name]: https://en.wikipedia.org/wiki/Given_name
 
-[@ward:2002a]: http://www.gutenberg.org/files/3201/3201.txt
+[@ward:2002a]: https://www.gutenberg.org/files/3201/3201-0.txt
 
 <!-- <related-links> -->
 
