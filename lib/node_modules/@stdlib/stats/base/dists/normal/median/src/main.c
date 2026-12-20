@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/normal/median.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the median for a normal distribution with mean `mu` and standard deviation `sigma`.
@@ -36,7 +37,7 @@ double stdlib_base_dists_normal_median( const double mu, const double sigma ) {
 		stdlib_base_is_nan( sigma ) ||
 		sigma <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return mu;
 }
