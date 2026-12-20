@@ -33,7 +33,7 @@ This BLAS extension implements the operation
 ```
 
 <!-- <div class="equation" align="center" data-raw-text="\mathbf{y} = \mathbf{x} \odot \mathbf{y}" data-equation="eq:xmy">
-    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@f89bff6f9eb5b66d7285c280a286bd36fc074619/lib/node_modules/@stdlib/blas/ext/base/ndarray/dxmy/docs/img/equation_xmy.svg" alt="Equation for xmy operation.">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@0814dde581658b5ef3112f3cb16469e390d02529/lib/node_modules/@stdlib/blas/ext/base/ndarray/dxmy/docs/img/equation_xmy.svg" alt="Equation for xmy operation.">
     <br>
 </div> -->
 

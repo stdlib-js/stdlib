@@ -33,7 +33,7 @@ d = \sqrt{\sum_{i=0}^{N-1} (y_i - x_i)^2}
 ```
 
 <!-- <div class="equation" align="center" data-raw-text="d = \sqrt{\sum_{i=0}^{N-1} (y_i - x_i)^2}" data-equation="eq:sqrt_of_residual_sum_of_squares">
-    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@f89bff6f9eb5b66d7285c280a286bd36fc074619/lib/node_modules/@stdlib/blas/ext/base/ndarray/drrss/docs/img/equation_sqrt_of_residual_sum_of_squares.svg" alt="Equation for the square root of residual sum of squares.">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@0814dde581658b5ef3112f3cb16469e390d02529/lib/node_modules/@stdlib/blas/ext/base/ndarray/drrss/docs/img/equation_sqrt_of_residual_sum_of_squares.svg" alt="Equation for the square root of residual sum of squares.">
     <br>
 </div> -->
 
