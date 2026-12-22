@@ -131,7 +131,7 @@
       # C++ specific compiler flags:
       'cflags_cpp': [
         # Specify the C++ standard to which a program is expected to conform:
-        '-std=c++11',
+        '-std=c++17',
       ],
 
       # Linker flags:
