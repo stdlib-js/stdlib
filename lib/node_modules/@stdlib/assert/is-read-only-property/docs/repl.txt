@@ -25,9 +25,9 @@
     > desc.value = true;
     > {{alias:@stdlib/utils/define-property}}( obj, 'beep', desc );
     > var bool = {{alias}}( obj, 'boop' )
-    true
-    > bool = {{alias}}( obj, 'beep' )
     false
+    > bool = {{alias}}( obj, 'beep' )
+    true
 
     See Also
     --------

@@ -97,13 +97,13 @@ var x = [ [ [ 1, 2 ] ], [ [ 3, 4 ] ] ];
 var out = new Float64Array( 4 );
 
 var y = flatten3dBy.assign( x, [ 2, 1, 2 ], false, out, 1, 0, scale );
-// returns <Float64Array>[ 1, 2, 3, 4 ]
+// returns <Float64Array>[ 2, 4, 6, 8 ]
 
 var bool = ( y === out );
 // returns true
 
 y = flatten3dBy.assign( x, [ 2, 1, 2 ], true, out, 1, 0, scale );
-// returns <Float64Array>[ 1, 3, 2, 4 ]
+// returns <Float64Array>[ 2, 6, 4, 8 ]
 ```
 
 </section>
