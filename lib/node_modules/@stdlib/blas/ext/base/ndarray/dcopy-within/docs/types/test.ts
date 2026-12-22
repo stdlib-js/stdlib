@@ -19,7 +19,7 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 import dcopyWithin = require( './index' );
 
 
@@ -30,15 +30,9 @@ import dcopyWithin = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
-	const target = scalar2ndarray( 3, {
-		'dtype': 'generic'
-	});
-	const start = scalar2ndarray( 1, {
-		'dtype': 'generic'
-	});
-	const end = scalar2ndarray( 4, {
-		'dtype': 'generic'
-	});
+	const target = new GenericTensor0D( 3 );
+	const start = new GenericTensor0D( 1 );
+	const end = new GenericTensor0D( 4 );
 	const w = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
@@ -64,15 +58,9 @@ import dcopyWithin = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
-	const target = scalar2ndarray( 3, {
-		'dtype': 'generic'
-	});
-	const start = scalar2ndarray( 1, {
-		'dtype': 'generic'
-	});
-	const end = scalar2ndarray( 4, {
-		'dtype': 'generic'
-	});
+	const target = new GenericTensor0D( 3 );
+	const start = new GenericTensor0D( 1 );
+	const end = new GenericTensor0D( 4 );
 	const w = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});

@@ -136,10 +136,7 @@ interface FindLastIndex {
 	* var x = array( [ -1.0, 2.0, -3.0 ] );
 	*
 	* var y = findLastIndex( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*/
 	<T = unknown, U extends InputArray<T> = InputArray<T>, ThisArg = unknown>( x: U, clbk: Predicate<T, U, ThisArg>, thisArg?: ThisParameterType<Predicate<T, U, ThisArg>> ): OutputArray;
 
@@ -166,10 +163,7 @@ interface FindLastIndex {
 	* var x = array( [ -1.0, 2.0, -3.0, 4.0 ] );
 	*
 	* var y = findLastIndex( x, 2, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*/
 	<T = unknown, U extends InputArray<T> = InputArray<T>, ThisArg = unknown>( x: U, fromIndex: FromIndex, clbk: Predicate<T, U, ThisArg>, thisArg?: ThisParameterType<Predicate<T, U, ThisArg>> ): OutputArray;
 
@@ -196,10 +190,7 @@ interface FindLastIndex {
 	* var x = array( [ -1.0, 2.0, -3.0 ] );
 	*
 	* var y = findLastIndex( x, {}, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*/
 	<T = unknown, U extends InputArray<T> = InputArray<T>, ThisArg = unknown>( x: U, options: Options, clbk: Predicate<T, U, ThisArg>, thisArg?: ThisParameterType<Predicate<T, U, ThisArg>> ): OutputArray; // eslint-disable-line @typescript-eslint/unified-signatures
 
@@ -227,10 +218,7 @@ interface FindLastIndex {
 	* var x = array( [ -1.0, 2.0, -3.0, 4.0 ] );
 	*
 	* var y = findLastIndex( x, 2, {}, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*/
 	<T = unknown, U extends InputArray<T> = InputArray<T>, ThisArg = unknown>( x: U, fromIndex: FromIndex, options: Options, clbk: Predicate<T, U, ThisArg>, thisArg?: ThisParameterType<Predicate<T, U, ThisArg>> ): OutputArray;
 
@@ -259,10 +247,7 @@ interface FindLastIndex {
 	* var y = zeros( [] );
 	*
 	* var out = findLastIndex.assign( x, y, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -295,10 +280,7 @@ interface FindLastIndex {
 	* var y = zeros( [] );
 	*
 	* var out = findLastIndex.assign( x, 2, y, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -331,10 +313,7 @@ interface FindLastIndex {
 	* var y = zeros( [] );
 	*
 	* var out = findLastIndex.assign( x, y, {}, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -368,10 +347,7 @@ interface FindLastIndex {
 	* var y = zeros( [] );
 	*
 	* var out = findLastIndex.assign( x, 2, y, {}, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -403,10 +379,7 @@ interface FindLastIndex {
 * var x = array( [ -1.0, 2.0, -3.0 ] );
 *
 * var y = findLastIndex( x, clbk );
-* // returns <ndarray>
-*
-* var v = y.get();
-* // returns 1
+* // returns <ndarray>[ 1 ]
 *
 * @example
 * var array = require( '@stdlib/ndarray/array' );
@@ -420,10 +393,7 @@ interface FindLastIndex {
 * var y = zeros( [] );
 *
 * var out = findLastIndex.assign( x, y, clbk );
-* // returns <ndarray>
-*
-* var v = out.get();
-* // returns 1
+* // returns <ndarray>[ 1 ]
 *
 * var bool = ( out === y );
 * // returns true
