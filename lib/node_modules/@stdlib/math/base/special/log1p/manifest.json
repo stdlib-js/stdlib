@@ -43,7 +43,8 @@
         "@stdlib/constants/float64/ninf",
         "@stdlib/constants/float64/pinf",
         "@stdlib/constants/float64/exponent-bias",
-        "@stdlib/constants/float64/nan"
+        "@stdlib/constants/float64/nan",
+        "@stdlib/constants/float64/high-word-abs-mask"
       ]
     },
     {
@@ -63,7 +64,8 @@
         "@stdlib/constants/float64/ninf",
         "@stdlib/constants/float64/pinf",
         "@stdlib/constants/float64/exponent-bias",
-        "@stdlib/constants/float64/nan"
+        "@stdlib/constants/float64/nan",
+        "@stdlib/constants/float64/high-word-abs-mask"
       ]
     },
     {
@@ -83,7 +85,8 @@
         "@stdlib/constants/float64/ninf",
         "@stdlib/constants/float64/pinf",
         "@stdlib/constants/float64/exponent-bias",
-        "@stdlib/constants/float64/nan"
+        "@stdlib/constants/float64/nan",
+        "@stdlib/constants/float64/high-word-abs-mask"
       ]
     }
   ]
