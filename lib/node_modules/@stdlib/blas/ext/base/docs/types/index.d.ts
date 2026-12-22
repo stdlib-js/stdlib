@@ -3707,27 +3707,33 @@ interface Namespace {
 	* @param N - number of indexed elements
 	* @param x - input array
 	* @param strideX - stride length for `x`
-	* @param out - output array whose first element is the sum and whose second element is the number of non-NaN elements
-	* @param strideOut - stride length for `out`
-	* @returns output array
+	* @param sum - array containing a single element which is overwritten by the sum
+	* @param count - array containing a single element which is overwritten by the number of non-NaN elements
+	* @returns void
 	*
 	* @example
 	* var Float64Array = require( '@stdlib/array/float64' );
+	* var Int32Array = require( '@stdlib/array/int32' );
 	*
 	* var x = new Float64Array( [ 1.0, -2.0, NaN, 2.0 ] );
-	* var out = new Float64Array( 2 );
+	* var sum = new Float64Array( 1 );
+	* var count = new Int32Array( 1 );
 	*
-	* var v = ns.dnannsumors( x.length, x, 1, out, 1 );
-	* // returns <Float64Array>[ 1.0, 3 ]
+	* ns.dnannsumors( x.length, x, 1, sum, count );
+	* // sum => <Float64Array>[ 1.0 ]
+	* // count => <Int32Array>[ 3 ]
 	*
 	* @example
 	* var Float64Array = require( '@stdlib/array/float64' );
+	* var Int32Array = require( '@stdlib/array/int32' );
 	*
 	* var x = new Float64Array( [ 1.0, -2.0, NaN, 2.0 ] );
-	* var out = new Float64Array( 2 );
+	* var sum = new Float64Array( 1 );
+	* var count = new Int32Array( 1 );
 	*
-	* var v = ns.dnannsumors.ndarray( x.length, x, 1, 0, out, 1, 0 );
-	* // returns <Float64Array>[ 1.0, 3 ]
+	* ns.dnannsumors.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+	* // sum => <Float64Array>[ 1.0 ]
+	* // count => <Int32Array>[ 3 ]
 	*/
 	dnannsumors: typeof dnannsumors;
 
@@ -7925,23 +7931,27 @@ interface Namespace {
 	* @param N - number of indexed elements
 	* @param x - input array
 	* @param strideX - stride length for `x`
-	* @param out - output array whose first element is the sum and whose second element is the number of non-NaN elements
-	* @param strideOut - stride length for `out`
-	* @returns output array
+	* @param sum - array containing a single element which is overwritten by the sum
+	* @param count - array containing a single element which is overwritten by the number of non-NaN elements
+	* @returns void
 	*
 	* @example
 	* var x = [ 1.0, -2.0, NaN, 2.0 ];
-	* var out = [ 0.0, 0 ];
+	* var sum = [ 0.0 ];
+	* var count = [ 0 ];
 	*
-	* var v = ns.gnannsumpw( x.length, x, 1, out, 1 );
-	* // returns [ 1.0, 3 ]
+	* ns.gnannsumpw( x.length, x, 1, sum, count );
+	* // sum => [ 1.0 ]
+	* // count => [ 3 ]
 	*
 	* @example
 	* var x = [ 1.0, -2.0, NaN, 2.0 ];
-	* var out = [ 0.0, 0 ];
+	* var sum = [ 0.0 ];
+	* var count = [ 0 ];
 	*
-	* var v = ns.gnannsumpw.ndarray( x.length, x, 1, 0, out, 1, 0 );
-	* // returns [ 1.0, 3 ]
+	* ns.gnannsumpw.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+	* // sum => [ 1.0 ]
+	* // count => [ 3 ]
 	*/
 	gnannsumpw: typeof gnannsumpw;
 

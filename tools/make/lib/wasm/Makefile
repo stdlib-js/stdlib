@@ -72,7 +72,6 @@ wasm: $(NODE_MODULES)
 		WASM2JS="$(DEPS_EMSDK_EMSCRIPTEN_WASM2JS)" \
 		SIMD="$(SIMD)" \
 		SIMD_DIR="$(SIMD_DIR)" \
-		DEPS_HIGHWAY_BUILD_OUT="$(DEPS_HIGHWAY_BUILD_OUT)" \
 		"${compile_wasm_bin}" $$pkg \
 		|| { echo "Error: failed to compile WebAssembly: $$pkg"; exit 0; } \
 	done

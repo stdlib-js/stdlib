@@ -148,14 +148,14 @@ deps-prerequisites-highway:
 .PHONY: deps-prerequisites-highway
 
 #/
-# Builds and tests the native Highway runtime.
+# Builds the native Highway runtime.
 #
 # @private
 #
 # @example
 # make deps-install-highway
 #/
-deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) deps-prerequisites-highway | $(DEPS_HIGHWAY_TEST_OUT)
+deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) deps-prerequisites-highway
 	$(QUIET) $(MKDIR_RECURSIVE) $(DEPS_HIGHWAY_RUNTIME_OUT)
 	$(QUIET) cd $(DEPS_HIGHWAY_RUNTIME_OUT) && $(CMAKE) \
 		-DHIGHWAY_SOURCE="$(DEPS_HIGHWAY_BUILD_OUT)" \
@@ -169,10 +169,23 @@ deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) deps-prerequisites-highway | $(D
 		-DCMAKE_CXX_FLAGS="$(DEPS_HIGHWAY_CXXFLAGS)" \
 		-DCMAKE_EXE_LINKER_FLAGS="$(DEPS_HIGHWAY_LDFLAGS)" \
 		$(TOOLS_DIR)/make/lib/install/highway
+	$(QUIET) MAKEFLAGS= $(CMAKE) --build $(DEPS_HIGHWAY_RUNTIME_OUT) --config $(DEPS_HIGHWAY_BUILD_TYPE) --target hwy
+
+.PHONY: deps-install-highway
+
+#/
+# Tests whether an installed Highway distribution can be linked.
+#
+# @private
+#
+# @example
+# make deps-test-link-highway
+#/
+deps-test-link-highway: $(DEPS_HIGHWAY_BUILD_OUT) | $(DEPS_HIGHWAY_TEST_OUT)
 	$(QUIET) MAKEFLAGS= $(CMAKE) --build $(DEPS_HIGHWAY_RUNTIME_OUT) --config $(DEPS_HIGHWAY_BUILD_TYPE) --target stdlib_highway_test
 	$(QUIET) cd $(DEPS_HIGHWAY_RUNTIME_OUT) && $(CTEST) -C $(DEPS_HIGHWAY_BUILD_TYPE) --output-on-failure
 
-.PHONY: deps-install-highway
+.PHONY: deps-test-link-highway
 
 #/
 # Tests an installed Highway distribution.
@@ -182,7 +195,7 @@ deps-install-highway: $(DEPS_HIGHWAY_BUILD_OUT) deps-prerequisites-highway | $(D
 # @example
 # make deps-test-highway
 #/
-deps-test-highway: $(DEPS_HIGHWAY_TEST_INSTALL_OUT)
+deps-test-highway: deps-test-link-highway $(DEPS_HIGHWAY_TEST_INSTALL_OUT)
 	$(QUIET) echo 'Running tests...' >&2
 	$(QUIET) $(DEPS_HIGHWAY_TEST_INSTALL_OUT)
 	$(QUIET) echo '' >&2

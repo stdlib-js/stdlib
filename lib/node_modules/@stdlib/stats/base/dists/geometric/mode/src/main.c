@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/geometric/mode.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
  * Returns the mode of a geometric distribution.
@@ -35,7 +36,7 @@ double stdlib_base_dists_geometric_mode( const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 0.0;
 }

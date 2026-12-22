@@ -76,7 +76,7 @@ var idx = izamax( 2, x1, 1 );
 // returns 1
 ```
 
-#### izamax.ndarray( N, x, strideX, offset )
+#### izamax.ndarray( N, x, strideX, offsetX )
 
 Finds the index of the first element having the maximum |Re(.)| + |Im(.)| using alternative indexing semantics.
 
@@ -93,7 +93,7 @@ The function has the following additional parameters:
 
 -   **offsetX**: starting index.
 
-While [`typed array`][mdn-typed-array] views mandate a view offset based on the underlying buffer, the offset parameter supports indexing semantics based on a starting index. For example, to start from the second element.
+While [`typed array`][mdn-typed-array] views mandate a view offset based on the underlying buffer, the offset parameter supports indexing semantics based on a starting index. For example, to start from the second element,
 
 ```javascript
 var Complex128Array = require( '@stdlib/array/complex128' );

@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/cos.h"
 #include "stdlib/constants/float64/pi.h"
+#include "stdlib/constants/float64/nan.h"
 
 static const double PI_OVER_4 = STDLIB_CONSTANT_FLOAT64_PI / 4.0;
 
@@ -44,7 +45,7 @@ double stdlib_base_dists_anglit_pdf( const double x, const double mu, const doub
 		stdlib_base_is_nan( sigma ) ||
 		sigma <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 
 	// Standardize

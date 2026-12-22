@@ -42,7 +42,6 @@
 #   LIBPATH         Library paths (e.g., `-L /foo/bar -L /a/b`).
 #   SIMD            SIMD library (e.g., `highway`).
 #   SIMD_DIR        Path to a SIMD library directory.
-#   DEPS_HIGHWAY_BUILD_OUT  Fallback path to an installed Highway build directory.
 #
 
 # shellcheck disable=SC2181,SC2153
@@ -119,9 +118,6 @@ simd="${SIMD}"
 # Define the path to a SIMD library directory:
 simd_dir="${SIMD_DIR}"
 
-# Define the fallback path to an installed Highway build directory:
-deps_highway_build_out="${DEPS_HIGHWAY_BUILD_OUT}"
-
 
 # FUNCTIONS #
 
@@ -153,7 +149,9 @@ usage() {
 
 # Resolves the `simd` option declared in a package manifest.
 #
-# Prints `__NONE__` when `manifest.json` does not declare `options.simd`.
+# ## Notes
+#
+# -   Prints `__NONE__` when `manifest.json` does not declare `options.simd`.
 #
 # $1 - package directory
 resolve_manifest_simd() {
@@ -211,7 +209,7 @@ resolve_source_files() {
 	opts=$(manifest_opts)
 
 	# Generate the script for resolving external source files:
-	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).src; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); if (p.indexOf('$1') === 0) {continue;}; str += p+' ';}; console.log(str.substring(0, str.length-1));"'"'
+	script='"'"var path = require('path'); var m = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}); if (!m.src) { console.error('ERROR: unable to resolve manifest configuration.'); process.exit(1); } var arr = m.src; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); if (p.indexOf('$1') === 0) {continue;}; str += p+' ';}; console.log(str.substring(0, str.length-1));"'"'
 
 	# Resolve files:
 	source_files=$(eval NODE_PATH="${node_path}" "${node_cmd}" -e "${script}") || return 1
@@ -230,7 +228,7 @@ resolve_libraries() {
 	opts=$(manifest_opts)
 
 	# Generate the script for resolving libraries:
-	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).libraries; var str = ''; for (var i = 0; i < arr.length; i++){str += arr[i]+' ';}; console.log(str.substring(0, str.length-1));"'"'
+	script='"'"var path = require('path'); var m = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}); if (!m.libraries) { console.error('ERROR: unable to resolve manifest configuration.'); process.exit(1); } var arr = m.libraries; var str = ''; for (var i = 0; i < arr.length; i++){str += arr[i]+' ';}; console.log(str.substring(0, str.length-1));"'"'
 
 	# Resolve libraries:
 	libraries=$(eval NODE_PATH="${node_path}" "${node_cmd}" -e "${script}") || return 1
@@ -249,7 +247,7 @@ resolve_libpaths() {
 	opts=$(manifest_opts)
 
 	# Generate the script for resolving library paths:
-	script='"'"var path = require('path'); var arr = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}).libpath; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); str += '-L '+p+' ';}; console.log(str.substring(0, str.length-1));"'"'
+	script='"'"var path = require('path'); var m = require('@stdlib/utils/library-manifest')(path.join('$1','manifest.json'),${opts},{'basedir':'$1','paths':'posix'}); if (!m.libpath) { console.error('ERROR: unable to resolve manifest configuration.'); process.exit(1); } var arr = m.libpath; var str = ''; for (var i = 0; i < arr.length; i++){var p = path.resolve('$1', arr[i]); str += '-L '+p+' ';}; console.log(str.substring(0, str.length-1));"'"'
 
 	# Resolve library paths:
 	libpath=$(eval NODE_PATH="${node_path}" "${node_cmd}" -e "${script}") || return 1
@@ -261,7 +259,7 @@ resolve_libpaths() {
 #
 # $1 - source directory
 compile() {
-	cd "$1" && CLANG_COMPILER="${clang_compiler}" CLANG_SYSROOT="${clang_sysroot}" EMCC_COMPILER="${emcc_compiler}" EMXX_COMPILER="${emxx_compiler}" WASM2WAT="${wasm_to_wat}" WASM2JS="${wasm_to_js}" INCLUDE="${include}" SOURCE_FILES="${source_files}" LIBRARIES="${libraries}" LIBPATH="${libpath}" make wasm SIMD="${simd}" SIMD_DIR="${simd_dir}" 2>&1
+	cd "$1" && CLANG_COMPILER="${clang_compiler}" CLANG_SYSROOT="${clang_sysroot}" EMCC_COMPILER="${emcc_compiler}" EMXX_COMPILER="${emxx_compiler}" WASM2WAT="${wasm_to_wat}" WASM2JS="${wasm_to_js}" INCLUDE="${include}" SOURCE_FILES="${source_files}" LIBRARIES="${libraries}" LIBPATH="${libpath}" SIMD="${simd}" SIMD_DIR="${simd_dir}" make wasm 2>&1
 	if [[ "$?" -ne 0 ]]; then
 		echo 'Error when attempting to compile WebAssembly.' >&2
 		return 1
@@ -285,13 +283,8 @@ main() {
 	if [[ "${manifest_simd}" == '__NONE__' ]]; then
 		simd=''
 		simd_dir=''
-	else
-		if [[ -z "${simd}" && -n "${manifest_simd}" ]]; then
-			simd="${manifest_simd}"
-		fi
-		if [[ "${simd}" == 'highway' && -z "${simd_dir}" && -d "${deps_highway_build_out}" ]]; then
-			simd_dir="${deps_highway_build_out}"
-		fi
+	elif [[ -z "${simd}" && -n "${manifest_simd}" ]]; then
+		simd="${manifest_simd}"
 	fi
 	if [[ -z "${include}" ]]; then
 		echo 'Resolving external include directories...' >&2

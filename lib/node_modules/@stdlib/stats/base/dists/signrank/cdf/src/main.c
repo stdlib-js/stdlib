@@ -23,6 +23,7 @@
 #include "stdlib/math/base/special/round.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/constants/float64/ln_two.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdlib.h>
 
 /**
@@ -51,7 +52,7 @@ double stdlib_base_dists_signrank_cdf( const double x, const double n ) {
 		!stdlib_base_is_positive_integer( n ) ||
 		!stdlib_base_is_finite( n )
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < 0.0 ) {
 		return 0.0;
@@ -65,7 +66,7 @@ double stdlib_base_dists_signrank_cdf( const double x, const double n ) {
 	// Compute the number of subsets of {1,...,n} summing to each value `0,...,xi` via dynamic programming (i.e., the weights of the signed rank distribution):
 	w = (double *)calloc( (size_t)xi + 1, sizeof( double ) );
 	if ( w == NULL ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	w[ 0 ] = 1.0;
 	for ( i = 1; i <= (int)n; i++ ) {

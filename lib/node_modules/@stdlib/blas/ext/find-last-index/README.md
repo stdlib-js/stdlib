@@ -43,14 +43,11 @@ function isEven( v ) {
 
 // Create an input ndarray:
 var x = array( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
-// returns <ndarray>
+// returns <ndarray>[ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ]
 
 // Perform operation:
 var out = findLastIndex( x, isEven );
-// returns <ndarray>
-
-var idx = out.get();
-// returns 5
+// returns <ndarray>[ 5 ]
 ```
 
 The function has the following parameters:
@@ -85,10 +82,7 @@ var ctx = {
     'count': 0
 };
 var out = findLastIndex( x, isEven, ctx );
-// returns <ndarray>
-
-var idx = out.get();
-// returns 5
+// returns <ndarray>[ 5 ]
 
 var count = ctx.count;
 // returns 1
@@ -111,14 +105,11 @@ function isEven( v ) {
 
 // Create an input ndarray:
 var x = array( [ 1.0, 3.0, 5.0, 7.0 ] );
-// returns <ndarray>
+// returns <ndarray>[ 1.0, 3.0, 5.0, 7.0 ]
 
 // Perform operation:
 var out = findLastIndex( x, isEven );
-// returns <ndarray>
-
-var idx = out.get();
-// returns -1
+// returns <ndarray>[ -1 ]
 ```
 
 By default, the function begins searching from the last element along the operation dimension. To begin searching from a different index, provide a `fromIndex` argument.
@@ -132,20 +123,16 @@ function isEven( v ) {
 
 // Create an input ndarray:
 var x = array( [ 2.0, 1.0, 3.0, 4.0, 5.0, 6.0 ] );
-// returns <ndarray>
+// returns <ndarray>[ 2.0, 1.0, 3.0, 4.0, 5.0, 6.0 ]
 
 // Perform operation:
 var out = findLastIndex( x, 2, isEven );
-// returns <ndarray>
-
-var idx = out.get();
-// returns 0
+// returns <ndarray>[ 0 ]
 ```
 
 By default, the function performs the operation over elements in the last dimension. To perform the operation over a different dimension, provide a `dim` option.
 
 ```javascript
-var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var array = require( '@stdlib/ndarray/array' );
 
 function isEven( v ) {
@@ -159,17 +146,13 @@ var opts = {
 };
 
 var out = findLastIndex( x, opts, isEven );
-// returns <ndarray>
-
-var idx = ndarray2array( out );
-// returns [ -1, 1 ]
+// returns <ndarray>[ -1, 1 ]
 ```
 
 By default, the function excludes reduced dimensions from the output [ndarray][@stdlib/ndarray/ctor]. To include the reduced dimensions as singleton dimensions, set the `keepdims` option to `true`.
 
 ```javascript
 var array = require( '@stdlib/ndarray/array' );
-var ndarray2array = require( '@stdlib/ndarray/to-array' );
 
 function isEven( v ) {
     return v % 2.0 === 0.0;
@@ -183,10 +166,7 @@ var opts = {
 };
 
 var out = findLastIndex( x, opts, isEven );
-// returns <ndarray>
-
-var idx = ndarray2array( out );
-// returns [ [ -1, 1 ] ]
+// returns <ndarray>[ [ -1, 1 ] ]
 ```
 
 By default, the function returns an [ndarray][@stdlib/ndarray/ctor] having a [data type][@stdlib/ndarray/dtypes] determined by the function's output data type [policy][@stdlib/ndarray/output-dtype-policies]. To override the default behavior, set the `dtype` option.
@@ -206,7 +186,7 @@ var opts = {
 };
 
 var idx = findLastIndex( x, opts, isEven );
-// returns <ndarray>
+// returns <ndarray>[ 3 ]
 
 var dt = String( dtype( idx ) );
 // returns 'generic'
@@ -230,10 +210,7 @@ var y = zeros( [], {
 });
 
 var out = findLastIndex.assign( x, y, isEven );
-// returns <ndarray>
-
-var idx = out.get();
-// returns 3
+// returns <ndarray>[ 3 ]
 
 var bool = ( out === y );
 // returns true

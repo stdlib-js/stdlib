@@ -44,19 +44,13 @@ Performs an in-place copy of elements within a one-dimensional single-precision 
 
 ```javascript
 var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 
 var x = new Complex64Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
-var target = scalar2ndarray( 1, {
-    'dtype': 'generic'
-});
-var start = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
-var end = scalar2ndarray( 2, {
-    'dtype': 'generic'
-});
+var target = new GenericTensor0D( 1 );
+var start = new GenericTensor0D( 0 );
+var end = new GenericTensor0D( 2 );
 
 var w = zeros( [ 3 ], {
     'dtype': 'complex64'
@@ -103,7 +97,7 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/array/discrete-uniform' );
 var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 var ccopyWithin = require( '@stdlib/blas/ext/base/ndarray/ccopy-within' );
@@ -113,15 +107,9 @@ var x = new Complex64Vector( discreteUniform( 20, -100, 100, {
 }));
 console.log( ndarray2array( x ) );
 
-var target = scalar2ndarray( 5, {
-    'dtype': 'generic'
-});
-var start = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
-var end = scalar2ndarray( 3, {
-    'dtype': 'generic'
-});
+var target = new GenericTensor0D( 5 );
+var start = new GenericTensor0D( 0 );
+var end = new GenericTensor0D( 3 );
 
 var w = zeros( [ 10 ], {
     'dtype': 'complex64'

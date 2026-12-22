@@ -260,7 +260,16 @@ Compiles Node.js native [add-ons][node-js-add-ons].
 $ make install-node-addons
 ```
 
-To compile add-ons with a SIMD library (e.g., [Highway][highway]), install the dependency first and set `SIMD` (and optionally an absolute `SIMD_DIR`):
+To compile add-ons against a BLAS library (e.g., [OpenBLAS][openblas]), install the dependency first and set `BLAS` (and optionally an absolute `BLAS_DIR`):
+
+<!-- run-disable -->
+
+```bash
+$ make install-deps-openblas
+$ make install-node-addons BLAS=openblas
+```
+
+To compile add-ons against a SIMD library (e.g., [Highway][highway]), install the dependency first and set `SIMD` (and optionally an absolute `SIMD_DIR`):
 
 <!-- run-disable -->
 
@@ -277,6 +286,46 @@ Removes Node.js native [add-ons][node-js-add-ons].
 
 ```bash
 $ make clean-node-addons
+```
+
+#### rebuild-node-addons
+
+Cleans and compiles Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make rebuild-node-addons
+```
+
+#### install-node-addons-packages
+
+Compiles a specified list of Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make install-node-addons-packages NODE_ADDONS_PACKAGES='@stdlib/blas/base/ddot @stdlib/math/base/assert/is-nan'
+```
+
+#### clean-node-addons-packages
+
+Removes compiled and generated files for a specified list of Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make clean-node-addons-packages NODE_ADDONS_PACKAGES='@stdlib/blas/base/ddot @stdlib/math/base/assert/is-nan'
+```
+
+#### rebuild-node-addons-packages
+
+Cleans and compiles a specified list of Node.js native [add-ons][node-js-add-ons].
+
+<!-- run-disable -->
+
+```bash
+$ make rebuild-node-addons-packages NODE_ADDONS_PACKAGES='@stdlib/blas/base/ddot @stdlib/math/base/assert/is-nan'
 ```
 
 * * *

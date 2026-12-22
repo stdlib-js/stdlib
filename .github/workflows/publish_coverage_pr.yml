@@ -156,9 +156,13 @@ jobs:
           PR_NUMBER: ${{ steps.pr-metadata.outputs.pr_number }}
         run: |
           cd ./www-test-code-coverage
+          MAIN_SHA=$(git rev-parse HEAD)
           BRANCH_NAME="pr-$PR_NUMBER"
           if git fetch origin "$BRANCH_NAME"; then
             git checkout -B "$BRANCH_NAME" FETCH_HEAD
+
+            # Sync workflows with the default branch:
+            git checkout "$MAIN_SHA" -- .github
           else
             git checkout -b "$BRANCH_NAME"
           fi
