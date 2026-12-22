@@ -20,6 +20,7 @@
 #include "stdlib/blas/ext/base/drrss.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Computes the Euclidean distance between two double-precision floating-point strided arrays.
@@ -51,7 +52,7 @@ double API_SUFFIX(stdlib_strided_deuclidean)( const CBLAS_INT N, const double *X
 */
 double API_SUFFIX(stdlib_strided_deuclidean_ndarray)( const CBLAS_INT N, const double *X, const CBLAS_INT strideX, const CBLAS_INT offsetX, const double *Y, const CBLAS_INT strideY, const CBLAS_INT offsetY ) {
 	if ( N <= 0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return API_SUFFIX(stdlib_strided_drrss_ndarray)( N, X, strideX, offsetX, Y, strideY, offsetY );
 }
