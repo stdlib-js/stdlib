@@ -17,8 +17,8 @@
 */
 
 #include "stdlib/blas/base/daxpy.h"
+#include "stdlib/blas/base/daxpy/scalar.h"
 #include "stdlib/blas/base/shared.h"
-#include "stdlib/strided/base/stride2offset.h"
 
 /**
 * Multiplies a vector `X` by a constant and adds the result to `Y` using alternative indexing semantics.
@@ -33,23 +33,8 @@
 * @param offsetY  starting Y index
 */
 void API_SUFFIX(c_daxpy_ndarray)( const CBLAS_INT N, const double alpha, const double *X, const CBLAS_INT strideX, const CBLAS_INT offsetX, double *Y, const CBLAS_INT strideY, const CBLAS_INT offsetY ) {
-	CBLAS_INT ix;
-	CBLAS_INT iy;
-	CBLAS_INT i;
-
-	if ( N <= 0 ) {
+	if ( N <= 0 || alpha == 0.0 ) {
 		return;
 	}
-	// If `alpha` is `0`, then `y` is unchanged...
-	if ( alpha == 0.0 ) {
-		return;
-	}
-	ix = offsetX;
-	iy = offsetY;
-	for ( i = 0; i < N; i++ ) {
-		Y[ iy ] += alpha * X[ ix ];
-		ix += strideX;
-		iy += strideY;
-	}
-	return;
+	stdlib_blas_base_daxpy_scalar( N, alpha, X, strideX, offsetX, Y, strideY, offsetY );
 }
