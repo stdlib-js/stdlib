@@ -57,7 +57,7 @@ var x = array( [ [ 1, 2 ], [ 3, 4 ] ] );
 
 // Prepend singleton dimensions:
 var y = prependSingletonDimensions( x, 3, false );
-// returns <ndarray>[ [ [ [ 1, 2 ] ], [ [ 3, 4 ] ] ] ]
+// returns <ndarray>[ [ [ [ [ 1, 2 ], [ 3, 4 ] ] ] ] ]
 ```
 
 The function accepts the following arguments:

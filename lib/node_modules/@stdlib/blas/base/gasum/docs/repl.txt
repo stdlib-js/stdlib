@@ -36,7 +36,7 @@
     19.0
 
     // Sum every other value:
-    > s = {{alias}}( 3, x, 2 )
+    > s = {{alias}}( 4, x, 2 )
     10.0
 
     // Use view offset; e.g., starting at 2nd element:

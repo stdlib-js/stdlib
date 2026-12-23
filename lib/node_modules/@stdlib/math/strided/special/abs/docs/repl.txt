@@ -47,7 +47,7 @@
 
     // Using `N` and `stride` parameters:
     > y = new {{alias:@stdlib/array/float64}}( [ 0.0, 0.0, 0.0, 0.0 ] );
-    > {{alias}}( 2, x, 2, y, -1 )
+    > {{alias}}( 2, 'float64', x, 2, 'float64', y, -1 )
     <Float64Array>[ 3.0, 1.0, 0.0, 0.0 ]
 
     // Using view offsets:
