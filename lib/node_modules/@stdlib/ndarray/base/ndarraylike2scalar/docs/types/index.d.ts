@@ -29,9 +29,9 @@ import { typedndarray } from '@stdlib/types/ndarray';
 * @returns scalar value
 *
 * @example
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 *
-* var x = scalar2ndarray( 1.0 );
+* var x = new Float64Tensor0D( 1.0 );
 * // returns <ndarray>
 *
 * var out = ndarraylike2scalar( x );
