@@ -18,7 +18,7 @@
 *
 * ## Notice
 *
-* The following copyright, license, and long comment were part of the original implementation available as part of [FDLIBM]{@link http://www.netlib.org/fdlibm/s_log1p.c} and [FreeBSD]{@link https://svnweb.freebsd.org/base/release/12.2.0/lib/msun/src/s_log1p.c}. The implementation follows the original, but has been modified according to project conventions.
+* The following copyright, license, and long comment were part of the original implementation available as part of [FreeBSD]{@link https://svnweb.freebsd.org/base/release/12.2.0/lib/msun/src/s_log1p.c}. The implementation follows the original, but has been modified according to project conventions.
 *
 * ```text
 * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
@@ -38,23 +38,24 @@
 #include "stdlib/constants/float64/pinf.h"
 #include "stdlib/constants/float64/exponent_bias.h"
 #include "stdlib/constants/float64/nan.h"
+#include "stdlib/constants/float64/high_word_abs_mask.h"
 #include <stdint.h>
 
 // High and low words of ln(2):
 static const double LN2_HI = 6.93147180369123816490e-01; // 0x3fe62e42 0xfee00000
 static const double LN2_LO = 1.90821492927058770002e-10; // 0x3dea39ef 0x35793c76
 
-// sqrt(2)-1:
-static const double SQRT2M1 = 4.142135623730950488017e-01; // 0x3fda8279 0x99fcef34
+// High word of sqrt(2)-1, rounded up => 0x3fda827a:
+static const int32_t HIGH_SQRT2M1 = 0x3fda827a;
 
-// sqrt(2)/2-1:
-static const double SQRT2HALFM1 = -2.928932188134524755992e-01; // 0xbfd2bec3 0x33018866
+// High word of sqrt(2)/2-1, rounded up in magnitude => 0xbfd2bec4:
+static const int32_t HIGH_SQRT2HALFM1 = (int32_t)0xbfd2bec4;
 
-// 2**-29:
-static const double SMALL = 1.862645149230957e-09; // 0x3e200000 0x00000000
+// High word of 2**-29 => 0x3e200000:
+static const int32_t HIGH_SMALL = 0x3e200000;
 
-// 2**-54:
-static const double TINY = 5.551115123125783e-17;
+// High word of 2**-54 => 0x3c900000:
+static const int32_t HIGH_TINY = 0x3c900000;
 
 // Max integer (unsafe) => 2**53:
 static const double TWO53 = 9007199254740992;
@@ -236,7 +237,10 @@ static double polyval_lp( const double x ) {
 */
 double stdlib_base_log1p( const double x ) {
 	double hfsq;
+	uint32_t uhx;
 	uint32_t hu;
+	int32_t hx;
+	int32_t ax;
 	int32_t k;
 	double y;
 	double f;
@@ -265,20 +269,22 @@ double stdlib_base_log1p( const double x ) {
 		y = x;
 	}
 	// Argument reduction:
+	stdlib_base_float64_get_high_word( x, &uhx );
+	hx = (int32_t)uhx;
+	ax = hx & STDLIB_CONSTANT_FLOAT64_HIGH_WORD_ABS_MASK;
 	k = 1;
 
 	// Check if argument reduction is needed and if we can just return a small value approximation requiring less computation but with equivalent accuracy...
-	if ( y < SQRT2M1 ) { // if |x| < sqrt(2)-1 => ~0.41422
-		if ( y < SMALL ) { // if |x| < 2**-29
-			if ( y < TINY ) { // if |x| < 2**-54
+	if ( hx < HIGH_SQRT2M1 ) { // if x < ~0.41422
+		if ( ax < HIGH_SMALL ) { // |x| < 2**-29
+			if ( ax < HIGH_TINY ) { // |x| < 2**-54
 				return x;
 			}
 			// Use a simple two-term Taylor series...
 			return x - ( x * x * 0.5 );
 		}
 		// Check if `f=x` can be represented exactly (no need for correction terms), allowing us to bypass argument reduction...
-		if ( x > SQRT2HALFM1 ) { // if x > sqrt(2)/2-1 => ~-0.2929
-			// -0.2929 < x < 0.41422
+		if ( hx > 0 || hx <= HIGH_SQRT2HALFM1 ) { // if ~-0.2929 < x < ~0.41422
 			k = 0;
 			f = x; // exact
 			hu = 1;
@@ -310,10 +316,11 @@ double stdlib_base_log1p( const double x ) {
 			// Correction term is zero:
 			c = 0;
 		}
+
 		// Apply a bit mask (0 00000000000 11111111111111111111) to remove the exponent:
 		hu &= 0x000fffff; // max value => 0x000fffff => 1048575
 
-		// The approximation to sqrt(2) used in thresholds is not critical.  However, the ones used above must give less strict bounds than the one here so that the k==0 case is never reached from here, since here we have committed to using the correction term but don't use it if k==0.
+		// The approximation to sqrt(2) used in thresholds is not critical. However, the ones used above must give less strict bounds than the one here so that the k==0 case is never reached from here, since here we have committed to using the correction term but don't use it if k==0.
 
 		// Check if u significand is less than sqrt(2) significand => 0x6a09e => 01101010000010011110
 		if ( hu < 434334 ) {
