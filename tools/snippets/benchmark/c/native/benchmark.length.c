@@ -33,12 +33,11 @@
 * Define prototypes for local functions.
 */
 static void print_version( void );
-static void print_summary( int total, int passing );
-static void print_results( int iterations, double elapsed );
+static void print_summary( const int total, const int passing, const int failed );
+static void print_results( const int iterations, const double elapsed );
 static double tic( void );
-static float rand_float( void );
-static double rand_double( void );
-static double benchmark( void );
+static double random_uniform( const double min, const double max );
+static int benchmark( const int iterations, const int len, double *elapsed, const char **msg );
 
 /**
 * Prints the TAP version.
@@ -52,14 +51,20 @@ static void print_version( void ) {
 *
 * @param total     total number of tests
 * @param passing   total number of passing tests
+* @param failed    total number of failed tests
 */
-static void print_summary( int total, int passing ) {
+static void print_summary( const int total, const int passing, const int failed ) {
 	printf( "#\n" );
 	printf( "1..%d\n", total ); // TAP plan
 	printf( "# total %d\n", total );
 	printf( "# pass  %d\n", passing );
+	printf( "# fail  %d\n", failed );
 	printf( "#\n" );
-	printf( "# ok\n" );
+	if ( failed > 0 ) {
+		printf( "# not ok\n" );
+	} else {
+		printf( "# ok\n" );
+	}
 }
 
 /**
@@ -68,7 +73,7 @@ static void print_summary( int total, int passing ) {
 * @param iterations   number of iterations
 * @param elapsed      elapsed time in seconds
 */
-static void print_results( int iterations, double elapsed ) {
+static void print_results( const int iterations, const double elapsed ) {
 	double rate = (double)iterations / elapsed;
 	printf( "  ---\n" );
 	printf( "  iterations: %d\n", iterations );
@@ -89,23 +94,15 @@ static double tic( void ) {
 }
 
 /**
-* Generates a random number on the interval [0,1].
+* Generates a random number on the interval [min,max).
 *
-* @return random number
+* @param min    minimum value (inclusive)
+* @param max    maximum value (exclusive)
+* @return       random number
 */
-static float rand_float( void ) {
-	int r = rand();
-	return (float)r / ( (float)RAND_MAX + 1.0f );
-}
-
-/**
-* Generates a random number on the interval [0,1].
-*
-* @return random number
-*/
-static double rand_double( void ) {
-	int r = rand();
-	return (double)r / ( (double)RAND_MAX + 1.0 );
+static double random_uniform( const double min, const double max ) {
+	double v = (double)rand() / ( (double)RAND_MAX + 1.0 );
+	return min + ( v*(max-min) );
 }
 
 /**
@@ -113,10 +110,11 @@ static double rand_double( void ) {
 *
 * @param iterations   number of iterations
 * @param len          array length
-* @return elapsed time in seconds
+* @param elapsed      pointer for storing the elapsed time in seconds
+* @param msg          pointer for storing an error message
+* @return             status code
 */
-static double benchmark( int iterations, int len ) {
-	double elapsed;
+static int benchmark( const int iterations, const int len, double *elapsed, const char **msg ) {
 	double *x;
 	double y;
 	double t;
@@ -124,29 +122,35 @@ static double benchmark( int iterations, int len ) {
 
 	x = (double *) malloc( len * sizeof( double ) );
 	for ( i = 0; i < len; i++ ) {
-		x[ i ] = ( rand_double()*20000.0 ) - 10000.0;
+		x[ i ] = random_uniform( -10000.0, 10000.0 );
 	}
 	t = tic();
 	for ( i = 0; i < iterations; i++ ) {
 		y = TODO( x );
 		if ( TODO ) {
-			printf( "unexpected return value\n" );
-			break;
+			*msg = "unexpected return value\n";
+			free( x );
+			return 1;
 		}
 	}
-	elapsed = tic() - t;
+	*elapsed = tic() - t;
 	if ( TODO ) {
-		printf( "unexpected return value\n" );
+		*msg = "unexpected return value\n";
+		free( x );
+		return 1;
 	}
 	free( x );
-	return elapsed;
+	return 0;
 }
 
 /**
 * Main execution sequence.
 */
 int main( void ) {
+	const char *msg;
 	double elapsed;
+	int failures;
+	int status;
 	int count;
 	int iter;
 	int len;
@@ -158,16 +162,22 @@ int main( void ) {
 
 	print_version();
 	count = 0;
+	failures = 0;
 	for ( i = MIN; i <= MAX; i++ ) {
 		len = pow( 10, i );
 		iter = ITERATIONS / pow( 10, i-1 );
 		for ( j = 0; j < REPEATS; j++ ) {
 			count += 1;
 			printf( "# c::native::%s:len=%d\n", NAME, len );
-			elapsed = benchmark( iter, len );
-			print_results( iter, elapsed );
-			printf( "ok %d benchmark finished\n", count );
+			status = benchmark( iter, len, &elapsed, &msg );
+			if ( status > 0 ) {
+				failures += 1;
+				printf( "not ok %d %s", count, msg );
+			} else {
+				print_results( iter, elapsed );
+				printf( "ok %d benchmark finished\n", count );
+			}
 		}
 	}
-	print_summary( count, count );
+	print_summary( count, count-failures, failures );
 }

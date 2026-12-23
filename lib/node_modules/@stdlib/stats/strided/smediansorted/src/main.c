@@ -19,6 +19,7 @@
 #include "stdlib/stats/strided/smediansorted.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the median value of a sorted single-precision floating-point strided array.
@@ -46,7 +47,7 @@ float API_SUFFIX(stdlib_strided_smediansorted_ndarray)( const CBLAS_INT N, const
 	CBLAS_INT n;
 
 	if ( N <= 0 ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	n = N >> 1;
 	if ( N & 1 ) {

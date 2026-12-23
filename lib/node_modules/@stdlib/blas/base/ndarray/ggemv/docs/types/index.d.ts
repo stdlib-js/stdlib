@@ -42,22 +42,17 @@ import { typedndarray, ndarray } from '@stdlib/types/ndarray';
 * @example
 * var matrix = require( '@stdlib/ndarray/matrix/ctor' );
 * var vector = require( '@stdlib/ndarray/vector/ctor' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
+* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 * var resolveEnum = require( '@stdlib/blas/base/transpose-operation-resolve-enum' );
 *
 * var A = matrix( [ [ 1.0, 2.0, 3.0 ], [ 4.0, 5.0, 6.0 ] ], 'generic' );
 * var x = vector( [ 1.0, 2.0, 3.0 ], 'generic' );
 * var y = vector( [ 4.0, 5.0 ], 'generic' );
 *
-* var trans = scalar2ndarray( resolveEnum( 'no-transpose' ), {
-*     'dtype': 'int8'
-* });
-* var alpha = scalar2ndarray( 1.0, {
-*     'dtype': 'generic'
-* });
-* var beta = scalar2ndarray( 1.0, {
-*     'dtype': 'generic'
-* });
+* var trans = new Int8Tensor0D( resolveEnum( 'no-transpose' ) );
+* var alpha = new GenericTensor0D( 1.0 );
+* var beta = new GenericTensor0D( 1.0 );
 *
 * var z = ggemv( [ A, x, y, trans, alpha, beta ] );
 * // returns <ndarray>[ 18.0, 37.0 ]
