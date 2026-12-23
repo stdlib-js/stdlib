@@ -81,7 +81,7 @@ interface CDF {
 	* @example
 	* var mycdf = cdf.factory( 8 );
 	* var y = mycdf( 3.9 );
-	* // returns ~0.027
+	* // returns ~0.02
 	*
 	* y = mycdf( 17.0 );
 	* // returns ~0.473
@@ -102,7 +102,7 @@ interface CDF {
 *
 * var mycdf = cdf.factory( 8 );
 * y = mycdf( 3.9 );
-* // returns ~0.027
+* // returns ~0.02
 */
 declare var cdf: CDF;
 

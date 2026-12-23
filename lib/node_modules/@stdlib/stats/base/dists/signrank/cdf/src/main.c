@@ -20,7 +20,7 @@
 #include "stdlib/math/base/assert/is_positive_integer.h"
 #include "stdlib/math/base/assert/is_finite.h"
 #include "stdlib/math/base/assert/is_nan.h"
-#include "stdlib/math/base/special/round.h"
+#include "stdlib/math/base/special/floor.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/constants/float64/ln_two.h"
 #include "stdlib/constants/float64/nan.h"
@@ -57,7 +57,7 @@ double stdlib_base_dists_signrank_cdf( const double x, const double n ) {
 	if ( x < 0.0 ) {
 		return 0.0;
 	}
-	xr = stdlib_base_round( x );
+	xr = stdlib_base_floor( x );
 	mlim = n * ( n + 1 ) / 2;
 	if ( xr >= mlim ) {
 		return 1.0;
