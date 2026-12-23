@@ -100,27 +100,24 @@ static double benchmark1( int iterations, int N ) {
 	double *B;
 	double t;
 	int i;
-	int j;
 
 	A = (double *) malloc( N * N * sizeof( double ) );
 	B = (double *) malloc( N * N * sizeof( double ) );
-	for ( i = 0, j = 0; i < N; i++, j += 2 ) {
-		A[ j ] = ( rand_double()*20.0 ) - 10.0;
-		A[ j+1 ] = ( rand_double()*20.0 ) - 10.0;
-		B[ j ] = 0.0;
-		B[ j+1 ] = 0.0;
+	for ( i = 0; i < N*N; i++ ) {
+		A[ i ] = ( rand_double()*20.0 ) - 10.0;
+		B[ i ] = 0.0;
 	}
 	t = tic();
 	for ( i = 0; i < iterations; i++ ) {
 		// cppcheck-suppress uninitvar
 		c_dlacpy( LAPACK_ROW_MAJOR, -1, N, N, A, N, B, N );
-		if ( B[ i%(N*2) ] != B[ i%(N*2) ] ) {
+		if ( B[ i%(N*N) ] != B[ i%(N*N) ] ) {
 			printf( "should not return NaN\n" );
 			break;
 		}
 	}
 	elapsed = tic() - t;
-	if ( B[ i%(N*2) ] != B[ i%(N*2) ] ) {
+	if ( B[ i%(N*N) ] != B[ i%(N*N) ] ) {
 		printf( "should not return NaN\n" );
 	}
 	free( A );
@@ -141,27 +138,24 @@ static double benchmark2( int iterations, int N ) {
 	double *B;
 	double t;
 	int i;
-	int j;
 
 	A = (double *) malloc( N * N * sizeof( double ) );
 	B = (double *) malloc( N * N * sizeof( double ) );
-	for ( i = 0, j = 0; i < N; i++, j += 2 ) {
-		A[ j ] = ( rand_double()*20.0 ) - 10.0;
-		A[ j+1 ] = ( rand_double()*20.0 ) - 10.0;
-		B[ j ] = 0.0;
-		B[ j+1 ] = 0.0;
+	for ( i = 0; i < N*N; i++ ) {
+		A[ i ] = ( rand_double()*20.0 ) - 10.0;
+		B[ i ] = 0.0;
 	}
 	t = tic();
 	for ( i = 0; i < iterations; i++ ) {
 		// cppcheck-suppress uninitvar
 		c_dlacpy_ndarray( -1, N, N, A, N, 1, 0, B, N, 1, 0 );
-		if ( B[ i%(N*2) ] != B[ i%(N*2) ] ) {
+		if ( B[ i%(N*N) ] != B[ i%(N*N) ] ) {
 			printf( "should not return NaN\n" );
 			break;
 		}
 	}
 	elapsed = tic() - t;
-	if ( B[ i%(N*2) ] != B[ i%(N*2) ] ) {
+	if ( B[ i%(N*N) ] != B[ i%(N*N) ] ) {
 		printf( "should not return NaN\n" );
 	}
 	free( A );
