@@ -29,7 +29,6 @@ limitations under the License.
 A fancy ndarray is an [`ndarray`][@stdlib/ndarray/ctor] which supports slicing via indexing expressions.
 
 ```javascript
-var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ndarray = require( '@stdlib/ndarray/ctor' );
 
 // Create a plain ndarray:
@@ -42,24 +41,16 @@ var y = ndarray2fancy( x );
 
 // Select the first 3 elements:
 var z = y[ ':3' ];
-// returns <ndarray>
-
-var arr = ndarray2array( z );
-// returns [ 1, 2, 3 ]
+// returns <ndarray>[ 1, 2, 3 ]
 
 // Select every other element, starting with the second element:
 z = y[ '1::2' ];
-// returns <ndarray>
-
-arr = ndarray2array( z );
-// returns [ 2, 4, 6 ]
+// returns <ndarray>[ 2, 4, 6 ]
 
 // Reverse the array, starting with last element and skipping every other element:
 z = y[ '::-2' ];
-// returns <ndarray>
+// returns <ndarray>[ 6, 4, 2 ]
 
-arr = ndarray2array( z );
-// returns [ 6, 4, 2 ]
 ```
 
 </section>
@@ -228,7 +219,6 @@ For documentation and usage, see [`ndindex`][@stdlib/ndarray/index].
 ```javascript
 var S = require( '@stdlib/slice/ctor' );
 var E = require( '@stdlib/slice/multi' );
-var toArray = require( '@stdlib/ndarray/to-array' );
 var ndarray = require( '@stdlib/ndarray/ctor' );
 var ndarray2fancy = require( '@stdlib/ndarray/to-fancy' );
 
@@ -272,23 +262,19 @@ var s = E( S(0,_,2), _ );
 
 // Use the slice to create a view on the original ndarray:
 var y1 = y[ s ];
-console.log( toArray( y1 ) );
-// => [ [ 3, 4 ], [ 7, 20 ] ]
+// returns <ndarray>[ [ 3, 4 ], [ 7, 20 ] ]
 
 // Use alternative syntax:
 var y2 = y[ [ S(0,_,2), _ ] ];
-console.log( toArray( y2 ) );
-// => [ [ 3, 4 ], [ 7, 20 ] ]
+// returns <ndarray>[ [ 3, 4 ], [ 7, 20 ] ]
 
 // Use alternative syntax:
 var y3 = y[ '0::2,:' ];
-console.log( toArray( y3 ) );
-// => [ [ 3, 4 ], [ 7, 20 ] ]
+// returns <ndarray>[ [ 3, 4 ], [ 7, 20 ] ]
 
 // Flip dimensions:
 var y4 = y[ [ S(_,_,-2), S(_,_,-1) ] ];
-console.log( toArray( y4 ) );
-// => [ [ 20, 7 ], [ 4, 3 ] ]
+// returns <ndarray>[ [ 20, 7 ], [ 4, 3 ] ]
 ```
 
 </section>
