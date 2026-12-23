@@ -17,7 +17,7 @@
 */
 
 #include "stdlib/blas/base/daxpy.h"
-#include "stdlib/blas/base/daxpy_cblas.h"
+#include "stdlib/blas/base/daxpy/cblas.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/min_view_buffer_index.h"
 
