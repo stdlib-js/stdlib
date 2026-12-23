@@ -39,10 +39,14 @@ Every numerical implementation follows something. Write down what, in the code a
 
 For ported code, see how [`math/base/special/trigamma`][stdlib-trigamma] does it.
 
-<!-- TODO: remove once this is no longer the case -->
+<!-- TODO: remove the following warning once the warning is no longer true -->
+
+<!-- lint-disable no-shortcut-reference-link, no-undefined-references -->
 
 > [!WARNING]
 > At the time of writing this guide, **many existing packages don't do this, especially in `stats/base/dists`.** That's a gap, not a convention. Follow existing packages for structure and style, but not for this.
+
+<!-- lint-enable no-shortcut-reference-link, no-undefined-references -->
 
 ## What you follow, and what you test against
 
