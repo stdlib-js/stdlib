@@ -81,7 +81,7 @@ type Predicate<T, U, ThisArg> = Nullary<ThisArg> | Unary<T, ThisArg> | Binary<T,
 * @example
 * var Float64Array = require( '@stdlib/array/float64' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 *
 * function predicate( value ) {
 *    return value % 2.0 === 0.0;
@@ -103,9 +103,7 @@ type Predicate<T, U, ThisArg> = Nullary<ThisArg> | Unary<T, ThisArg> | Binary<T,
 * var x = ndarray( 'float64', xbuf, shape, sx, ox, 'row-major' );
 *
 * // Create a zero-dimensional ndarray containing a sentinel value:
-* var sv = scalar2ndarray( NaN, {
-*     'dtype': 'float64'
-* });
+* var sv = new Float64Tensor0D( NaN );
 *
 * // Perform reduction:
 * var out = find( [ x, sv ], predicate );
