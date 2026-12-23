@@ -39,7 +39,10 @@ Every numerical implementation follows something. Write down what, in the code a
 
 For ported code, see how [`math/base/special/trigamma`][stdlib-trigamma] does it.
 
-**Many existing packages don't do this, especially in `stats/base/dists`.** That's a gap, not a convention. Follow existing packages for structure and style, but not for this.
+<!-- TODO: remove once this is no longer the case -->
+
+> [!WARNING]
+> At the time of writing this guide, **many existing packages don't do this, especially in `stats/base/dists`.** That's a gap, not a convention. Follow existing packages for structure and style, but not for this.
 
 ## What you follow, and what you test against
 
@@ -50,7 +53,7 @@ These are two different choices, and they're easy to confuse, because one librar
 
 Start with fixtures from what you follow, if it's a library you can run, because those show whether the port is right. Fixtures from other libraries are an addition. R can be one of those, but it can't be a reference implementation.
 
-Because these are two choices, a package's fixtures don't tell you what it follows. For example, `math/base/special/asin` is a port of Cephes, and is tested against fixtures from Julia.
+Because these are two choices, a package's fixtures don't tell you what it follows. For example, `math/base/special/asin` is a port of Cephes, and yet might be tested against fixtures from Julia.
 
 **Where you can, [generate fixtures with MPFR][stdlib-packages-guide-mpfr] too,** or with Arb where MPFR doesn't have the function. Both compute with as many digits as you ask for, so they give you the right answer to measure everything else against. They're only for generating fixtures. Neither is a reference implementation, so don't port code from them.
 
@@ -68,7 +71,7 @@ With only one set, you can't tell these apart. If stdlib differs from SciPy, tha
 
 1.  **Start with what the package already follows.** Look for a notice or a reference in its files, then in the packages it calls.
 2.  **Then look at its closest relatives.** If they all port one library, that's usually the one.
-3.  **Otherwise, look for an implementation that is widely used, maintained, and released,** with a license stdlib can use. A change that's only on a development branch waits for its release.
+3.  **Otherwise, look for an implementation that is widely used, maintained, and released,** with a license stdlib can use. A change that's only on a development branch of a reference library needs to wait for its release before inclusion in stdlib.
 4.  **Follow it as a whole:** the method, the branches, and the cutoffs. Mixing pieces of several implementations makes one that nobody else has tested.
 5.  **If you have to depart from it, say so in a comment,** and say why.
 
