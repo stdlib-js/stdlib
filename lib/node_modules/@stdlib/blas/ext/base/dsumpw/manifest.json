@@ -174,9 +174,7 @@
       "include": [
         "./include"
       ],
-      "libraries": [
-        "-lhwy"
-      ],
+      "libraries": [],
       "libpath": [],
       "dependencies": [
         "@stdlib/strided/base/stride2offset",
