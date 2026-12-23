@@ -40,12 +40,10 @@
     --------
     > var x = {{alias:@stdlib/ndarray/array}}( [ [ 1, 2 ], [ 3, 4 ] ] );
     > var it = {{alias}}( x );
-    > var v = it.next().value;
-    > {{alias:@stdlib/ndarray/to-array}}( v )
-    [ 1, 2 ]
-    > v = it.next().value;
-    > {{alias:@stdlib/ndarray/to-array}}( v )
-    [ 3, 4 ]
+    > var v = it.next().value
+    <ndarray>[ 1, 2 ]
+    > v = it.next().value
+    <ndarray>[ 3, 4 ]
 
     See Also
     --------
