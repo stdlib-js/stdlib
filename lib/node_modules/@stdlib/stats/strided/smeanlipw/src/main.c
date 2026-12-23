@@ -20,6 +20,7 @@
 #include "stdlib/blas/ext/base/sapxsumpw.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the arithmetic mean of a single-precision floating-point strided array using a one-pass trial mean algorithm with pairwise summation.
@@ -55,7 +56,7 @@ float API_SUFFIX(stdlib_strided_smeanlipw_ndarray)( const CBLAS_INT N, const flo
 	CBLAS_INT ix;
 
 	if ( N <= 0 ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return X[ offsetX ];
