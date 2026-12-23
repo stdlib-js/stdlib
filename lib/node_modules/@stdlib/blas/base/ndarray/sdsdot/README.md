@@ -33,7 +33,7 @@ The [dot product][dot-product] (or scalar product) is defined as
 ```
 
 <!-- <div class="equation" align="center" data-raw-text="\mathbf{x}\cdot\mathbf{y} = \sum_{i=0}^{N-1} x_i y_i = x_0 y_0 + x_1 y_1 + \ldots + x_{N-1} y_{N-1}" data-equation="eq:dot_product">
-    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@6cf4829ce9c06ba9fa207a2ea3b395266f86a259/lib/node_modules/@stdlib/blas/base/ndarray/sdsdot/docs/img/equation_dot_product.svg" alt="Dot product definition.">
+    <img src="https://cdn.jsdelivr.net/gh/stdlib-js/stdlib@e8b51809cf30d7aac3736c9932751ca8c452d761/lib/node_modules/@stdlib/blas/base/ndarray/sdsdot/docs/img/equation_dot_product.svg" alt="Dot product definition.">
     <br>
 </div> -->
 
