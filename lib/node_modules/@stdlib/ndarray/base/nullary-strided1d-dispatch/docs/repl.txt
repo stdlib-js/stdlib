@@ -91,7 +91,7 @@
     > var ox = 0;
     > var ord = 'row-major';
     > var x = new {{alias:@stdlib/ndarray/ctor}}( dt, buf, sh, sx, ox, ord );
-    > var o = {{alias:@stdlib/ndarray/from-scalar}}( 1.0 );
+    > var o = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
     > var out = f.assign( x, o )
     <ndarray>
     > var bool = ( out === x )
