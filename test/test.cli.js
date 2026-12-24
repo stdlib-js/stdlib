@@ -184,3 +184,36 @@ tape( 'the command-line interface prints the help text for individual commands t
 		t.end();
 	}
 });
+
+tape( 'the command-line interface returns an error and exits with a non-zero exit code when invoked with an unrecognized command', opts, function test( t ) {
+	var cmd = [
+		process.execPath,
+		fpath,
+		'beepboopinvalidcmd'
+	];
+
+	exec( cmd.join( ' ' ), done );
+
+	function done( error ) {
+		t.ok( error, 'returns an error' );
+		t.strictEqual( error.code, 1, 'returns expected exit code' );
+		t.end();
+	}
+});
+
+tape( 'the command-line interface propagates a subcommand non-zero exit code', opts, function test( t ) {
+	var cmd = [
+		process.execPath,
+		fpath,
+		'day-of-quarter',
+		'invalid'
+	];
+
+	exec( cmd.join( ' ' ), done );
+
+	function done( error ) {
+		t.ok( error, 'returns an error' );
+		t.strictEqual( error.code, 1, 'returns expected exit code' );
+		t.end();
+	}
+});
