@@ -44,26 +44,16 @@ Fills a one-dimensional single-precision complex floating-point ndarray with log
 
 ```javascript
 var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-var Complex64 = require( '@stdlib/complex/float32/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+var BooleanTensor0D = require( '@stdlib/ndarray/tensor0d/bool' );
 
 var x = new Complex64Vector( [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ] );
 
-var base = scalar2ndarray( 10.0, {
-    'dtype': 'float32'
-});
-
-var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-    'dtype': 'complex64'
-});
-
-var stp = scalar2ndarray( new Complex64( 3.0, 0.0 ), {
-    'dtype': 'complex64'
-});
-
-var endpoint = scalar2ndarray( true, {
-    'dtype': 'bool'
-});
+var base = new Float32Tensor0D( 10.0 );
+var strt = new Complex64Tensor0D( 0.0, 0.0 );
+var stp = new Complex64Tensor0D( 3.0, 0.0 );
+var endpoint = new BooleanTensor0D( true );
 
 var out = clogspace( [ x, base, strt, stp, endpoint ] );
 // returns <ndarray>[ <Complex64>[ 1.0, 0.0 ], <Complex64>[ 10.0, 0.0 ], <Complex64>[ 100.0, 0.0 ], <Complex64>[ 1000.0, 0.0 ] ]
@@ -101,26 +91,16 @@ The function has the following parameters:
 
     ```javascript
     var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-    var Complex64 = require( '@stdlib/complex/float32/ctor' );
-    var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+    var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+    var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+    var BooleanTensor0D = require( '@stdlib/ndarray/tensor0d/bool' );
 
     var x = new Complex64Vector( [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ] );
 
-    var base = scalar2ndarray( 10.0, {
-        'dtype': 'float32'
-    });
-
-    var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-        'dtype': 'complex64'
-    });
-
-    var stp = scalar2ndarray( new Complex64( 1.0, 0.0 ), {
-        'dtype': 'complex64'
-    });
-
-    var endpoint = scalar2ndarray( true, {
-        'dtype': 'bool'
-    });
+    var base = new Float32Tensor0D( 10.0 );
+    var strt = new Complex64Tensor0D( 0.0, 0.0 );
+    var stp = new Complex64Tensor0D( 1.0, 0.0 );
+    var endpoint = new BooleanTensor0D( true );
 
     clogspace( [ x, base, strt, stp, endpoint ] );
 
@@ -148,8 +128,9 @@ The function has the following parameters:
 
 ```javascript
 var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-var Complex64 = require( '@stdlib/complex/float32/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+var BooleanTensor0D = require( '@stdlib/ndarray/tensor0d/bool' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
 var clogspace = require( '@stdlib/blas/ext/base/ndarray/clogspace' );
@@ -157,24 +138,16 @@ var clogspace = require( '@stdlib/blas/ext/base/ndarray/clogspace' );
 var x = new Complex64Vector( 10 );
 console.log( ndarray2array( x ) );
 
-var base = scalar2ndarray( 10.0, {
-    'dtype': 'float32'
-});
+var base = new Float32Tensor0D( 10.0 );
 console.log( 'Base: %d', ndarraylike2scalar( base ) );
 
-var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-    'dtype': 'complex64'
-});
+var strt = new Complex64Tensor0D( 0.0, 0.0 );
 console.log( 'Start: %s', ndarraylike2scalar( strt ) );
 
-var stp = scalar2ndarray( new Complex64( 9.0, 1.0 ), {
-    'dtype': 'complex64'
-});
+var stp = new Complex64Tensor0D( 9.0, 1.0 );
 console.log( 'Stop: %s', ndarraylike2scalar( stp ) );
 
-var endpoint = scalar2ndarray( true, {
-    'dtype': 'bool'
-});
+var endpoint = new BooleanTensor0D( true );
 console.log( 'Endpoint: %s', ndarraylike2scalar( endpoint ) );
 
 clogspace( [ x, base, strt, stp, endpoint ] );
