@@ -55,7 +55,7 @@ double API_SUFFIX(stdlib_strided_dmaxabs_ndarray)( const CBLAS_INT N, const doub
 		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
-		return stdlib_base_abs( X[ 0 ] );
+		return stdlib_base_abs( X[ offsetX ] );
 	}
 	ix = offsetX;
 	max = stdlib_base_abs( X[ ix ] );
