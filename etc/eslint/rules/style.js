@@ -892,6 +892,10 @@ rules[ 'multiline-ternary' ] = 'off';
 /**
 * Require all uppercase-started functions (and properties) be called with the `new` operator.
 *
+* ## Notes
+*
+* -   We explicitly allow invoking built-in constructors as functions, even when a built-in is shadowed by a local variable (e.g., `var Symbol = require( '@stdlib/symbol/ctor' )`).
+*
 * @name new-cap
 * @memberof rules
 * @type {Array}
@@ -900,6 +904,19 @@ rules[ 'multiline-ternary' ] = 'off';
 rules[ 'new-cap' ] = [ 'error', {
 	'newIsCap': false,
 	'capIsNew': true,
+	'capIsNewExceptions': [
+		'Array',
+		'BigInt',
+		'Boolean',
+		'Date',
+		'Error',
+		'Function',
+		'Number',
+		'Object',
+		'RegExp',
+		'String',
+		'Symbol'
+	],
 	'properties': true
 }];
 
