@@ -38,6 +38,7 @@
 #include "stdlib/constants/float32/exponent_bias.h"
 #include "stdlib/constants/float32/exponent_mask.h"
 #include "stdlib/constants/float32/significand_mask.h"
+#include "stdlib/constants/float32/nan.h"
 #include "stdlib/number/float32/base/from_word.h"
 #include "stdlib/math/base/special/kernel_log1pf.h"
 #include <stdint.h>
@@ -93,7 +94,7 @@ float stdlib_base_log10f( const float x ) {
 	float y;
 
 	if ( stdlib_base_is_nanf( x ) || x < 0.0f ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	xc = x;
 	stdlib_base_float32_to_word( xc, &hx );
