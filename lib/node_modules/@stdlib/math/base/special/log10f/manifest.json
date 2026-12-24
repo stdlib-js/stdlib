@@ -45,7 +45,8 @@
         "@stdlib/constants/float32/exponent-mask",
         "@stdlib/constants/float32/significand-mask",
         "@stdlib/math/base/special/kernel-log1pf",
-        "@stdlib/math/base/assert/is-nanf"
+        "@stdlib/math/base/assert/is-nanf",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -67,7 +68,8 @@
         "@stdlib/constants/float32/exponent-mask",
         "@stdlib/constants/float32/significand-mask",
         "@stdlib/math/base/special/kernel-log1pf",
-        "@stdlib/math/base/assert/is-nanf"
+        "@stdlib/math/base/assert/is-nanf",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -89,7 +91,8 @@
         "@stdlib/constants/float32/exponent-mask",
         "@stdlib/constants/float32/significand-mask",
         "@stdlib/math/base/special/kernel-log1pf",
-        "@stdlib/math/base/assert/is-nanf"
+        "@stdlib/math/base/assert/is-nanf",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]

@@ -17,10 +17,11 @@
 */
 
 #include "stdlib/math/base/special/log10f.h"
+#include "stdlib/constants/float32/nan.h"
 #include <stdio.h>
 
 int main( void ) {
-	const float x[] = { 0.01f, 0.1f, 1.0f, 2.0f, 4.0f, 8.0f, 10.0f, 100.0f, 1000.0f, 0.0f / 0.0f };
+	const float x[] = { 0.01f, 0.1f, 1.0f, 2.0f, 4.0f, 8.0f, 10.0f, 100.0f, 1000.0f, STDLIB_CONSTANT_FLOAT32_NAN };
 
 	float v;
 	int i;
