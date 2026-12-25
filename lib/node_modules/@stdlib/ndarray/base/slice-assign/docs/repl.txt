@@ -31,7 +31,7 @@
     --------
     > var y = {{alias:@stdlib/ndarray/zeros}}( [ 2, 2 ] )
     <ndarray>
-    > var x = {{alias:@stdlib/ndarray/from-scalar}}( 3.0 )
+    > var x = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 3.0 )
     <ndarray>
     > var s = new {{alias:@stdlib/slice/multi}}( null, 1 )
     <MultiSlice>
