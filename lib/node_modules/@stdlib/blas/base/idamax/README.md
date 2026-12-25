@@ -76,7 +76,7 @@ var idx = idamax( 3, x1, 2 );
 // returns 2
 ```
 
-#### idamax.ndarray( N, x, strideX, offset )
+#### idamax.ndarray( N, x, strideX, offsetX )
 
 Finds the index of the first element having the maximum absolute value using alternative indexing semantics.
 

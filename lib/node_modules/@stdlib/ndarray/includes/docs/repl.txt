@@ -39,11 +39,7 @@
     > y.get()
     true
     > y = {{alias}}( x, 3.0, { 'keepdims': true } )
-    <ndarray>
-    > {{alias:@stdlib/ndarray/to-array}}( y )
-    [ [ true ] ]
-    > y.get( 0, 0 )
-    true
+    <ndarray>[ [ true ] ]
 
 
 {{alias}}.assign( x, searchElement, y[, options] )
@@ -82,10 +78,8 @@
     > var x = {{alias:@stdlib/ndarray/array}}( [ [ 1.0, 2.0 ], [ 3.0, 4.0 ] ] );
     > var y = {{alias:@stdlib/ndarray/from-scalar}}( false );
     > var out = {{alias}}.assign( x, 3.0, y )
-    <ndarray>
+    <ndarray>[ true ]
     > var bool = ( out === y )
-    true
-    > y.get()
     true
 
     See Also

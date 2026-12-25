@@ -46,7 +46,6 @@ Returns a **read-only** shifted view of an input [`ndarray`][@stdlib/ndarray/cto
 
 ```javascript
 var ndarray = require( '@stdlib/ndarray/ctor' );
-var ndarray2array = require( '@stdlib/ndarray/to-array' );
 
 var buffer = [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ];
 var shape = [ 3, 2 ];
@@ -54,22 +53,16 @@ var strides = [ 2, 1 ];
 var offset = 0;
 
 var x = ndarray( 'generic', buffer, shape, strides, offset, 'row-major' );
-// returns <ndarray>
+// returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var sh = x.shape;
 // returns [ 3, 2 ]
 
-var arr = ndarray2array( x );
-// returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
-
 var y = sliceDimensionFrom( x, 0, 1 );
-// returns <ndarray>
+// returns <ndarray>[ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 sh = y.shape;
 // returns [ 2, 2 ]
-
-arr = ndarray2array( y );
-// returns [ [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 ```
 
 The function accepts the following arguments:
@@ -87,7 +80,6 @@ By default, the function throws an error when provided a starting index which ex
 
 ```javascript
 var ndarray = require( '@stdlib/ndarray/ctor' );
-var ndarray2array = require( '@stdlib/ndarray/to-array' );
 
 var buffer = [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ];
 var shape = [ 3, 2 ];
@@ -95,13 +87,10 @@ var strides = [ 2, 1 ];
 var offset = 0;
 
 var x = ndarray( 'generic', buffer, shape, strides, offset, 'row-major' );
-// returns <ndarray>
+// returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var sh = x.shape;
 // returns [ 3, 2 ]
-
-var arr = ndarray2array( x );
-// returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var y = sliceDimensionFrom( x, 1, 20, {
     'strict': false
@@ -110,9 +99,6 @@ var y = sliceDimensionFrom( x, 1, 20, {
 
 sh = y.shape;
 // returns [ 3, 0 ]
-
-arr = ndarray2array( y );
-// returns []
 ```
 
 </section>
@@ -137,7 +123,6 @@ arr = ndarray2array( y );
 
 ```javascript
 var array = require( '@stdlib/ndarray/array' );
-var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var zeroTo = require( '@stdlib/array/base/zero-to' );
 var sliceDimensionFrom = require( '@stdlib/ndarray/slice-dimension-from' );
 
@@ -151,24 +136,15 @@ var x = array( buf, {
 
 // Get the last two rows of each matrix:
 var y1 = sliceDimensionFrom( x, 1, 1 );
-// returns <ndarray>
-
-var a1 = ndarray2array( y1 );
-// returns [ [ [ 3, 4, 5 ], [ 6, 7, 8 ] ], [ [ 12, 13, 14 ], [ 15, 16, 17 ] ], [ [ 21, 22, 23 ], [ 24, 25, 26 ] ] ]
+// returns <ndarray>[ [ [ 3, 4, 5 ], [ 6, 7, 8 ] ], [ [ 12, 13, 14 ], [ 15, 16, 17 ] ], [ [ 21, 22, 23 ], [ 24, 25, 26 ] ] ]
 
 // Get the last columns of each matrix:
 var y2 = sliceDimensionFrom( x, 2, 1 );
-// returns <ndarray>
-
-var a2 = ndarray2array( y2 );
-// returns [ [ [ 1, 2 ], [ 4, 5 ], [ 7, 8 ] ], [ [ 10, 11 ], [ 13, 14 ], [ 16, 17 ] ], [ [ 19, 20 ], [ 22, 23 ], [ 25, 26 ] ] ]
+// returns <ndarray>[ [ [ 1, 2 ], [ 4, 5 ], [ 7, 8 ] ], [ [ 10, 11 ], [ 13, 14 ], [ 16, 17 ] ], [ [ 19, 20 ], [ 22, 23 ], [ 25, 26 ] ] ]
 
 // Get the last two matrices:
 var y3 = sliceDimensionFrom( x, 0, 1 );
-// returns <ndarray>
-
-var a3 = ndarray2array( y3 );
-// returns [ [ [ 9, 10, 11 ], [ 12, 13, 14 ], [ 15, 16, 17 ] ], [ [ 18, 19, 20 ], [ 21, 22, 23 ], [ 24, 25, 26 ] ] ]
+// returns <ndarray>[ [ [ 9, 10, 11 ], [ 12, 13, 14 ], [ 15, 16, 17 ] ], [ [ 18, 19, 20 ], [ 21, 22, 23 ], [ 24, 25, 26 ] ] ]
 ```
 
 </section>

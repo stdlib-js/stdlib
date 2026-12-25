@@ -40,10 +40,11 @@
     --------
     > var x = new {{alias:@stdlib/ndarray/vector/float64}}( [ 1.0, -2.0, 2.0 ] );
     > var y = new {{alias:@stdlib/ndarray/vector/float64}}( [ 2.0, -2.0, 1.0 ] );
-    > var opts = { 'dtype': 'float64' };
-    > var correction = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
-    > var meanx = {{alias:@stdlib/ndarray/from-scalar}}( 1.0/3.0, opts );
-    > var meany = {{alias:@stdlib/ndarray/from-scalar}}( 1.0/3.0, opts );
+    > var correction = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
+
+    // Specify the known means:
+    > var meanx = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0/3.0 );
+    > var meany = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0/3.0 );
     > {{alias}}( [ x, y, correction, meanx, meany ] )
     ~3.8333
 
