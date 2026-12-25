@@ -134,11 +134,16 @@ ifeq ($(FAIL_FAST), true)
 		$(ESLINT) $(ESLINT_TS_FLAGS) $$file || exit 1; \
 	done
 else
-	$(QUIET) for file in $(FILES); do \
+	$(QUIET) status=0; \
+	for file in $(FILES); do \
 		echo ''; \
 		echo "Linting file: $$file"; \
-		$(ESLINT) $(ESLINT_TS_FLAGS) $$file || echo 'Linting failed.'; \
-	done
+		if ! $(ESLINT) $(ESLINT_TS_FLAGS) $$file; then \
+			echo 'Linting failed.'; \
+			status=1; \
+		fi; \
+	done; \
+	exit $$status;
 endif
 
 .PHONY: eslint-ts-files
