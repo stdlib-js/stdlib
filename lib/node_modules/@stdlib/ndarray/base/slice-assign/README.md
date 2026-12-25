@@ -127,7 +127,7 @@ The function accepts the following arguments:
 
 ```javascript
 var E = require( '@stdlib/slice/multi' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ndzeros = require( '@stdlib/ndarray/zeros' );
 var slice = require( '@stdlib/ndarray/base/slice' );
@@ -141,33 +141,33 @@ var y = ndzeros( [ 3, 3, 3 ] );
 
 // Update each matrix...
 var s1 = E( 0, _, _ );
-sliceAssign( scalar2ndarray( 100 ), y, s1, false );
+sliceAssign( new Float64Tensor0D( 100 ), y, s1, false );
 
 var a1 = ndarray2array( slice( y, s1, false ) );
 // returns [ [ 100, 100, 100 ], [ 100, 100, 100 ], [ 100, 100, 100 ] ]
 
 var s2 = E( 1, _, _ );
-sliceAssign( scalar2ndarray( 200 ), y, s2, false );
+sliceAssign( new Float64Tensor0D( 200 ), y, s2, false );
 
 var a2 = ndarray2array( slice( y, s2, false ) );
 // returns [ [ 200, 200, 200 ], [ 200, 200, 200 ], [ 200, 200, 200 ] ]
 
 var s3 = E( 2, _, _ );
-sliceAssign( scalar2ndarray( 300 ), y, s3, false );
+sliceAssign( new Float64Tensor0D( 300 ), y, s3, false );
 
 var a3 = ndarray2array( slice( y, s3, false ) );
 // returns [ [ 300, 300, 300 ], [ 300, 300, 300 ], [ 300, 300, 300 ] ]
 
 // Update the second rows in each matrix:
 var s4 = E( _, 1, _ );
-sliceAssign( scalar2ndarray( 400 ), y, s4, false );
+sliceAssign( new Float64Tensor0D( 400 ), y, s4, false );
 
 var a4 = ndarray2array( slice( y, s4, false ) );
 // returns [ [ 400, 400, 400 ], [ 400, 400, 400 ], [ 400, 400, 400 ] ]
 
 // Update the second columns in each matrix:
 var s5 = E( _, _, 1 );
-sliceAssign( scalar2ndarray( 500 ), y, s5, false );
+sliceAssign( new Float64Tensor0D( 500 ), y, s5, false );
 
 var a5 = ndarray2array( slice( y, s5, false ) );
 // returns [ [ 500, 500, 500 ], [ 500, 500, 500 ], [ 500, 500, 500 ] ]
