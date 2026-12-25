@@ -40,22 +40,14 @@ import { Complex64 } from '@stdlib/types/complex';
 *
 * @example
 * var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
-* var Complex64 = require( '@stdlib/complex/float32/ctor' );
+* var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 *
 * var x = new Complex64Vector( [ 1.0, 2.0, -2.0, 3.0, 4.0, -6.0, 5.0, 7.0 ] );
 *
-* var alpha = scalar2ndarray( new Complex64( 5.0, 5.0 ), {
-*     'dtype': 'complex64'
-* });
-*
-* var start = scalar2ndarray( 0, {
-*     'dtype': 'generic'
-* });
-*
-* var end = scalar2ndarray( 2, {
-*     'dtype': 'generic'
-* });
+* var alpha = new Complex64Tensor0D( 5.0, 5.0 );
+* var start = new GenericTensor0D( 0 );
+* var end = new GenericTensor0D( 2 );
 *
 * var out = cfill( [ x, alpha, start, end ] );
 * // returns <ndarray>[ <Complex64>[ 5.0, 5.0 ], <Complex64>[ 5.0, 5.0 ], <Complex64>[ 4.0, -6.0 ], <Complex64>[ 5.0, 7.0 ] ]

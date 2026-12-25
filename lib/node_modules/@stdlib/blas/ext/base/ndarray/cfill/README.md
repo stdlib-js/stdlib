@@ -42,22 +42,14 @@ Fills a one-dimensional single-precision complex floating-point ndarray with a s
 
 ```javascript
 var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
-var Complex64 = require( '@stdlib/complex/float32/ctor' );
+var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var x = new Complex64Vector( [ 1.0, 2.0, -2.0, 3.0, 4.0, -6.0, 5.0, 7.0 ] );
 
-var alpha = scalar2ndarray( new Complex64( 5.0, 5.0 ), {
-    'dtype': 'complex64'
-});
-
-var start = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
-
-var end = scalar2ndarray( 2, {
-    'dtype': 'generic'
-});
+var alpha = new Complex64Tensor0D( 5.0, 5.0 );
+var start = new GenericTensor0D( 0 );
+var end = new GenericTensor0D( 2 );
 
 cfill( [ x, alpha, start, end ] );
 // x => <ndarray>[ <Complex64>[ 5.0, 5.0 ], <Complex64>[ 5.0, 5.0 ], <Complex64>[ 4.0, -6.0 ], <Complex64>[ 5.0, 7.0 ] ]
@@ -96,10 +88,10 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/array/discrete-uniform' );
 var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
-var Complex64 = require( '@stdlib/complex/float32/ctor' );
 var cfill = require( '@stdlib/blas/ext/base/ndarray/cfill' );
 
 var opts = {
@@ -109,19 +101,13 @@ var opts = {
 var x = new Complex64Vector( discreteUniform( 20, -100, 100, opts ) );
 console.log( ndarray2array( x ) );
 
-var alpha = scalar2ndarray( new Complex64( 5.0, 5.0 ), {
-    'dtype': 'complex64'
-});
+var alpha = new Complex64Tensor0D( 5.0, 5.0 );
 console.log( 'Alpha:', ndarraylike2scalar( alpha ) );
 
-var start = scalar2ndarray( 5, {
-    'dtype': 'generic'
-});
+var start = new GenericTensor0D( 5 );
 console.log( 'Start Index:', ndarraylike2scalar( start ) );
 
-var end = scalar2ndarray( 15, {
-    'dtype': 'generic'
-});
+var end = new GenericTensor0D( 15 );
 console.log( 'End Index:', ndarraylike2scalar( end ) );
 
 cfill( [ x, alpha, start, end ] );
