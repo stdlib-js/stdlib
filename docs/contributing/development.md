@@ -42,6 +42,8 @@ Developing and running stdlib **requires** the following prerequisites:
 
 -   [curl][curl], [wget][wget], or [fetch][fetch] (FreeBSD): utilities for downloading remote resources
 
+-   [unzip][unzip]: utility for extracting ZIP archives
+
 -   [Node.js][node-js]: JavaScript runtime (version `>= 0.10`; although the latest stable version is **strongly** recommended)
 
 -   [npm][npm]: package manager
@@ -50,6 +52,14 @@ Developing and running stdlib **requires** the following prerequisites:
     -   if Node `< 1.0.0`, version `> 2.7.0` and `< 4.0.0`
     -   if Node `< 10.x.x`, version `> 2.7.0` and `< 6.0.0`
     -   if Node `< 14.17.0`, version `> 2.7.0` and `< 9.0.0`
+
+On Linux, `make install` also needs some system libraries in order to run [Electron][electron]. If they're missing, installation fails with `error while loading shared libraries`. On Ubuntu 24.04, for example, you can install them, along with `unzip`, using
+
+<!-- run-disable -->
+
+```bash
+$ sudo apt-get install unzip libnss3 libasound2t64
+```
 
 While not required to run stdlib, the following dependencies **may** be required for testing, benchmarking, and general development:
 
@@ -362,6 +372,8 @@ For contribution guidelines, see the [contributing guide][stdlib-contributing].
 [wget]: https://www.gnu.org/software/wget/
 
 [fetch]: https://www.freebsd.org/cgi/man.cgi?fetch%281%29
+
+[unzip]: https://infozip.sourceforge.net/UnZip.html
 
 [node-js]: https://nodejs.org/en/
 
