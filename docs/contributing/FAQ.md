@@ -66,6 +66,8 @@ There are primarily two options for setting up your development environment to c
 
 Note: The dev container supports both x86-64 and ARM64 architectures (including Apple Silicon).
 
+If you are using Windows, see [developing on Windows][developing-on-windows] first.
+
 <a name="install-cppcheck"></a>
 
 ## How can I install cppcheck?
@@ -400,6 +402,8 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 [good-first-issues]: https://github.com/stdlib-js/stdlib/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Good%20First%20Issue%22
 
 [manual-setup]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#step-0-github
+
+[developing-on-windows]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/developing_on_windows.md
 
 [devcontainer-setup]: https://github.com/stdlib-js/stdlib/blob/87cbd67623892f90ddeea94e1d4e01eeada417b5/docs/devcontainer_setup.md
 
