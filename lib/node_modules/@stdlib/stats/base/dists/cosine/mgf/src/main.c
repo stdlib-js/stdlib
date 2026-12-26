@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/sinh.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/constants/float64/pi_squared.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the moment-generating function (MGF) for a raised cosine distribution with location parameter `mu` and scale parameter `s` at a value `t`.
@@ -41,7 +42,7 @@ double stdlib_base_dists_cosine_mgf( const double t, const double mu, const doub
 		stdlib_base_is_nan( s ) ||
 		s <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	const double st = s*t;
 	double out = STDLIB_CONSTANT_FLOAT64_PI_SQUARED * stdlib_base_sinh( st );

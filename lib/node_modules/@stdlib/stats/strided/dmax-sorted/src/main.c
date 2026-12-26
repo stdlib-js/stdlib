@@ -52,7 +52,7 @@ double API_SUFFIX(stdlib_strided_dmax_sorted_ndarray)( const CBLAS_INT N, const 
 		return 0.0 / 0.0; // NaN
 	}
 	if ( N == 1 || strideX == 0 ) {
-		return X[ 0 ];
+		return X[ offsetX ];
 	}
 	v1 = X[ offsetX ];
 	v2 = X[ ( (N-1)*strideX ) + offsetX ];

@@ -50,7 +50,7 @@ type Observation = {
 	union: number;
 
 	/**
-	* Log-transformed wage (in dollars per hour).
+	* Wage (in dollars per hour).
 	*/
 	wage: number;
 

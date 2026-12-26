@@ -22,6 +22,7 @@
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/constants/float64/ln_two.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -61,7 +62,7 @@ static double weights( double x, const int32_t n ) {
 double stdlib_base_dists_signrank_pdf( const double x, const int32_t n ) {
 	double mlim;
 	if ( stdlib_base_is_nan( x ) || n <= 0 ) {
-		return 0.0/0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( !stdlib_base_is_integer( x ) ) {
 		return 0.0;

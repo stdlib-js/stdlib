@@ -16,7 +16,7 @@ This pull request has the following related issues:
 
 -   #{{TODO: add related issue number}}
 
-## Reference Packages
+## References
 
 > Did the content of this pull request follow one or more existing packages? Answering is optional.
 
@@ -31,6 +31,14 @@ This pull request followed these packages:
 > What differed, or what did you have to work out yourself?
 
 -   {{TODO: add what you worked out without a reference}}
+
+> Did this pull request follow an implementation or method outside stdlib (e.g., a library, a paper, or a textbook formula)?
+
+-   {{TODO: add the source, with a version or commit for a library, or none}}
+
+> If this pull request changes what a function returns, what did you check the new results against?
+
+-   {{TODO: add what you compared against (e.g., another library, or a high-precision reference such as MPFR); for a floating-point result, the error in ULP (see the [guide to reporting accuracy bugs][accuracy-guide]); for a changed test tolerance, where the new bound comes from; or none}}
 
 ## Questions
 
@@ -75,3 +83,5 @@ If you answered "yes" above, how did you use AI assistance?
 @stdlib-js/reviewers
 
 [contributing]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
+
+[accuracy-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md

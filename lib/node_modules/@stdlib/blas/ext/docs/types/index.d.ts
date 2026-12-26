@@ -414,10 +414,7 @@ interface Namespace {
 	* var x = array( [ -1.0, 2.0, -3.0 ] );
 	*
 	* var y = ns.findLastIndex( x, clbk );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*
 	* @example
 	* var array = require( '@stdlib/ndarray/array' );
@@ -431,10 +428,7 @@ interface Namespace {
 	* var y = zeros( [] );
 	*
 	* var out = ns.findLastIndex.assign( x, y, clbk );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 1
+	* // returns <ndarray>[ 1 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
