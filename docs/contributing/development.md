@@ -28,6 +28,8 @@ We are super excited that you have decided to develop stdlib, and we welcome you
 
 Before we begin, developing stdlib requires some setup and configuration. What follows is an overview of environment requirements and a sequence of steps for getting up and running with stdlib. We use [Git][git] for version control, and for most tasks, we use [GNU make][make] (the original task runner) to help us get things done quickly and effectively. For the most part, the project is able to internally manage dependencies for testing, benchmarking, and linting, so, once you follow the steps below, you should be ready to start developing!
 
+If you are using Windows, start with [developing on Windows][stdlib-developing-on-windows], and then come back here.
+
 So, without further ado, let's get you started!
 
 ## Prerequisites
@@ -348,6 +350,8 @@ For contribution guidelines, see the [contributing guide][stdlib-contributing].
 <section class="links">
 
 [stdlib-contributing]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
+
+[stdlib-developing-on-windows]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/developing_on_windows.md
 
 [github-fork]: https://help.github.com/articles/fork-a-repo/
 
