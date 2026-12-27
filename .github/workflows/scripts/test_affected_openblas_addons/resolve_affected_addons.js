@@ -49,7 +49,8 @@ var COND = {
 	'task': 'build',
 	'wasm': false,
 	'os': 'linux',
-	'blas': 'openblas'
+	'blas': 'openblas',
+	'simd': false
 };
 
 
@@ -62,7 +63,7 @@ var COND = {
 * @param {string} p - file path
 * @returns {boolean} boolean indicating whether path is a regular file
 */
-function isFile( p ) {
+function isFile( p ) { // TODO: consider replacing with `@stdlib/assert/is-file`
 	try {
 		return fs.statSync( p ).isFile();
 	} catch ( err ) { // eslint-disable-line no-unused-vars
@@ -77,7 +78,7 @@ function isFile( p ) {
 * @param {string} p - directory path
 * @returns {boolean} boolean indicating whether path is a directory
 */
-function isDir( p ) {
+function isDir( p ) { // TODO: consider replacing with `@stdlib/assert/is-directory`
 	try {
 		return fs.statSync( p ).isDirectory();
 	} catch ( err ) { // eslint-disable-line no-unused-vars
