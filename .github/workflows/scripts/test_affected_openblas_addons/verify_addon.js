@@ -43,7 +43,7 @@ var RE_OPENBLAS_NEEDED = /\(NEEDED\)\s+Shared library:\s+\[libopenblas[^\]]*\.so
 * @param {string} p - file path
 * @returns {boolean} boolean indicating whether path is a regular file
 */
-function isFile( p ) {
+function isFile( p ) { // TODO: consider replacing with `@stdlib/assert/is-file`
 	try {
 		return statSync( p ).isFile();
 	} catch ( err ) { // eslint-disable-line no-unused-vars
