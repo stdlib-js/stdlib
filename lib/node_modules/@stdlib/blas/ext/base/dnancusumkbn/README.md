@@ -275,11 +275,12 @@ void stdlib_strided_dnancusumkbn_ndarray( const CBLAS_INT N, const double sum, c
 
 ```c
 #include "stdlib/blas/ext/base/dnancusumkbn.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdio.h>
 
 int main( void ) {
     // Create strided arrays:
-    const double x[] = { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 0.0/0.0, 0.0/0.0 };
+    const double x[] = { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, STDLIB_CONSTANT_FLOAT64_NAN, STDLIB_CONSTANT_FLOAT64_NAN };
     double y[] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 
     // Specify the number of elements:
