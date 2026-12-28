@@ -30,7 +30,7 @@ AI tools make it quick to write a change. Deciding whether it's worth making, re
 
 <!-- TODO: the following link depends on `using_ai_tools.md` being merged. Merge that guide first, or remove this paragraph. -->
 
-This document says what we expect. For how to use these tools well on stdlib, including prompts to start from, see [Using AI Tools to Contribute to stdlib][stdlib-ai-tools-guide].
+This document says what we expect. For how to use these tools well on stdlib, including what to ask them for, see [Using AI Tools to Contribute to stdlib][stdlib-ai-tools-guide].
 
 ## Key Principles
 
@@ -48,6 +48,7 @@ This document says what we expect. For how to use these tools well on stdlib, in
 -   Learning about and exploring the codebase.
 -   Explaining code or concepts.
 -   Asking for suggestions or improvements (always using manual validation).
+-   Benchmarking an implementation against alternatives (always running the benchmarks yourself).
 -   Setting up test fixtures.
 -   Proofreading documentation or code comments.
 -   Code review _after_ manual implementation.
@@ -56,7 +57,7 @@ This document says what we expect. For how to use these tools well on stdlib, in
 
 ### Do
 
--   **Look for work besides new packages.** AI tools are good at finding missing sources, fixes that a reference library has released, and private copies of existing packages.
+-   **Look for work besides new packages.** AI tools are good at finding missing sources, fixes that a reference library has released, and code that repeats what another package already does.
 -   **Find out whether it's already known.** Search open and closed issues and pull requests, and read the reviews, too.
 -   **Wait for feedback before opening a pull request.** The [contributing guidelines][contributing-code] ask for an issue first for a bug, and an approved RFC for a feature.
 -   **Give the tool stdlib's conventions.** Point it to the contributing guides, to similar packages, and to the reference the code follows.
@@ -80,7 +81,7 @@ This document was inspired by and borrows heavily from:
 
 -   [ASF Generative Tooling Guidance][asf-generative-tooling-guidance]
 -   [scikit-learn Automated Contributions Policy][scikit-learn-automated-contributions-policy]
--   [matplotlib Restrictions on Generative AI Usage][matplotlib-restrictions-on-generative-ai-usage]
+-   [matplotlib Use of Generative AI][matplotlib-use-of-generative-ai]
 -   Fedora Council's [AI-Assisted Contribution Policy][fedora-ai-contribution-policy]
 -   [OpenInfra Foundation Policy for AI Generated Content][openinfra-ai-policy]
 -   The Go team's [Go Contributions in the LLM Era][go-llm-era]
@@ -108,7 +109,7 @@ This document was inspired by and borrows heavily from:
 
 [scikit-learn-automated-contributions-policy]: https://scikit-learn.org/stable/developers/contributing.html#automated-contributions-policy
 
-[matplotlib-restrictions-on-generative-ai-usage]: https://matplotlib.org/devdocs/devel/contribute.html#restrictions-on-generative-ai-usage
+[matplotlib-use-of-generative-ai]: https://matplotlib.org/devdocs/devel/contribute.html#use-of-generative-ai
 
 [fedora-ai-contribution-policy]: https://docs.fedoraproject.org/en-US/council/policy/ai-contribution-policy/
 
