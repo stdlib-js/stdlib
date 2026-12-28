@@ -196,8 +196,9 @@ Computes the sum of double-precision floating-point strided array elements, igno
 
 ```c
 #include "stdlib/blas/base/shared.h"
+#include "stdlib/constants/float64/nan.h"
 
-const double x[] = { 1.0, 2.0, 0.0/0.0, 4.0 };
+const double x[] = { 1.0, 2.0, STDLIB_CONSTANT_FLOAT64_NAN, 4.0 };
 CBLAS_INT n = 0;
 
 double v = stdlib_strided_dnannsum( 4, x, 1, &n );
@@ -221,8 +222,9 @@ Computes the sum of double-precision floating-point strided array elements, igno
 
 ```c
 #include "stdlib/blas/base/shared.h"
+#include "stdlib/constants/float64/nan.h"
 
-const double x[] = { 1.0, 2.0, 0.0/0.0, 4.0 };
+const double x[] = { 1.0, 2.0, STDLIB_CONSTANT_FLOAT64_NAN, 4.0 };
 CBLAS_INT n = 0;
 
 double v = stdlib_strided_dnannsum_ndarray( 4, x, 1, 0, &n );
@@ -261,12 +263,13 @@ double stdlib_strided_dnannsum_ndarray( const CBLAS_INT N, const double *X, cons
 
 ```c
 #include "stdlib/blas/ext/base/dnannsum.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/blas/base/shared.h"
 #include <stdio.h>
 
 int main( void ) {
     // Create a strided array:
-    const double x[] = { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 0.0/0.0, 0.0/0.0 };
+    const double x[] = { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, STDLIB_CONSTANT_FLOAT64_NAN, STDLIB_CONSTANT_FLOAT64_NAN };
 
     // Specify the number of elements:
     const int N = 5;
