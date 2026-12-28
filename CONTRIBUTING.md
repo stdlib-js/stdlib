@@ -210,6 +210,8 @@ $ git config --global user.name "Jane Doe"
 $ git config --global user.email "jane.doe@example.com"
 ```
 
+We also recommend [signing your commits][stdlib-signing-commits], so that GitHub can mark them as verified. You only need to set this up once.
+
 Add changed files and commit.
 
 <!-- run-disable -->
@@ -443,6 +445,8 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 [stdlib-development]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
 
 [stdlib-branching]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/branching.md
+
+[stdlib-signing-commits]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#signing-commits
 
 [stdlib-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/packages.md
 

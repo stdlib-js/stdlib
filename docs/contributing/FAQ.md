@@ -38,6 +38,7 @@ limitations under the License.
 -   [How should I name my pull request?](#pr-naming)
 -   [How do I call the stdlib bot on my PR?](#stdlib-bot)
 -   [Why were many unrelated files automatically pushed to my PR when I committed my changes?](#auto-push)
+-   [My pull request says "Commits must have verified signatures." What should I do?](#verified-signatures)
 -   [Frequently used `make` commands](#freq-make-commands)
 -   [Other Links](#other-links)
 
@@ -313,6 +314,14 @@ $ git push origin feature-branch # git push also works
 
 Alternatively, you can call the **stdlib-bot** to merge changes from the `develop` branch into your PR. To do this, comment `/stdlib merge` on your PR.
 
+<a name="verified-signatures"></a>
+
+## My pull request says "Commits must have verified signatures." What should I do?
+
+This means that GitHub couldn't verify a signature on at least one of your commits, most often because the commit isn't signed. It isn't a comment on your code. To sign your commits from now on, follow the steps in the [Git cheatsheet][signing-commits], which also covers why a signed commit might not be verified.
+
+You can leave the commits you've already pushed as they are. Signing them would mean rewriting your branch's history, which we ask contributors [not to do][contributing-guide-pull-request] once a pull request is open. The message won't go away, but reviewers can still review your pull request.
+
 <a name="freq-make-commands"></a>
 
 ## Frequently used `make` commands
@@ -392,6 +401,10 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 [github-fork]: https://help.github.com/articles/fork-a-repo/
 
 [git-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#integration
+
+[signing-commits]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#signing-commits
+
+[contributing-guide-pull-request]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#step-9-pull-request
 
 [development-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
 
