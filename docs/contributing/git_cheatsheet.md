@@ -50,6 +50,81 @@ $ git config --global user.email
 
 This should display the name and email you configured. If there's a mistake, simply re-run the configuration commands with the correct details.
 
+## Signing Commits
+
+When you sign your commits, GitHub can mark them as "Verified," which gives reviewers confidence that they came from you. If you already have an SSH key, you can use it to sign.
+
+> You'll need Git 2.34 or later. To check, run `git --version`. If you'd rather sign with GPG, follow [GitHub's guide][github-commit-signing] instead.
+
+1.  **Find your public key.** List your SSH keys:
+
+    <!-- run-disable -->
+
+    ```bash
+    $ ls ~/.ssh
+    ```
+
+    Your public key is a file ending in `.pub`, such as `id_ecdsa.pub` or `id_ed25519.pub`. If you don't have one, [generate a key][github-generate-ssh-key] first.
+
+2.  **Tell Git to sign with it.** Replace `id_ecdsa.pub` with the name of your file:
+
+    <!-- run-disable -->
+
+    ```bash
+    $ git config --global gpg.format ssh
+    $ git config --global user.signingkey ~/.ssh/id_ecdsa.pub
+    $ git config --global commit.gpgsign true
+    ```
+
+    The last line signs every commit you make from now on, including those made with `make commit`.
+
+3.  **Add the key to GitHub as a signing key.** Display your public key and copy it:
+
+    <!-- run-disable -->
+
+    ```bash
+    $ cat ~/.ssh/id_ecdsa.pub
+    ```
+
+    Then, [add it to your GitHub account][github-add-ssh-key], choosing "signing" as the type of key. If you already use the key to push to GitHub, add it a second time, as GitHub treats authentication and signing keys separately.
+
+### Checking That It Worked
+
+After your next commit, run:
+
+<!-- run-disable -->
+
+```bash
+$ git cat-file commit HEAD
+```
+
+If the commit is signed, one of the lines starts with `gpgsig`, even though you used an SSH key. Once you've pushed the commit, you should also see "Verified" next to it in your pull request's list of commits.
+
+> `git log --show-signature` reports "No signature" for commits signed with SSH until you've also set up a [file of trusted keys][git-allowed-signers]. You don't need that file for GitHub to verify your commits.
+
+### If a Commit Isn't Verified
+
+If the commit has no label on GitHub, it probably isn't signed. Commits made before you set up signing stay unsigned.
+
+If the label says "Unverified," click it to see why. The usual reasons are:
+
+-   **GitHub doesn't have your signing key.** Check that you added the key as a signing key, and not only as an authentication key.
+
+-   **Your commit email isn't verified on GitHub.** It needs to be a [verified email address][github-verify-email] on your account. To see which email address your last commit used, run:
+
+    <!-- run-disable -->
+
+    ```bash
+    $ git log -1 --format=%ce
+    ```
+
+### Signing and Signing Off
+
+These sound alike, but they're separate, and doing one doesn't do the other:
+
+-   `git commit -S` **signs** a commit, which is what this section is about. With the configuration above, you don't need to type the `-S`.
+-   `git commit -s` **signs off** on a commit, by adding a `Signed-off-by` line to the commit message. This is the kind of sign-off mentioned in the [Developer's Certificate of Origin][stdlib-dco].
+
 ## Cloning
 
 To contribute to `stdlib`, you first need to [fork][github-fork] the repository on GitHub. This creates a copy of the repository under your GitHub account where you have write access.
@@ -494,6 +569,18 @@ To get started with your first contribution, check out the [Contributing Guide][
 [stdlib-contributing]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
 
 [stdlib-development]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
+
+[stdlib-dco]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#developers-certificate-of-origin-11
+
+[git-allowed-signers]: https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgsshallowedSignersFile
+
+[github-commit-signing]: https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification
+
+[github-generate-ssh-key]: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+
+[github-add-ssh-key]: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+
+[github-verify-email]: https://docs.github.com/en/account-and-profile/how-tos/email-preferences/verifying-your-email-address
 
 [stdlib-zulip]: https://stdlib.zulipchat.com
 

@@ -70,7 +70,7 @@ namespace stdlib_blas_base_daxpy {
 				hn::StoreU( hn::Add( y, ax ), d, Y+i );
 			}
 #endif
-			// Process the remaining elements or fallback to scalar execution:
+			// Process the remaining elements or fall back to scalar execution:
 			if ( i < N ) {
 				stdlib_blas_base_daxpy_scalar( N-i, alpha, X+i, 1, 0, Y+i, 1, 0 );
 			}
