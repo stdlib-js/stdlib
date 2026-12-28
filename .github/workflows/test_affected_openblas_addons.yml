@@ -264,19 +264,23 @@ jobs:
           readelf --version | head -n 1
         timeout-minutes: 2
 
-      # Resolve OpenBLAS version and build directory from `tools/make/common.mk`:
+      # Resolve OpenBLAS version and build directory from Make configuration:
       - name: 'Resolve OpenBLAS metadata'
         id: openblas-meta
         run: |
           set -euo pipefail
-          version="$(awk -F'[?=:[:space:]]+' '/^DEPS_OPENBLAS_VERSION[[:space:]]*\?=/ { print $2; exit }' tools/make/common.mk)"
+          version="$(MAKEFLAGS='' make -s --no-print-directory inspect.DEPS_OPENBLAS_VERSION | sed -n 's/^DEPS_OPENBLAS_VERSION=//p')"
           if [ -z "${version}" ]; then
-            echo 'ERROR: Unable to determine DEPS_OPENBLAS_VERSION from tools/make/common.mk.' >&2
+            echo 'ERROR: Unable to determine DEPS_OPENBLAS_VERSION via Make.' >&2
             exit 1
           fi
-          slug="${version//./_}"
+          build_dir="$(MAKEFLAGS='' make -s --no-print-directory inspect.DEPS_OPENBLAS_BUILD_OUT | sed -n 's/^DEPS_OPENBLAS_BUILD_OUT=//p')"
+          if [ -z "${build_dir}" ]; then
+            echo 'ERROR: Unable to determine DEPS_OPENBLAS_BUILD_OUT via Make.' >&2
+            exit 1
+          fi
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
-          echo "build_dir=${GITHUB_WORKSPACE}/deps/build/openblas_${slug}" >> "${GITHUB_OUTPUT}"
+          echo "build_dir=${build_dir}" >> "${GITHUB_OUTPUT}"
         timeout-minutes: 2
 
       # Restore OpenBLAS cache (exact-match key invalidated by version, checksum, recipe, common config, and install test changes):

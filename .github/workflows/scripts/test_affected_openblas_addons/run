@@ -27,7 +27,7 @@
 # Environment variables:
 #
 #   ADDONS_FILE       Path to a newline-delimited list of pre-resolved add-on package names.
-#   BLAS_DIR          Optional path to a built OpenBLAS directory (default: `${root}/deps/build/openblas_<version_slug>`).
+#   BLAS_DIR          Optional path to a built OpenBLAS directory (default: `make inspect.DEPS_OPENBLAS_BUILD_OUT`).
 #   CC                Optional C compiler override forwarded to Make.
 #   CLEAN_ADDONS      Set to `0` to keep `src/addon.node` after verification and testing (default: `1`).
 #   CXX               Optional C++ compiler override forwarded to Make.
@@ -225,26 +225,24 @@ resolve_affected_addons() {
 	NODE_PATH="${NODE_PATH:-${root_dir}/lib/node_modules}" node "${script_dir}/resolve_affected_addons.js" "${root_dir}" "${input_file}"
 }
 
-# Resolves the OpenBLAS build directory from `BLAS_DIR` or `tools/make/common.mk`.
+# Resolves the OpenBLAS build directory from `BLAS_DIR` or Make configuration.
 #
 # $1 - repository root directory
 resolve_blas_dir() {
+	local build_dir
 	local root_dir
-	local version
-	local slug
 
 	root_dir="$1"
 	if [ -n "${BLAS_DIR:-}" ]; then
 		printf '%s' "${BLAS_DIR}"
 		return 0
 	fi
-	version="$(awk -F'[?=:[:space:]]+' '/^DEPS_OPENBLAS_VERSION[[:space:]]*\?=/ { print $2; exit }' "${root_dir}/tools/make/common.mk")"
-	if [ -z "${version}" ]; then
-		echo 'ERROR: Unable to determine DEPS_OPENBLAS_VERSION from tools/make/common.mk.' >&2
+	build_dir="$(MAKEFLAGS='' make -s --no-print-directory -C "${root_dir}" inspect.DEPS_OPENBLAS_BUILD_OUT | sed -n 's/^DEPS_OPENBLAS_BUILD_OUT=//p')"
+	if [ -z "${build_dir}" ]; then
+		echo 'ERROR: Unable to determine DEPS_OPENBLAS_BUILD_OUT via Make.' >&2
 		return 1
 	fi
-	slug="${version//./_}"
-	printf '%s' "${root_dir}/deps/build/openblas_${slug}"
+	printf '%s' "${build_dir}"
 }
 
 # Cleans intermediate build output and any object files written outside `<pkg>/build/` by relative GYP source paths.
