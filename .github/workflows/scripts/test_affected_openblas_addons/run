@@ -16,9 +16,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Script to compile affected Linux OpenBLAS `@stdlib/blas/base/*` native
-# add-ons (including transitive `manifest.json` dependents), verify OpenBLAS
-# linkage and eager loading, and execute native unit tests with zero skips.
+# Script to compile affected Linux OpenBLAS `@stdlib/blas/base/*` native add-ons (including transitive `manifest.json` dependents), verify OpenBLAS linkage and eager loading, and execute native unit tests with zero skips.
 #
 # Usage:
 #
@@ -28,25 +26,25 @@
 #
 # Environment variables:
 #
-#   ADDONS_FILE    Path to a newline-delimited list of pre-resolved add-on package names.
-#   BLAS_DIR       Optional path to a built OpenBLAS directory (default: `${root}/deps/build/openblas_<version_slug>`).
-#   CC             Optional C compiler override forwarded to Make.
-#   CLEAN_ADDONS   Set to `0` to keep `src/addon.node` after verification and testing (default: `1`).
-#   CXX            Optional C++ compiler override forwarded to Make.
-#   DIRECTORIES    Space-separated paths used by `--resolve-ci` for `workflow_dispatch`.
-#   EVENT_NAME     GitHub Actions event name used by `--resolve-ci` (`pull_request`, `push`, `workflow_dispatch`).
-#   EXPECTED_COUNT Expected total resolved add-on count used to guard against cross-shard drift.
-#   FAST_FAIL      Set to `0` to continue verifying and testing remaining add-ons after a failure (default: `1`).
-#   FC             Optional Fortran compiler override forwarded to Make.
-#   JOBS           Parallel compile jobs passed to `node-gyp` via Make (default: `max`).
-#   NODE_PATH      Optional module search path forwarded to Make and Node.js.
-#   PR_BASE_SHA    Pull request base commit SHA used by `--resolve-ci`.
-#   PR_HEAD_SHA    Pull request head commit SHA used by `--resolve-ci`.
+#   ADDONS_FILE       Path to a newline-delimited list of pre-resolved add-on package names.
+#   BLAS_DIR          Optional path to a built OpenBLAS directory (default: `${root}/deps/build/openblas_<version_slug>`).
+#   CC                Optional C compiler override forwarded to Make.
+#   CLEAN_ADDONS      Set to `0` to keep `src/addon.node` after verification and testing (default: `1`).
+#   CXX               Optional C++ compiler override forwarded to Make.
+#   DIRECTORIES       Space-separated paths used by `--resolve-ci` for `workflow_dispatch`.
+#   EVENT_NAME        GitHub Actions event name used by `--resolve-ci` (`pull_request`, `push`, `workflow_dispatch`).
+#   EXPECTED_COUNT    Expected total resolved add-on count used to guard against cross-shard drift.
+#   FAST_FAIL         Set to `0` to continue verifying and testing remaining add-ons after a failure (default: `1`).
+#   FC                Optional Fortran compiler override forwarded to Make.
+#   JOBS              Parallel compile jobs passed to `node-gyp` via Make (default: `max`).
+#   NODE_PATH         Optional module search path forwarded to Make and Node.js.
+#   PR_BASE_SHA       Pull request base commit SHA used by `--resolve-ci`.
+#   PR_HEAD_SHA       Pull request head commit SHA used by `--resolve-ci`.
 #   PUSH_AFTER        Push after commit SHA used by `--resolve-ci`.
 #   PUSH_BEFORE       Push before commit SHA used by `--resolve-ci`.
 #   PUSH_FIRST_COMMIT Oldest commit SHA in a new-branch push used by `--resolve-ci`.
-#   SHARD_INDEX    1-based shard index to test (default: `1`).
-#   SHARD_TOTAL    Total number of round-robin shards (default: `1`).
+#   SHARD_INDEX       1-based shard index to test (default: `1`).
+#   SHARD_TOTAL       Total number of round-robin shards (default: `1`).
 
 # Ensure that pipelines fail on error and ERR traps propagate into functions:
 set -Eo pipefail
