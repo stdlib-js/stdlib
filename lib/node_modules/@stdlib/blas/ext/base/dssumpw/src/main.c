@@ -78,7 +78,7 @@ double API_SUFFIX(stdlib_strided_dssumpw_ndarray)( const CBLAS_INT N, const floa
 	}
 	ix = offsetX;
 	if ( strideX == 0 ) {
-		return N * X[ 0 ];
+		return N * X[ offsetX ];
 	}
 	if ( N < 8 ) {
 		// Use simple summation...
