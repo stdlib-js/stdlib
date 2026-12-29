@@ -45,6 +45,7 @@
 #   PUSH_FIRST_COMMIT Oldest commit SHA in a new-branch push used by `--resolve-ci`.
 #   SHARD_INDEX       1-based shard index to test (default: `1`).
 #   SHARD_TOTAL       Total number of round-robin shards (default: `1`).
+#   TAP_MIN           Optional TAP formatter command or path (default: `make inspect.TAP_MIN`).
 
 # Ensure that pipelines fail on error and ERR traps propagate into functions:
 set -Eo pipefail
@@ -245,6 +246,26 @@ resolve_blas_dir() {
 	printf '%s' "${build_dir}"
 }
 
+# Resolves the TAP formatter executable from `TAP_MIN` or Make configuration.
+#
+# $1 - repository root directory
+resolve_tap_min() {
+	local root_dir
+	local tap_min
+
+	root_dir="$1"
+	if [ -n "${TAP_MIN:-}" ]; then
+		printf '%s' "${TAP_MIN}"
+		return 0
+	fi
+	tap_min="$(env -u TAP_MIN MAKEFLAGS='' make -s --no-print-directory -C "${root_dir}" inspect.TAP_MIN | sed -n 's/^TAP_MIN=//p')"
+	if [ -z "${tap_min}" ]; then
+		echo 'ERROR: Unable to determine TAP_MIN via Make.' >&2
+		return 1
+	fi
+	printf '%s' "${tap_min}"
+}
+
 # Cleans intermediate build output and any object files written outside `<pkg>/build/` by relative GYP source paths.
 #
 # $1 - repository root directory
@@ -335,6 +356,7 @@ check_tap_output() {
 # $3 - package directory
 # $4 - TAP output file path
 # $5 - FAST_FAIL setting (`1` or `0`)
+# $6 - TAP formatter executable
 run_native_tests() {
 	local test_make_args
 	local test_files
@@ -343,6 +365,7 @@ run_native_tests() {
 	local find_out
 	local root_dir
 	local pkg_dir
+	local tap_min
 	local tap_out
 	local pkg_rc
 	local rc
@@ -353,6 +376,7 @@ run_native_tests() {
 	pkg_dir="$3"
 	tap_out="$4"
 	fast_fail="$5"
+	tap_min="$6"
 
 	find_out="$(find "${pkg_dir}/test" -type f -name 'test*.native.js' ! -path '*/fixtures/*' | sort)" || {
 		echo "ERROR: Failed to search for native unit tests in ${pkg_dir}/test." >&2
@@ -409,7 +433,7 @@ run_native_tests() {
 			continue
 		fi
 
-		"${root_dir}/node_modules/.bin/tap-min" < "${tap_out}" || {
+		"${tap_min}" < "${tap_out}" || {
 			pkg_rc=1
 			if [ "${fast_fail}" != "0" ]; then
 				return 1
@@ -439,6 +463,7 @@ main() {
 	local gyp_jobs
 	local make_rc
 	local pkg_dir
+	local tap_min
 	local tap_out
 	local addons
 	local total
@@ -554,6 +579,12 @@ main() {
 	fi
 	export LD_LIBRARY_PATH="${blas_dir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
+	tap_min="$(resolve_tap_min "${root}")" || on_error 1
+	if ! command -v "${tap_min}" >/dev/null 2>&1; then
+		echo "ERROR: TAP formatter not found or not executable: ${tap_min}" >&2
+		on_error 1
+	fi
+
 	node_path="${NODE_PATH:-${root}/lib/node_modules}"
 	gyp_jobs="${JOBS:-max}"
 	fast_fail="${FAST_FAIL:-1}"
@@ -607,7 +638,7 @@ main() {
 		(
 			trap - ERR EXIT
 			verify_addon "${root}" "${pkg}" "${node_path}" &&
-				run_native_tests "${root}" "${pkg}" "${pkg_dir}" "${tap_out}" "${fast_fail}"
+				run_native_tests "${root}" "${pkg}" "${pkg_dir}" "${tap_out}" "${fast_fail}" "${tap_min}"
 		) || rc=$?
 
 		clean_build_artifacts "${root}" "${pkg_dir}" "${clean_addons}"
