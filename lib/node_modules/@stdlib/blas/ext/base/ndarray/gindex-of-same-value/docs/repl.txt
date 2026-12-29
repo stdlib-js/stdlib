@@ -1,0 +1,41 @@
+
+{{alias}}( arrays )
+    Returns the first index of an element in a one-dimensional ndarray which has
+    the same value as a specified search element.
+
+    If a specified starting search index is negative, the function resolves the
+    starting search index by counting backward from the last element (where `-1`
+    refers to the last element).
+
+    When searching for a search element, the function checks for equality using
+    the same value algorithm. As a consequence, `NaN` values are considered
+    equal, and `-0` and `+0` are considered distinct.
+
+    If unable to find a search element, the function returns `-1`.
+
+    Parameters
+    ----------
+    arrays: ArrayLikeObject<ndarray>
+        Array-like object containing the following ndarrays:
+
+        - a one-dimensional input ndarray.
+        - a zero-dimensional ndarray containing the search element.
+        - a zero-dimensional ndarray containing the index from which to begin
+        searching.
+
+    Returns
+    -------
+    out: integer
+        Index.
+
+    Examples
+    --------
+    > var x = {{alias:@stdlib/ndarray/vector/ctor}}( [ 1.0, 1.0, 3.0 ], 'generic' );
+    > var v = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 3.0 );
+    > var i = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 0 );
+    > {{alias}}( [ x, v, i ] )
+    2
+
+    See Also
+    --------
+

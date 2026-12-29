@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/betaprime/mean.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the expected value for a beta prime distribution with first shape parameter `alpha` and second shape parameter `beta`.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_betaprime_mean( const double alpha, const double beta ) {
 	if ( alpha <= 0.0 || beta <= 1.0 ) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return alpha / ( beta - 1.0 );
 }

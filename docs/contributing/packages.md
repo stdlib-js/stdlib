@@ -28,6 +28,13 @@ A _package_ is the core unit of modularity in stdlib. Each package should be cap
 
 The purpose of this guide is to help you develop and contribute packages to stdlib.
 
+<!-- lint disable no-shortcut-reference-link no-undefined-references -->
+
+> [!IMPORTANT]
+> If stdlib does not have the package yet, start with the guide to [adding new packages][stdlib-adding-new-packages]. It covers what to find out, and when to open an RFC, **before** you write any code.
+
+<!-- lint enable no-shortcut-reference-link no-undefined-references -->
+
 ## Structure
 
 Every package in stdlib has, at minimum, the following structure:
@@ -76,7 +83,7 @@ The [documentation][stdlib-snippets] folder includes all documentation beside th
 
 ### lib
 
-The [`lib`][stdlib-snippets] folder contains the package implementation. Every `lib` folder should have an `index.js` file, which defines the main package exports, which may be dynamically determined based on the host environment. Typically, the `index.js` does not contain the main implementation, but rather imports the implementation from a separate file (most commonly named `main.js`).
+The [`lib`][stdlib-snippets] folder contains the package implementation. Every `lib` folder should have an `index.js` file, which defines the main package exports, which may be dynamically determined based on the host environment. Typically, the `index.js` does not contain the main implementation, but rather imports the implementation from a separate file (most commonly named `main.js`). For a numerical implementation, see the guide to [choosing a reference implementation][stdlib-reference-implementation], which covers what to follow and how to say where the code came from.
 
 ### test
 
@@ -84,7 +91,7 @@ The [`test`][stdlib-snippets] folder contains unit tests. Unit tests should cove
 
 ## Development
 
-Before developing a stdlib package, take a look around the project, noting the style and organization of documentation, tests, examples, benchmarks, and source implementations. Consistency is highly **prioritized** within stdlib. Thus, the more you are able to match and adhere to project conventions and style, the more likely your contribution will be accepted. While we have done our best to automate linting and style guidelines, such automation is not perfect and cannot adequately capture the inevitable exceptions and nuance to many rules. In short, the more you study existing practice, the better prepared you will be to contribute to stdlib.
+Before developing a stdlib package, take a look around the project, noting the style and organization of documentation, tests, examples, benchmarks, and source implementations. Consistency is highly **prioritized** within stdlib. Thus, the more you are able to match and adhere to project conventions and style, the more likely your contribution will be accepted. While we have done our best to automate linting and style guidelines, such automation is not perfect and cannot adequately capture the inevitable exceptions and nuance to many rules. In short, the more you study existing practice, the better prepared you will be to contribute to stdlib. For the principles behind that practice, see the [Zen of stdlib][stdlib-zen].
 
 To ease initial development, the project includes various [snippets][stdlib-snippets], which contain todo annotations indicating what should be changed within each file. We **recommend** consulting and using the [snippets][stdlib-snippets] **while** developing a package, as the [snippets][stdlib-snippets] will most likely reflect current best practice and conventions and often include hints to aid in development.
 
@@ -111,6 +118,12 @@ $ make TESTS_FILTER=".*/pattern/to/identify/your/package/.*" test
 Once a package is complete and tested, you are ready to request that your contribution be reviewed and officially included in stdlib! Hurray! Woot woot!
 
 <section class="links">
+
+[stdlib-zen]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/zen_of_stdlib.md
+
+[stdlib-adding-new-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md
+
+[stdlib-reference-implementation]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md
 
 [stdlib-snippets]: https://github.com/stdlib-js/stdlib/tree/develop/tools/snippets
 

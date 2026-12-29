@@ -24,6 +24,7 @@
 #include "stdlib/math/base/special/fmodf.h"
 #include "stdlib/math/base/assert/is_nanf.h"
 #include "stdlib/math/base/assert/is_infinitef.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the cosine of a single-precision floating-point number (in degrees).
@@ -39,7 +40,7 @@ float stdlib_base_cosdf( const float x ) {
 	float rx;
 
 	if ( stdlib_base_is_infinitef( x ) || stdlib_base_is_nanf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 
 	rx = stdlib_base_absf( stdlib_base_fmodf( x, 360.0f ) );

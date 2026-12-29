@@ -38,6 +38,7 @@ limitations under the License.
 -   [How should I name my pull request?](#pr-naming)
 -   [How do I call the stdlib bot on my PR?](#stdlib-bot)
 -   [Why were many unrelated files automatically pushed to my PR when I committed my changes?](#auto-push)
+-   [My pull request says "Commits must have verified signatures." What should I do?](#verified-signatures)
 -   [Frequently used `make` commands](#freq-make-commands)
 -   [Other Links](#other-links)
 
@@ -64,7 +65,7 @@ There are primarily two options for setting up your development environment to c
 1. [Manually setting up the development environment][manual-setup]
 2. [Setting up the dev container][devcontainer-setup]
 
-Note: The dev container does not yet support ARM64 architectures. For more information, or if you're interested in adding ARM64 support, you can visit this [issue][devcontainer-issue].
+Note: The dev container supports both x86-64 and ARM64 architectures (including Apple Silicon).
 
 <a name="install-cppcheck"></a>
 
@@ -144,6 +145,8 @@ Consider joining our [Zulip community][stdlib-zulip]! We are proud to have a ver
 ## I need to generate fixtures for my tests. How can I do that, and what are the best references for inspiration?
 
 Tests are a crucial part of any standard library package. We take our goal of achieving 100% test coverage very seriously and expect your work to be backed by tests. Often, you may need to generate fixtures to validate your implementation against an existing reliable source. You can use Julia, R, Python, or other languages to generate fixtures. To see how we do this, refer to these example scripts: [Python fixture script][python-fixtures], [Julia fixture script][julia-fixtures].
+
+For which libraries to test against, and what each set of fixtures shows, see [What you follow, and what you test against][reference-fixtures]. For fixtures from an arbitrary-precision library, see [Generating fixtures with MPFR and Arb][mpfr-fixtures].
 
 <a name="test-cov"></a>
 
@@ -313,6 +316,14 @@ $ git push origin feature-branch # git push also works
 
 Alternatively, you can call the **stdlib-bot** to merge changes from the `develop` branch into your PR. To do this, comment `/stdlib merge` on your PR.
 
+<a name="verified-signatures"></a>
+
+## My pull request says "Commits must have verified signatures." What should I do?
+
+This means that GitHub couldn't verify a signature on at least one of your commits, most often because the commit isn't signed. It isn't a comment on your code. To sign your commits from now on, follow the steps in the [Git cheatsheet][signing-commits], which also covers why a signed commit might not be verified.
+
+You can leave the commits you've already pushed as they are. Signing them would mean rewriting your branch's history, which we ask contributors [not to do][contributing-guide-pull-request] once a pull request is open. The message won't go away, but reviewers can still review your pull request.
+
 <a name="freq-make-commands"></a>
 
 ## Frequently used `make` commands
@@ -393,6 +404,10 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 
 [git-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#integration
 
+[signing-commits]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#signing-commits
+
+[contributing-guide-pull-request]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#step-9-pull-request
+
 [development-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
 
 [contributing-guide]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
@@ -403,8 +418,6 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 
 [devcontainer-setup]: https://github.com/stdlib-js/stdlib/blob/87cbd67623892f90ddeea94e1d4e01eeada417b5/docs/devcontainer_setup.md
 
-[devcontainer-issue]: https://github.com/stdlib-js/stdlib/issues/4934
-
 [install-link]: https://github.com/stdlib-js/stdlib/tree/develop/tools/make/lib/install#install
 
 [ref-discussion]: https://github.com/stdlib-js/stdlib/pull/2298#discussion_r1624765205
@@ -414,6 +427,10 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 [python-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/lib/node_modules/%40stdlib/math/base/special/hyp2f1/test/fixtures/python/runner.py
 
 [julia-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/lib/node_modules/%40stdlib/math/base/special/acosdf/test/fixtures/julia/runner.jl
+
+[reference-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md#what-you-follow-and-what-you-test-against
+
+[mpfr-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md#generating-fixtures-with-mpfr-and-arb
 
 [test-fixtures]: https://github.com/stdlib-js/stdlib/tree/develop/tools/make/lib/test-fixtures
 

@@ -40,8 +40,7 @@
     > var x = new {{alias:@stdlib/ndarray/vector/float64}}( [ 1.0, -2.0, NaN, 2.0 ] );
 
     // Create correction ndarray:
-    > var opts = { 'dtype': 'float64' };
-    > var correction = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var correction = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
 
     // Compute the standard deviation:
     > {{alias}}( [ x, correction ] )

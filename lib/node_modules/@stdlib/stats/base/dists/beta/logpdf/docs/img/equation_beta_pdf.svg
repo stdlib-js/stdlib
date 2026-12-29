@@ -1,5 +1,5 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="54.489ex" height="7.509ex" style="vertical-align: -3.171ex;" viewBox="0 -1867.7 23460.5 3233.2" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" aria-labelledby="MathJax-SVG-1-Title">
-<title id="MathJax-SVG-1-Title">f left-parenthesis x semicolon alpha comma beta right-parenthesis equals StartLayout Enlarged left-brace 1st Row 1st Column StartFraction normal upper Gamma left-parenthesis alpha plus beta right-parenthesis Over normal upper Gamma left-parenthesis alpha right-parenthesis plus normal upper Gamma left-parenthesis beta right-parenthesis EndFraction x Superscript alpha minus 1 Baseline left-parenthesis 1 minus x right-parenthesis Superscript beta minus 1 Baseline 2nd Column for x element-of left-parenthesis 0 comma 1 right-parenthesis 2nd Row 1st Column 0 2nd Column otherwise EndLayout</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="53.211ex" height="7.509ex" style="vertical-align: -3.171ex;" viewBox="0 -1867.7 22910 3233.2" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" aria-labelledby="MathJax-SVG-1-Title">
+<title id="MathJax-SVG-1-Title">f left-parenthesis x semicolon alpha comma beta right-parenthesis equals StartLayout Enlarged left-brace 1st Row 1st Column StartFraction normal upper Gamma left-parenthesis alpha plus beta right-parenthesis Over normal upper Gamma left-parenthesis alpha right-parenthesis normal upper Gamma left-parenthesis beta right-parenthesis EndFraction x Superscript alpha minus 1 Baseline left-parenthesis 1 minus x right-parenthesis Superscript beta minus 1 Baseline 2nd Column for x element-of left-parenthesis 0 comma 1 right-parenthesis 2nd Row 1st Column 0 2nd Column otherwise EndLayout</title>
 <defs aria-hidden="true">
 <path stroke-width="1" id="E1-MJMATHI-66" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"></path>
 <path stroke-width="1" id="E1-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path>
@@ -44,8 +44,8 @@
 <g transform="translate(-11,0)">
 <g transform="translate(0,600)">
 <g transform="translate(120,0)">
-<rect stroke="none" width="3515" height="60" x="0" y="220"></rect>
-<g transform="translate(556,622)">
+<rect stroke="none" width="2964" height="60" x="0" y="220"></rect>
+<g transform="translate(281,622)">
  <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-393" x="0" y="0"></use>
  <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-28" x="625" y="0"></use>
  <use transform="scale(0.707)" xlink:href="#E1-MJMATHI-3B1" x="1014" y="0"></use>
@@ -58,14 +58,13 @@
  <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-28" x="625" y="0"></use>
  <use transform="scale(0.707)" xlink:href="#E1-MJMATHI-3B1" x="1014" y="0"></use>
  <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-29" x="1655" y="0"></use>
- <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-2B" x="2044" y="0"></use>
- <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-393" x="2823" y="0"></use>
- <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-28" x="3449" y="0"></use>
- <use transform="scale(0.707)" xlink:href="#E1-MJMATHI-3B2" x="3838" y="0"></use>
- <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-29" x="4412" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-393" x="2044" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-28" x="2670" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMATHI-3B2" x="3060" y="0"></use>
+ <use transform="scale(0.707)" xlink:href="#E1-MJMAIN-29" x="3633" y="0"></use>
 </g>
 </g>
-<g transform="translate(3755,0)">
+<g transform="translate(3204,0)">
  <use xlink:href="#E1-MJMATHI-78" x="0" y="0"></use>
 <g transform="translate(572,362)">
  <use transform="scale(0.707)" xlink:href="#E1-MJMATHI-3B1" x="0" y="0"></use>
@@ -88,7 +87,7 @@
 </g>
  <use xlink:href="#E1-MJMAIN-30" x="0" y="-1054"></use>
 </g>
-<g transform="translate(11259,0)">
+<g transform="translate(10708,0)">
 <g transform="translate(0,600)">
  <use xlink:href="#E1-MJMAIN-66" x="250" y="0"></use>
  <use xlink:href="#E1-MJMAIN-6F" x="556" y="0"></use>
