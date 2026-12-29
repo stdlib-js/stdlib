@@ -50,7 +50,6 @@ z = y[ '1::2' ];
 // Reverse the array, starting with last element and skipping every other element:
 z = y[ '::-2' ];
 // returns <ndarray>[ 6, 4, 2 ]
-
 ```
 
 </section>
