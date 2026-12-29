@@ -37,8 +37,8 @@ Returns an integer corresponding to the unbiased exponent of a [half-precision f
 ```javascript
 var toFloat16 = require( '@stdlib/number/float64/base/to-float16' );
 
-var exp = exponent( toFloat16( 3.14e4 ) ); // => 2^15 ≈ 3.27e4
-// returns 15
+var exp = exponent( toFloat16( 3.14e4 ) ); // => 2^14 ≈ 1.64e4
+// returns 14
 
 exp = exponent( toFloat16( 3.14e-4 ) ); // => 2^-12 ≈ 2.44e-4
 // returns -12

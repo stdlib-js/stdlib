@@ -30,7 +30,6 @@
 
     Examples
     --------
-    > var {{alias:@stdlib/array/float64}} = require( '@stdlib/array/float64' );
     > var P = new {{alias:@stdlib/array/float64}}( 1 );
     > var Q = new {{alias:@stdlib/array/float64}}( 1 );
     > {{alias}}( -13.0, -1.0, -2.0, 1.0, P, Q );
@@ -78,7 +77,6 @@
 
     Examples
     --------
-    > var {{alias:@stdlib/array/float64}} = require( '@stdlib/array/float64' );
     > var P = new {{alias:@stdlib/array/float64}}( [ 0.0, 0.0, 0.0 ] );
     > var Q = new {{alias:@stdlib/array/float64}}( [ 0.0, 0.0, 0.0 ] );
     > {{alias}}.ndarray( -13.0, -1.0, -2.0, 1.0, P, 1, Q, 2 );

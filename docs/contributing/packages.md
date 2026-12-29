@@ -28,6 +28,13 @@ A _package_ is the core unit of modularity in stdlib. Each package should be cap
 
 The purpose of this guide is to help you develop and contribute packages to stdlib.
 
+<!-- lint disable no-shortcut-reference-link no-undefined-references -->
+
+> [!IMPORTANT]
+> If stdlib does not have the package yet, start with the guide to [adding new packages][stdlib-adding-new-packages]. It covers what to find out, and when to open an RFC, **before** you write any code.
+
+<!-- lint enable no-shortcut-reference-link no-undefined-references -->
+
 ## Structure
 
 Every package in stdlib has, at minimum, the following structure:
@@ -76,7 +83,7 @@ The [documentation][stdlib-snippets] folder includes all documentation beside th
 
 ### lib
 
-The [`lib`][stdlib-snippets] folder contains the package implementation. Every `lib` folder should have an `index.js` file, which defines the main package exports, which may be dynamically determined based on the host environment. Typically, the `index.js` does not contain the main implementation, but rather imports the implementation from a separate file (most commonly named `main.js`).
+The [`lib`][stdlib-snippets] folder contains the package implementation. Every `lib` folder should have an `index.js` file, which defines the main package exports, which may be dynamically determined based on the host environment. Typically, the `index.js` does not contain the main implementation, but rather imports the implementation from a separate file (most commonly named `main.js`). For a numerical implementation, see the guide to [choosing a reference implementation][stdlib-reference-implementation], which covers what to follow and how to say where the code came from.
 
 ### test
 
@@ -113,6 +120,10 @@ Once a package is complete and tested, you are ready to request that your contri
 <section class="links">
 
 [stdlib-zen]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/zen_of_stdlib.md
+
+[stdlib-adding-new-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md
+
+[stdlib-reference-implementation]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md
 
 [stdlib-snippets]: https://github.com/stdlib-js/stdlib/tree/develop/tools/snippets
 

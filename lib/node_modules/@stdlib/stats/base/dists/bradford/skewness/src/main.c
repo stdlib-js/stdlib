@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/math/base/special/sqrt.h"
 #include "stdlib/constants/float64/sqrt_two.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the skewness of a Bradford distribution with shape parameter `c`.
@@ -44,7 +45,7 @@ double stdlib_base_dists_bradford_skewness( const double c ) {
 	double p;
 
 	if ( stdlib_base_is_nan( c ) || c <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 
 	p = stdlib_base_ln( 1.0 + c );
