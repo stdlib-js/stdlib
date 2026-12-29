@@ -19,8 +19,8 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
-import Complex64 = require( '@stdlib/complex/float32/ctor' );
+import Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+import GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 import cfill = require( './index' );
 
 
@@ -31,15 +31,9 @@ import cfill = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'complex64'
 	});
-	const alpha = scalar2ndarray( new Complex64( 5.0, 5.0 ), {
-		'dtype': 'complex64'
-	});
-	const start = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
-	const end = scalar2ndarray( 10, {
-		'dtype': 'generic'
-	});
+	const alpha = new Complex64Tensor0D( 5.0, 5.0 );
+	const start = new GenericTensor0D( 0 );
+	const end = new GenericTensor0D( 10 );
 
 	cfill( [ x, alpha, start, end ] ); // $ExpectType complex64ndarray
 }
@@ -62,15 +56,9 @@ import cfill = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'complex64'
 	});
-	const alpha = scalar2ndarray( new Complex64( 5.0, 5.0 ), {
-		'dtype': 'complex64'
-	});
-	const start = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
-	const end = scalar2ndarray( 10, {
-		'dtype': 'generic'
-	});
+	const alpha = new Complex64Tensor0D( 5.0, 5.0 );
+	const start = new GenericTensor0D( 0 );
+	const end = new GenericTensor0D( 10 );
 
 	cfill(); // $ExpectError
 	cfill( [ x, alpha, start, end ], {} ); // $ExpectError
