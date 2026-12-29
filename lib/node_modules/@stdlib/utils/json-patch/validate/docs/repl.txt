@@ -1,0 +1,37 @@
+
+{{alias}}( operations )
+    Validates the structure of a JSON Patch operations array.
+
+    Each operation must be an object having an `op` property and a `path`
+    property, both of which must be strings. The `op` property must be one of
+    the following: 'add', 'remove', 'replace', 'move', 'copy', or 'assert'.
+
+    `add`, `replace`, and `assert` operations must have a `value` property.
+
+    `move` and `copy` operations must have a `from` property which is a string.
+
+    The function does not validate JSON Pointer syntax or target locations, as
+    each operation should validate its JSON Pointers when a patch is applied.
+
+    Parameters
+    ----------
+    operations: any
+        JSON Patch operations array.
+
+    Returns
+    -------
+    err: TypeError|null
+        Error object or null.
+
+    Examples
+    --------
+    > var ops = [ { 'op': 'add', 'path': '/foo', 'value': 1 } ];
+    > var err = {{alias}}( ops )
+    null
+    > ops = [ { 'op': 'add', 'path': '/foo' } ];
+    > err = {{alias}}( ops )
+    <TypeError>
+
+    See Also
+    --------
+

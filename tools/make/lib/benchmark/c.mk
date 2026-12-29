@@ -57,6 +57,7 @@ benchmark-c:
 		BLAS_DIR="$(BLAS_DIR)" \
 		CEPHES="$(DEPS_CEPHES_BUILD_OUT)" \
 		CEPHES_SRC="$(DEPS_CEPHES_SRC)" \
+		FFTPACK_SRC="$(DEPS_FFTPACK_SRC)" \
 		"${compile_c_benchmark_bin}" $$file && \
 		$(MAKE) run || exit 1; \
 	done
@@ -93,6 +94,7 @@ benchmark-c-files:
 		BLAS_DIR="$(BLAS_DIR)" \
 		CEPHES="$(DEPS_CEPHES_BUILD_OUT)" \
 		CEPHES_SRC="$(DEPS_CEPHES_SRC)" \
+		FFTPACK_SRC="$(DEPS_FFTPACK_SRC)" \
 		"${compile_c_benchmark_bin}" $$file && \
 		$(MAKE) run || exit 1; \
 	done
@@ -114,11 +116,13 @@ benchmark-c-files:
 #/
 benchmark-random-c: $(NODE_MODULES)
 	$(QUIET) $(MAKE) -f $(this_file) -s list-random-lib-pkgs PACKAGES_PATTERN='manifest.json' | while read -r pkg; do \
-		echo ""; \
-		echo "Running benchmark: $$pkg"; \
-		NODE_ENV="$(NODE_ENV_BENCHMARK)" \
-		NODE_PATH="$(NODE_PATH_BENCHMARK)" \
-		$(MAKE) -f $(this_file) benchmark-c BENCHMARKS_FILTER="$$pkg/.*" || exit 1; \
+		if find "$$pkg/benchmark" -name "*.c" 2>/dev/null | grep -q .; then \
+			echo ""; \
+			echo "Running benchmark: $$pkg"; \
+			NODE_ENV="$(NODE_ENV_BENCHMARK)" \
+			NODE_PATH="$(NODE_PATH_BENCHMARK)" \
+			$(MAKE) -f $(this_file) benchmark-c BENCHMARKS_FILTER="$$pkg/.*" || exit 1; \
+		fi; \
 	done
 
 .PHONY: benchmark-random-c

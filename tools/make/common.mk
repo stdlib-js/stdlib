@@ -227,6 +227,9 @@ GIT_BRANCH ?= $(GIT) rev-parse --abbrev-ref HEAD
 # Define the command for CMake:
 CMAKE ?= cmake
 
+# Define the command for running CMake tests:
+CTEST ?= ctest
+
 # Define the command for clang-format:
 CLANG_FORMAT ?= $(DEPS_LLVM_CLANG_FORMAT)
 
@@ -381,7 +384,7 @@ CXX := $(CXX_COMPILER)
 
 # Define common C++ compiler options:
 COMMON_CXXFLAGS ?= \
-	-std=c++11 \
+	-std=c++14 \
 	-O3 \
 	-Wall \
 	-pedantic
@@ -408,7 +411,7 @@ DEPS_BUILD_DIR ?= $(DEPS_DIR)/build
 # Boost...
 
 # Define the Boost version:
-DEPS_BOOST_VERSION ?= 1.69.0
+DEPS_BOOST_VERSION ?= 1.92.0
 
 # Generate a version slug:
 deps_boost_version_slug := $(subst .,_,$(DEPS_BOOST_VERSION))
@@ -688,3 +691,41 @@ DEPS_CPPCHECK_BUILD_OUT ?= $(DEPS_BUILD_DIR)/cppcheck_$(deps_cppcheck_version_sl
 
 # Host platform:
 DEPS_CPPCHECK_PLATFORM := $(shell command -v $(NODE) >/dev/null 2>&1 && $(NODE_HOST_PLATFORM))
+
+# FFTPACK...
+
+# Define the PFFFT version:
+DEPS_FFTPACK_VERSION ?= 1.1.0
+
+# Generate a version slug:
+deps_fftpack_version_slug := $(subst .,_,$(DEPS_FFTPACK_VERSION))
+
+# Define the output path when building FFTPACK:
+DEPS_FFTPACK_BUILD_OUT ?= $(DEPS_BUILD_DIR)/pffft-$(DEPS_FFTPACK_VERSION)
+
+# SIMD (general)...
+
+# Define the SIMD library to use:
+SIMD ?=
+
+# Define the path to the SIMD library (used for includes and linking):
+SIMD_DIR ?=
+
+# Highway...
+
+# Define the Highway version:
+DEPS_HIGHWAY_VERSION ?= 1.4.0
+
+# Define the output path when building Highway:
+DEPS_HIGHWAY_BUILD_OUT ?= $(DEPS_BUILD_DIR)/highway-$(DEPS_HIGHWAY_VERSION)
+
+# Define the native Highway build directory (avoid `build`, which collides with Highway's `BUILD` file on case-insensitive filesystems):
+DEPS_HIGHWAY_RUNTIME_OUT ?= $(DEPS_HIGHWAY_BUILD_OUT)/cmake-build
+
+# Attempt to resolve a SIMD directory:
+ifeq ($(SIMD), highway)
+ifeq (, $(SIMD_DIR))
+	# Use the `wildcard` function to check for the Highway external library:
+	SIMD_DIR := $(wildcard $(DEPS_HIGHWAY_BUILD_OUT))
+endif
+endif

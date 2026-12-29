@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/planck/mgf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/expm1.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the moment-generating function (MGF) for a Planck distribution with shape parameter `lambda` .
@@ -37,7 +38,7 @@ double stdlib_base_dists_planck_mgf( const double t, const double lambda ) {
 		stdlib_base_is_nan( lambda ) ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_expm1( -lambda ) / stdlib_base_expm1( t - lambda );
 }

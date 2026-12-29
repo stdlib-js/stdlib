@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/strided/dnanminabs.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/abs.h"
 #include "stdlib/blas/base/shared.h"
@@ -51,7 +52,7 @@ double API_SUFFIX(stdlib_strided_dnanminabs_ndarray)( const CBLAS_INT N, const d
 	double v;
 
 	if ( N <= 0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return stdlib_base_abs( X[ offsetX ] );
@@ -65,7 +66,7 @@ double API_SUFFIX(stdlib_strided_dnanminabs_ndarray)( const CBLAS_INT N, const d
 		ix += strideX;
 	}
 	if ( i == N ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	min = stdlib_base_abs( v );
 	i += 1;
