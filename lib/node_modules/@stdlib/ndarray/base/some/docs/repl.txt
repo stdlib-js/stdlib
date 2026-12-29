@@ -37,7 +37,7 @@
 
     // Using an ndarray...
     > var x = {{alias:@stdlib/ndarray/ctor}}( dt, xbuf, sh, sx, ox, ord );
-    > var n = {{alias:@stdlib/ndarray/from-scalar}}( 3 );
+    > var n = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 3 );
     > {{alias}}( [ x, n ] )
     true
 

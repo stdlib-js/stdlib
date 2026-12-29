@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/bradford/pdf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/log1p.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the probability density function (PDF) for a Bradford distribution with shape parameter `c` at a value `x`.
@@ -34,7 +35,7 @@
 double stdlib_base_dists_bradford_pdf( const double x, const double c ) {
 	double k;
 	if ( stdlib_base_is_nan( x ) || stdlib_base_is_nan( c ) || c <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < 0.0 || x > 1.0 ) {
 		return 0.0;

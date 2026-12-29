@@ -29,7 +29,7 @@ import { ndarray, typedndarray } from '@stdlib/types/ndarray';
 * @returns boolean indicating whether `n` elements pass a test
 *
 * @example
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 * var Float64Array = require( '@stdlib/array/float64' );
 * var ndarray = require( '@stdlib/ndarray/ctor' );
 *
@@ -47,9 +47,7 @@ import { ndarray, typedndarray } from '@stdlib/types/ndarray';
 *
 * // Create the input ndarray:
 * var x = ndarray( 'float64', xbuf, shape, sx, ox, 'row-major' );
-* var n = scalar2ndarray( 3, {
-*     'dtype': 'generic'
-* });
+* var n = new GenericTensor0D( 3 );
 *
 * // Test elements:
 * var out = some( [ x, n ] );

@@ -56,7 +56,7 @@ namespace stdlib_blas_base_daxpy {
 		* @param X        input array
 		* @param Y        output array
 		*/
-		void daxpy_simd( const CBLAS_INT N, const double alpha, const double *X, double *Y ) {
+		static inline void daxpy_simd( const CBLAS_INT N, const double alpha, const double *X, double *Y ) {
 			CBLAS_INT i = 0;
 #if HWY_HAVE_FLOAT64 && HWY_TARGET != HWY_SCALAR
 			const hn::ScalableTag<double> d;
@@ -66,8 +66,7 @@ namespace stdlib_blas_base_daxpy {
 			for ( ; i <= N-lanes; i += lanes ) {
 				const auto x = hn::LoadU( d, X+i );
 				const auto y = hn::LoadU( d, Y+i );
-				const auto ax = hn::Mul( a, x );
-				hn::StoreU( hn::Add( y, ax ), d, Y+i );
+				hn::StoreU( hn::MulAdd( a, x, y ), d, Y+i );
 			}
 #endif
 			// Process the remaining elements or fall back to scalar execution:
