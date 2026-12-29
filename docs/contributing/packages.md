@@ -84,7 +84,7 @@ The [`test`][stdlib-snippets] folder contains unit tests. Unit tests should cove
 
 ## Development
 
-Before developing a stdlib package, take a look around the project, noting the style and organization of documentation, tests, examples, benchmarks, and source implementations. Consistency is highly **prioritized** within stdlib. Thus, the more you are able to match and adhere to project conventions and style, the more likely your contribution will be accepted. While we have done our best to automate linting and style guidelines, such automation is not perfect and cannot adequately capture the inevitable exceptions and nuance to many rules. In short, the more you study existing practice, the better prepared you will be to contribute to stdlib.
+Before developing a stdlib package, take a look around the project, noting the style and organization of documentation, tests, examples, benchmarks, and source implementations. Consistency is highly **prioritized** within stdlib. Thus, the more you are able to match and adhere to project conventions and style, the more likely your contribution will be accepted. While we have done our best to automate linting and style guidelines, such automation is not perfect and cannot adequately capture the inevitable exceptions and nuance to many rules. In short, the more you study existing practice, the better prepared you will be to contribute to stdlib. For the principles behind that practice, see the [Zen of stdlib][stdlib-zen].
 
 To ease initial development, the project includes various [snippets][stdlib-snippets], which contain todo annotations indicating what should be changed within each file. We **recommend** consulting and using the [snippets][stdlib-snippets] **while** developing a package, as the [snippets][stdlib-snippets] will most likely reflect current best practice and conventions and often include hints to aid in development.
 
@@ -111,6 +111,8 @@ $ make TESTS_FILTER=".*/pattern/to/identify/your/package/.*" test
 Once a package is complete and tested, you are ready to request that your contribution be reviewed and officially included in stdlib! Hurray! Woot woot!
 
 <section class="links">
+
+[stdlib-zen]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/zen_of_stdlib.md
 
 [stdlib-snippets]: https://github.com/stdlib-js/stdlib/tree/develop/tools/snippets
 

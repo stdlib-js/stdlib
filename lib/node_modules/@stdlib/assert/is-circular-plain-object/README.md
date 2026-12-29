@@ -27,7 +27,7 @@ limitations under the License.
 ## Usage
 
 ```javascript
-var isCircularPlainObject = require( '@stdlib/assert/is-circular' );
+var isCircularPlainObject = require( '@stdlib/assert/is-circular-plain-object' );
 ```
 
 #### isCircularPlainObject( value )
@@ -57,7 +57,7 @@ bool = isCircularPlainObject( obj );
 <!-- eslint no-undef: "error" -->
 
 ```javascript
-var isCircularPlainObject = require( '@stdlib/assert/is-circular' );
+var isCircularPlainObject = require( '@stdlib/assert/is-circular-plain-object' );
 
 var obj1 = {
     'a': 'beep',

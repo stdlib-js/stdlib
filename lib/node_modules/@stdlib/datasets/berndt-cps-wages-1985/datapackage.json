@@ -63,7 +63,7 @@
           {
             "name": "wage",
             "title": "Wage",
-            "description": "Log-transformed wage (in dollars per hour)",
+            "description": "Wage (in dollars per hour)",
             "type": "number",
             "format": "default"
           },
