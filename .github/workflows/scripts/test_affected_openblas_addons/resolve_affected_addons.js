@@ -50,7 +50,7 @@ var COND = {
 	'wasm': false,
 	'os': 'linux',
 	'blas': 'openblas',
-	'simd': false
+	'simd': ''
 };
 
 
