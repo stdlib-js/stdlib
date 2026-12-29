@@ -1,0 +1,29 @@
+
+{{alias}}( arrays )
+    Computes the square root of the residual sum of squares of two one-
+    dimensional double-precision floating-point ndarrays.
+
+    If provided empty ndarrays, the function returns `0.0`.
+
+    Parameters
+    ----------
+    arrays: ArrayLikeObject<ndarray>
+        Array-like object containing the following ndarrays:
+
+        - first one-dimensional input ndarray.
+        - second one-dimensional input ndarray.
+
+    Returns
+    -------
+    out: number
+        Square root of the residual sum of squares.
+
+    Examples
+    --------
+    > var x = new {{alias:@stdlib/ndarray/vector/float64}}( [ 1.0, 2.0, 2.0, -7.0 ] );
+    > var y = new {{alias:@stdlib/ndarray/vector/float64}}( [ 2.0, 1.0, 2.0, 1.0 ] );
+    > {{alias}}( [ x, y ] )
+    ~8.124
+
+    See Also
+    --------

@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the differential entropy of a Pareto (Type I) distribution.
@@ -39,7 +40,7 @@ double stdlib_base_dists_pareto_type1_entropy( const double alpha, const double 
 		stdlib_base_is_nan( beta ) ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_ln( ( beta/alpha ) * stdlib_base_exp( 1.0 + ( 1.0/alpha ) ) );
 }
