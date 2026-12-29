@@ -146,6 +146,8 @@ Consider joining our [Zulip community][stdlib-zulip]! We are proud to have a ver
 
 Tests are a crucial part of any standard library package. We take our goal of achieving 100% test coverage very seriously and expect your work to be backed by tests. Often, you may need to generate fixtures to validate your implementation against an existing reliable source. You can use Julia, R, Python, or other languages to generate fixtures. To see how we do this, refer to these example scripts: [Python fixture script][python-fixtures], [Julia fixture script][julia-fixtures].
 
+For which libraries to test against, and what each set of fixtures shows, see [What you follow, and what you test against][reference-fixtures]. For fixtures from an arbitrary-precision library, see [Generating fixtures with MPFR and Arb][mpfr-fixtures].
+
 <a name="test-cov"></a>
 
 ## How can I generate the test coverage report for a specific package locally?
@@ -425,6 +427,10 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 [python-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/lib/node_modules/%40stdlib/math/base/special/hyp2f1/test/fixtures/python/runner.py
 
 [julia-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/lib/node_modules/%40stdlib/math/base/special/acosdf/test/fixtures/julia/runner.jl
+
+[reference-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md#what-you-follow-and-what-you-test-against
+
+[mpfr-fixtures]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md#generating-fixtures-with-mpfr-and-arb
 
 [test-fixtures]: https://github.com/stdlib-js/stdlib/tree/develop/tools/make/lib/test-fixtures
 
