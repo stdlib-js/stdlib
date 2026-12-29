@@ -35,6 +35,7 @@
 #include "stdlib/math/base/special/log1pf.h"
 #include "stdlib/constants/float32/pinf.h"
 #include "stdlib/constants/float32/ninf.h"
+#include "stdlib/constants/float32/nan.h"
 #include <stdint.h>
 
 static const float NEAR_ZERO = 1.0f / (1 << 28); // 2**-28
@@ -83,7 +84,7 @@ float stdlib_base_atanhf( const float x ) {
 	float ax;
 	float t;
 	if ( stdlib_base_is_nanf( x ) || x < -1.0f || x > 1.0f ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( x == 1.0f ) {
 		return STDLIB_CONSTANT_FLOAT32_PINF;

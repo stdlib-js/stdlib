@@ -19,6 +19,7 @@
 #include "stdlib/stats/strided/dmeanwd.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Computes the arithmetic mean of a double-precision floating-point strided array using Welford's algorithm.
@@ -67,7 +68,7 @@ double API_SUFFIX(stdlib_strided_dmeanwd_ndarray)( const CBLAS_INT N, const doub
 	double mu;
 
 	if ( N <= 0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return X[ offsetX ];

@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/uniform/median.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 
 /**
@@ -40,7 +41,7 @@ double stdlib_base_dists_uniform_median( const double a, const double b ) {
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( a + b ) / 2.0;
 }
