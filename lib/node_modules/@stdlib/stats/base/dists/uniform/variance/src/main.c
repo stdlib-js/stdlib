@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/uniform/variance.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the variance of a uniform distribution.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_uniform_variance( const double a, const double b ) {
 	if ( a >= b ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( 1.0 / 12.0 ) * stdlib_base_pow( b - a, 2.0 );
 }

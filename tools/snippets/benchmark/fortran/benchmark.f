@@ -47,11 +47,12 @@ contains
   !
   ! @param {integer} total - total number of tests
   ! @param {integer} passing - total number of passing tests
+  ! @param {integer} failed - total number of failed tests
   ! ..
-  subroutine print_summary( total, passing )
+  subroutine print_summary( total, passing, failed )
     ! ..
     ! Scalar arguments:
-    integer, intent(in) :: total, passing
+    integer, intent(in) :: total, passing, failed
     ! ..
     ! Local variables:
     character(len=999) :: str, tmp
@@ -71,8 +72,16 @@ contains
     tmp = adjustl( str )
     print '(A,A)', '# pass  ', trim( tmp )
     ! ..
+    write (str, '(I15)') failed
+    tmp = adjustl( str )
+    print '(A,A)', '# fail  ', trim( tmp )
+    ! ..
     print '(A)', '#'
-    print '(A)', '# ok'
+    if ( failed > 0 ) then
+      print '(A)', '# not ok'
+    else
+      print '(A)', '# ok'
+    end if
   end subroutine print_summary
   ! ..
   ! Prints benchmarks results.
@@ -112,12 +121,18 @@ contains
   ! ..
   ! Runs a benchmark.
   !
-  ! @return {double} elapsed time in seconds
+  ! @param {double} elapsed - elapsed time in seconds
+  ! @param {string} msg - error message
+  ! @return {integer} status code
   ! ..
-  double precision function benchmark()
+  integer function benchmark( elapsed, msg )
+    ! ..
+    ! Scalar arguments:
+    double precision, intent(out) :: elapsed
+    character(len=999), intent(out) :: msg
     ! ..
     ! Local variables:
-    double precision :: elapsed, x, y, r
+    double precision :: x, y, r
     real :: t1, t2
     integer :: i
     ! ..
@@ -133,9 +148,10 @@ contains
       call random_number( r )
       x = r ! TODO
       y = r ! TODO
-      if ( y /= y ) then
-        print '(A)', 'should not return NaN'
-        exit
+      if ( y /= y ) then ! TODO
+        msg = 'should not return NaN'
+        benchmark = 1
+        return
       end if
     end do
     ! ..
@@ -143,10 +159,12 @@ contains
     ! ..
     elapsed = t2 - t1
     ! ..
-    if ( y /= y ) then
-      print '(A)', 'should not return NaN'
+    if ( y /= y ) then ! TODO
+      msg = 'should not return NaN'
+      benchmark = 1
+      return
     end if
-    benchmark = elapsed
+    benchmark = 0
     return
   end function benchmark
   ! ..
@@ -155,26 +173,36 @@ contains
   subroutine main()
     ! ..
     ! Local variables:
-    character(len=999) :: str, tmp
+    character(len=999) :: str, tmp, msg
     double precision :: elapsed
-    integer :: i
+    integer :: failures, status, i
     ! ..
     ! Intrinsic functions:
     intrinsic adjustl, trim
     ! ..
     call print_version()
+    failures = 0
     do i = 1, repeats
       ! ..
       print '(A,A)', '# fortran::', name
       ! ..
-      elapsed = benchmark()
+      status = benchmark( elapsed, msg )
       ! ..
-      call print_results( elapsed )
-      ! ..
-      write (str, '(I15)') i
-      tmp = adjustl( str )
-      print '(A,A,A)', 'ok ', trim( tmp ), ' benchmark finished'
+      if ( status > 0 ) then
+        failures = failures + 1
+        ! ..
+        write (str, '(I15)') i
+        tmp = adjustl( str )
+        print '(A,A,A,A)', 'not ok ', trim( tmp ), ' ', trim( msg )
+      else
+        call print_results( elapsed )
+        ! ..
+        write (str, '(I15)') i
+        tmp = adjustl( str )
+        print '(A,A,A)', 'ok ', trim( tmp ), ' benchmark finished'
+        ! ..
+      end if
     end do
-    call print_summary( repeats, repeats )
+    call print_summary( repeats, repeats-failures, failures )
   end subroutine main
 end program bench

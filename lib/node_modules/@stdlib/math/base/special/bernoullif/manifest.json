@@ -39,6 +39,7 @@
         "@stdlib/math/base/napi/unary",
         "@stdlib/constants/float32/ninf",
         "@stdlib/constants/float32/pinf",
+        "@stdlib/constants/float32/nan",
         "@stdlib/math/base/assert/is-nonnegative-integerf",
         "@stdlib/math/base/assert/is-oddf"
       ]
@@ -56,6 +57,7 @@
       "dependencies": [
         "@stdlib/constants/float32/ninf",
         "@stdlib/constants/float32/pinf",
+        "@stdlib/constants/float32/nan",
         "@stdlib/math/base/assert/is-nonnegative-integerf",
         "@stdlib/math/base/assert/is-oddf"
       ]
@@ -73,6 +75,7 @@
       "dependencies": [
         "@stdlib/constants/float32/ninf",
         "@stdlib/constants/float32/pinf",
+        "@stdlib/constants/float32/nan",
         "@stdlib/math/base/assert/is-nonnegative-integerf",
         "@stdlib/math/base/assert/is-oddf"
       ]

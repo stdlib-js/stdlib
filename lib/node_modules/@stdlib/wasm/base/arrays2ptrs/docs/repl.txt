@@ -28,13 +28,16 @@
     - BYTES_PER_ELEMENT: number of bytes per element.
     - ptr: byte offset.
     - nbytes: number of bytes consumed by indexed array elements as stored in
-      module memory.
+    module memory.
     - copy: boolean indicating whether an array had to be copied to module
-      memory.
+    memory.
 
     If an array's data is copied to module memory, the data is copied to a
     contiguous segment of module memory, and the respective array object in the
-    returned array will have unit stride and an offset of zero.
+    returned array will have an offset of zero and, if the input array has a
+    non-zero stride, unit stride. If the input array has a stride of zero, only
+    a single element is copied (when the number of indexed elements is greater
+    than zero), and the returned array object retains a stride of zero.
 
     Parameters
     ----------

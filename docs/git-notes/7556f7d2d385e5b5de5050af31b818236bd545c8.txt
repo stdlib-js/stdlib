@@ -1,0 +1,8 @@
+---
+type: amend-message
+---
+refactor: use `constants/float64/nan` in `stats/base/dists/planck/entropy`
+
+PR-URL: https://github.com/stdlib-js/stdlib/pull/17357
+Reviewed-by: Athan Reines <kgryte@gmail.com>
+Ref: https://github.com/stdlib-js/stdlib/issues/11743
