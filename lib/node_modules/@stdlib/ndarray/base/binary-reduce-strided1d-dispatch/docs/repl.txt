@@ -99,7 +99,7 @@
     > var xbuf = [ -1.0, 2.0, -3.0, -4.0 ];
     > var ybuf = [ -1.0, 2.0, -3.0, -4.0 ];
     > var dt = 'generic';
-    > var sh = [ buf.length ];
+    > var sh = [ xbuf.length ];
     > var sx = [ 1 ];
     > var oo = 0;
     > var ord = 'row-major';
@@ -149,7 +149,7 @@
     > var xbuf = [ -1.0, 2.0, -3.0, -4.0 ];
     > var ybuf = [ -1.0, 2.0, -3.0, -4.0 ];
     > var dt = 'generic';
-    > var sh = [ buf.length ];
+    > var sh = [ xbuf.length ];
     > var sx = [ 1 ];
     > var oo = 0;
     > var ord = 'row-major';
