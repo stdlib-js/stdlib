@@ -163,7 +163,7 @@ And finally, add an `upstream` [remote][git-remotes] to allow syncing changes be
 <!-- run-disable -->
 
 ```bash
-$ git remote add upstream git://github.com/stdlib-js/stdlib.git
+$ git remote add upstream https://github.com/stdlib-js/stdlib.git
 ```
 
 #### Step 2: Initial Setup
