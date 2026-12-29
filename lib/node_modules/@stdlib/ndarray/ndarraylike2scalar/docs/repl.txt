@@ -14,7 +14,7 @@
 
     Examples
     --------
-    > var x = {{alias:@stdlib/ndarray/from-scalar}}( 1.0 );
+    > var x = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
     > var out = {{alias}}( x )
     1.0
 
