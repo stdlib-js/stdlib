@@ -826,7 +826,7 @@ See the [contributing guide][contributing-guide].
 
 [wasm]: https://github.com/WebAssembly/spec/
 
-[asm]: http://asmjs.org/spec/latest/
+[asm]: https://github.com/asm-js/spec
 
 [gyp]: https://gyp.gsrc.io/
 
