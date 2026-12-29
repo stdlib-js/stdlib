@@ -98,7 +98,7 @@ var d = ulpdiff( y, expected );
 
 -   **A reference that measures accuracy, but nothing on fidelity.** A comparison with mpmath or SciPy shows the error; it doesn't show whether stdlib or its reference implementation owns it, and that decides what happens next.
 -   **Errors in percent, relative error, or eps.** Each can be converted, but the conversion is work for whoever triages the report, and eps conventions differ between libraries.
--   **A fix of your own design where the reference has one.** If the reference implementation handles the edge, matching it is usually the fix. If it doesn't, a new algorithm is a design question for a maintainer before it's a pull request.
+-   **A fix of your own design where the reference has one.** If the reference implementation handles the edge, matching it is usually the fix. If it doesn't, a new algorithm is a design question for a maintainer before it's a pull request (see [If nothing does what you need][stdlib-reference-implementation-none]).
 -   **One cause split across several reports, or several changes in one.** Three changes proposed as one fix may need three different answers (see [Examples](#one-proposed-fix-three-answers)). The same cause filed against several packages means several threads to reconcile.
 -   **A pull request opened with the issue.** Before anyone has confirmed the framing, a fix may target the wrong layer, duplicate another contributor's open pull request, or depart from the reference. Wait for a reply on the issue first.
 
@@ -143,6 +143,8 @@ A report showed a special function returning `NaN` or large errors just past neg
 [stdlib-accuracy-report-template]: https://github.com/stdlib-js/stdlib/blob/develop/.github/ISSUE_TEMPLATE/bug_report_accuracy.yml
 
 [stdlib-pull-request-template]: https://github.com/stdlib-js/stdlib/blob/develop/.github/PULL_REQUEST_TEMPLATE.md
+
+[stdlib-reference-implementation-none]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md#if-nothing-does-what-you-need
 
 [stdlib-zulip]: https://stdlib.zulipchat.com
 

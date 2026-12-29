@@ -40,6 +40,7 @@ When filing new [issues][stdlib-issues] and commenting on existing [issues][stdl
 
 -   Search for existing [issues][stdlib-issues] and [pull requests][stdlib-pull-requests].
 -   Try some debugging techniques to help isolate the problem, including logging inputs and outputs.
+-   If a function returns a numerically inaccurate result, read the [guide to reporting accuracy bugs][stdlib-accuracy-bugs].
 
 If the source of the problem is a third party package, file a bug report with the relevant package author, rather than on this repository.
 
@@ -75,6 +76,7 @@ Be aware that the `@` symbol tags users on GitHub, so **always** surround packag
 -   read the [Zen of stdlib][stdlib-zen], the design principles from which many project conventions follow.
 -   read and understand the [style guides][stdlib-style-guides].
 -   read and understand the [doctest guide][stdlib-doctest].
+-   read the guide to [choosing a reference implementation][stdlib-reference-implementation], if you are adding or changing a numerical implementation. It covers what your code can follow, how to say where it came from, and which licenses rule a source out.
 
 For instructions on how to setup and configure your environment, be sure to
 
@@ -95,6 +97,7 @@ If you want to contribute a new feature or a breaking change to stdlib, be sure 
 
 If you want to contribute a new package, be sure to
 
+-   read the guide to [adding new packages][stdlib-adding-new-packages], which covers what to find out **before** writing code.
 -   read and follow the [package development guide][stdlib-packages].
 -   read and follow the [REPL text guide][stdlib-repl-text].
 
@@ -160,7 +163,7 @@ And finally, add an `upstream` [remote][git-remotes] to allow syncing changes be
 <!-- run-disable -->
 
 ```bash
-$ git remote add upstream git://github.com/stdlib-js/stdlib.git
+$ git remote add upstream https://github.com/stdlib-js/stdlib.git
 ```
 
 #### Step 2: Initial Setup
@@ -209,6 +212,8 @@ Ensure that you have configured [Git][git] to know your name and email address.
 $ git config --global user.name "Jane Doe"
 $ git config --global user.email "jane.doe@example.com"
 ```
+
+We also recommend [signing your commits][stdlib-signing-commits], so that GitHub can mark them as verified. You only need to set this up once.
 
 Add changed files and commit.
 
@@ -443,6 +448,14 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 [stdlib-development]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
 
 [stdlib-branching]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/branching.md
+
+[stdlib-signing-commits]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/git_cheatsheet.md#signing-commits
+
+[stdlib-accuracy-bugs]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md
+
+[stdlib-reference-implementation]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md
+
+[stdlib-adding-new-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md
 
 [stdlib-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/packages.md
 

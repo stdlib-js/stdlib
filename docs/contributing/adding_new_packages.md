@@ -60,6 +60,8 @@ A list of what another library has and stdlib lacks is a starting point, not a p
 
 stdlib follows well-used references rather than inventing new algorithms. Depending on the namespace, a package's reference may be code from a numerical library, an algorithm from a published paper, or a standard. A package that ports code names what it ports in a `## Notice` comment at the top of its source file, usually `lib/main.js`, with the original copyright notice and license. Many packages instead name their source in their README, often in a References section: the paper the algorithm comes from, or the specification the package implements. Check both in the closest existing packages to see what they follow.
 
+What follows is a summary. The guide to [choosing a reference implementation][stdlib-reference-implementation] has the details, including what to write down about your source and which licenses rule one out.
+
 -   **Say what you'll follow** in your RFC: an implementation and its version, a paper, or a standard. If it isn't what the package's siblings follow, say why.
 -   **Follow it faithfully.** Any difference from the reference needs a reason, stated in the pull request and in a comment in the code. If you think the reference is wrong, say so in your RFC rather than fixing it only in stdlib.
 -   **Check the license.** stdlib is licensed under the Apache License, Version 2.0, and can only port code whose license is compatible with it. Don't port from R or GSL.
@@ -121,6 +123,8 @@ A large error at one of these places isn't always the implementation's fault. Ne
 <section class="links">
 
 [stdlib-packages-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/packages.md
+
+[stdlib-reference-implementation]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md
 
 [stdlib-issues]: https://github.com/stdlib-js/stdlib/issues
 

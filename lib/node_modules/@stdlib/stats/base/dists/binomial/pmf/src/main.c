@@ -23,6 +23,7 @@
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/math/base/special/log1p.h"
 #include "stdlib/math/base/special/exp.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -47,7 +48,7 @@ double stdlib_base_dists_binomial_pmf( const double x, const int32_t n, const do
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( !stdlib_base_is_nonnegative_integer( x ) ) {
 		return 0.0;

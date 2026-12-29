@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/weibull/mode.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
 
@@ -38,7 +39,7 @@ double stdlib_base_dists_weibull_mode( const double k, const double lambda ) {
 		k <= 0.0 ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( k <= 1.0 ) {
 		return 0.0;
