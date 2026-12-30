@@ -54,7 +54,7 @@ We appreciate your interest in contributing to stdlib! Below, we've compiled ans
 
 ## As a first-time contributor to stdlib, where should I start?
 
-We recommend first familiarizing yourself with the stdlib codebase by reading the [contributing][contributing-guide] and [development][development-guide] guides. Once comfortable, you can start by working on a [good first issue][good-first-issues], fixing a bug, or resolving a TODO in the source code. You can browse TODO, FIXME, and OPTIMIZE annotations on the [annotations dashboard][annotations-dashboard].
+We recommend first familiarizing yourself with the stdlib codebase by reading the [contributing][contributing-guide] and [development][development-guide] guides. Once comfortable, you can start by working on a [good first issue][good-first-issues], fixing a bug, or resolving a TODO in the source code. For some initial inspiration, you can browse TODO, FIXME, and OPTIMIZE comments on our ["fixme" dashboard][annotations-dashboard].
 
 <a name="setup-dev-environment"></a>
 
