@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/erlang/cdf.h"
 #include "stdlib/math/base/assert/is_nonnegative_integer.h"
 #include "stdlib/stats/base/dists/gamma/cdf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for an Erlang distribution with shape parameter `k` and rate parameter `lambda` at a value `x`.
@@ -34,7 +35,7 @@
 */
 double stdlib_base_dists_erlang_cdf( const double x, const double k, const double lambda ) {
 	if ( !stdlib_base_is_nonnegative_integer( k ) ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_dists_gamma_cdf( x, k, lambda );
 }

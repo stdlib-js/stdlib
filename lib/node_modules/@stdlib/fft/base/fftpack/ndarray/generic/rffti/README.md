@@ -42,14 +42,12 @@ Initializes a workspace array for performing a real-valued Fourier transform on 
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var Slice = require( '@stdlib/slice/ctor' );
 var slice = require( '@stdlib/ndarray/slice' );
 
 var N = 8;
-var len = scalar2ndarray( N, {
-    'dtype': 'int32'
-});
+var len = new Int32Tensor0D( N );
 
 var w = new Float64Vector( ( 2*N ) + 34 );
 
@@ -119,7 +117,7 @@ The function has the following parameters:
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var rffti = require( '@stdlib/fft/base/fftpack/ndarray/generic/rffti' );
 
@@ -128,9 +126,7 @@ var N = 8;
 var w = new Float64Vector( ( 2*N ) + 34 );
 console.log( ndarray2array( w ) );
 
-var len = scalar2ndarray( N, {
-    'dtype': 'int32'
-});
+var len = new Int32Tensor0D( N );
 
 var out = rffti( [ w, len ] );
 console.log( ndarray2array( out ) );

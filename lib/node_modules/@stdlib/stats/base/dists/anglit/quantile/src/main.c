@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/asin.h"
 #include "stdlib/math/base/special/sqrt.h"
 #include "stdlib/constants/float64/half_pi.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the quantile function for an anglit distribution with location parameter `mu` and scale parameter `sigma` at a probability `p`.
@@ -43,7 +44,7 @@ double stdlib_base_dists_anglit_quantile( const double p, const double mu, const
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( sigma == 0.0 ) {
 		return mu;

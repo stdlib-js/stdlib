@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/hypergeometric/kurtosis.h"
 #include "stdlib/math/base/assert/is_nonnegative_integer.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis of a hypergeometric distribution with parameters `N`, `K`, and `n`.
@@ -45,7 +46,7 @@ double stdlib_base_dists_hypergeometric_kurtosis( const double N, const double K
 		K > N ||
 		n > N
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 
 	// Calculate the numerator: (N-1) * N^2 * [N(N+1) - 6K(N-K) - 6n(N-n)] + 6nK(N-K)(N-n)(5N-6)

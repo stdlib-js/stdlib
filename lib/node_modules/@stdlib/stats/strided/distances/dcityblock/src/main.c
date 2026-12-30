@@ -20,6 +20,7 @@
 #include "stdlib/math/base/special/abs.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Computes the city block (Manhattan) distance between two double-precision floating-point strided arrays.
@@ -56,7 +57,7 @@ double API_SUFFIX(stdlib_strided_dcityblock_ndarray)( const CBLAS_INT N, const d
 	double d;
 
 	if ( N <= 0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	ox = offsetX;
 	oy = offsetY;

@@ -36,16 +36,18 @@ limitations under the License.
 var gnannsumpw = require( '@stdlib/blas/ext/base/gnannsumpw' );
 ```
 
-#### gnannsumpw( N, x, strideX, out, strideOut )
+#### gnannsumpw( N, x, strideX, sum, count )
 
 Computes the sum of strided array elements, ignoring `NaN` values and using pairwise summation.
 
 ```javascript
 var x = [ 1.0, -2.0, NaN, 2.0 ];
-var out = [ 0.0, 0 ];
+var sum = [ 0.0 ];
+var count = [ 0 ];
 
-var v = gnannsumpw( x.length, x, 1, out, 1 );
-// returns [ 1.0, 3 ]
+gnannsumpw( x.length, x, 1, sum, count );
+// sum => [ 1.0 ]
+// count => [ 3 ]
 ```
 
 The function has the following parameters:
@@ -53,17 +55,19 @@ The function has the following parameters:
 -   **N**: number of indexed elements.
 -   **x**: input array.
 -   **strideX**: stride length for `x`.
--   **out**: output array whose first element is the sum and whose second element is the number of non-NaN elements.
--   **strideOut**: stride length for `out`.
+-   **sum**: array containing a single element which is overwritten by the sum.
+-   **count**: array containing a single element which is overwritten by the number of non-NaN elements.
 
 The `N` and stride parameters determine which elements are accessed at runtime. For example, to compute the sum of every other element in the strided array:
 
 ```javascript
 var x = [ 1.0, 2.0, NaN, -7.0, NaN, 3.0, 4.0, 2.0 ];
-var out = [ 0.0, 0 ];
+var sum = [ 0.0 ];
+var count = [ 0 ];
 
-var v = gnannsumpw( 4, x, 2, out, 1 );
-// returns [ 5.0, 2 ]
+gnannsumpw( 4, x, 2, sum, count );
+// sum => [ 5.0 ]
+// count => [ 2 ]
 ```
 
 Note that indexing is relative to the first index. To introduce an offset, use [`typed array`][mdn-typed-array] views.
@@ -76,38 +80,48 @@ var Float64Array = require( '@stdlib/array/float64' );
 var x0 = new Float64Array( [ 2.0, 1.0, NaN, -2.0, -2.0, 2.0, 3.0, 4.0 ] );
 var x1 = new Float64Array( x0.buffer, x0.BYTES_PER_ELEMENT*1 ); // start at 2nd element
 
-var out0 = new Float64Array( 4 );
-var out1 = new Float64Array( out0.buffer, out0.BYTES_PER_ELEMENT*2 ); // start at 3rd element
+var sum = [ 0.0 ];
+var count = [ 0 ];
 
-var v = gnannsumpw( 4, x1, 2, out1, 1 );
-// returns <Float64Array>[ 5.0, 4 ]
+gnannsumpw( 4, x1, 2, sum, count );
+// sum => [ 5.0 ]
+// count => [ 4 ]
 ```
 
-#### gnannsumpw.ndarray( N, x, strideX, offsetX, out, strideOut, offsetOut )
+<!-- lint disable maximum-heading-length -->
+
+#### gnannsumpw.ndarray( N, x, strideX, offsetX, sum, offsetSum, count, offsetCount )
+
+<!-- lint enable maximum-heading-length -->
 
 Computes the sum of strided array elements, ignoring `NaN` values and using pairwise summation and alternative indexing semantics.
 
 ```javascript
 var x = [ 1.0, -2.0, NaN, 2.0 ];
-var out = [ 0.0, 0 ];
+var sum = [ 0.0 ];
+var count = [ 0 ];
 
-var v = gnannsumpw.ndarray( x.length, x, 1, 0, out, 1, 0 );
-// returns [ 1.0, 3 ]
+gnannsumpw.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+// sum => [ 1.0 ]
+// count => [ 3 ]
 ```
 
 The function has the following additional parameters:
 
 -   **offsetX**: starting index for `x`.
--   **offsetOut**: starting index for `out`.
+-   **offsetSum**: index of the element in `sum`.
+-   **offsetCount**: index of the element in `count`.
 
 While [`typed array`][mdn-typed-array] views mandate a view offset based on the underlying buffer, the offset parameters support indexing semantics based on starting indices. For example, to calculate the sum of every other element starting from the second element:
 
 ```javascript
 var x = [ 2.0, 1.0, NaN, -2.0, -2.0, 2.0, 3.0, 4.0 ];
-var out = [ 0.0, 0.0, 0.0, 0.0 ];
+var sum = [ 0.0, 0.0 ];
+var count = [ 0, 0, 0 ];
 
-var v = gnannsumpw.ndarray( 4, x, 2, 1, out, 2, 1 );
-// returns [ 0.0, 5.0, 0.0, 4.0 ]
+gnannsumpw.ndarray( 4, x, 2, 1, sum, 1, count, 2 );
+// sum => [ 0.0, 5.0 ]
+// count => [ 0, 0, 4 ]
 ```
 
 </section>
@@ -118,7 +132,7 @@ var v = gnannsumpw.ndarray( 4, x, 2, 1, out, 2, 1 );
 
 ## Notes
 
--   If `N <= 0`, both functions return a sum equal to `0.0`.
+-   If `N <= 0`, both functions set the sum to `0.0` and the number of non-NaN elements to `0`.
 -   In general, pairwise summation is more numerically stable than ordinary recursive summation (i.e., "simple" summation), with slightly worse performance. While not the most numerically stable summation technique (e.g., compensated summation techniques such as the Kahan–Babuška-Neumaier algorithm are generally more numerically stable), pairwise summation strikes a reasonable balance between numerical stability and performance. If either numerical stability or performance is more desirable for your use case, consider alternative summation techniques.
 -   Both functions support array-like objects having getter and setter accessors for array element access (e.g., [`@stdlib/array/base/accessor`][@stdlib/array/base/accessor]).
 -   Depending on the environment, the typed versions ([`dnannsumpw`][@stdlib/blas/ext/base/dnannsumpw], [`snannsumpw`][@stdlib/blas/ext/base/snannsumpw], etc.) are likely to be significantly more performant.
@@ -149,9 +163,11 @@ function rand() {
 var x = filledarrayBy( 10, 'generic', rand );
 console.log( x );
 
-var out = [ 0.0, 0 ];
-gnannsumpw( x.length, x, 1, out, 1 );
-console.log( out );
+var sum = [ 0.0 ];
+var count = [ 0 ];
+gnannsumpw( x.length, x, 1, sum, count );
+console.log( sum );
+console.log( count );
 ```
 
 </section>
