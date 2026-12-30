@@ -46,7 +46,7 @@ double stdlib_base_dists_gumbel_logpdf( const double x, const double mu, const d
 		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x == STDLIB_CONSTANT_FLOAT64_NINF ) {
-		return 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NINF;
 	}
 	z = ( x - mu ) / beta;
 	return -z -stdlib_base_exp( -z ) -stdlib_base_ln( beta );
