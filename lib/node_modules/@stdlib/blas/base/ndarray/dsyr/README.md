@@ -45,18 +45,15 @@ Performs the symmetric rank 1 operation `A = alpha*x*x^T + A`, where `alpha` is 
 ```javascript
 var Float64Matrix = require( '@stdlib/ndarray/matrix/float64' );
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0 ] );
 var A = new Float64Matrix( [ [ 1.0, 2.0, 3.0 ], [ 2.0, 1.0, 2.0 ], [ 3.0, 2.0, 1.0 ] ] );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 1.0, {
-    'dtype': 'float64'
-});
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float64Tensor0D( 1.0 );
 
 var y = dsyr( [ x, A, uplo, alpha ] );
 // returns <ndarray>[ [ 2.0, 4.0, 6.0 ], [ 2.0, 5.0, 8.0 ], [ 3.0, 2.0, 10.0 ] ]
@@ -93,7 +90,8 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
 var zeros = require( '@stdlib/ndarray/zeros' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var dsyr = require( '@stdlib/blas/base/ndarray/dsyr' );
@@ -105,10 +103,8 @@ var opts = {
 var x = discreteUniform( [ 3 ], 0, 10, opts );
 var A = zeros( [ 3, 3 ], opts );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 1.0, opts );
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float64Tensor0D( 1.0 );
 
 var out = dsyr( [ x, A, uplo, alpha ] );
 console.log( ndarray2array( out ) );

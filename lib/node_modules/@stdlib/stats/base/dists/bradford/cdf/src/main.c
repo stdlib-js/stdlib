@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/bradford/cdf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/log1p.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a Bradford distribution with shape parameter `c` at a value `x`.
@@ -37,7 +38,7 @@ double stdlib_base_dists_bradford_cdf( const double x, const double c ) {
 		stdlib_base_is_nan( c ) ||
 		c <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x <= 0.0 ) {
 		return 0.0;

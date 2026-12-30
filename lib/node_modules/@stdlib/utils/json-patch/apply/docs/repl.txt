@@ -1,0 +1,52 @@
+
+{{alias}}( document, operations )
+    Applies a JSON Patch to a document immutably and atomically.
+
+    The function validates the structure of the operations array before
+    applying any operation. The function validates each JSON Pointer when
+    applying the corresponding operation.
+
+    Operations are applied sequentially in array order. The following
+    operations are supported: 'add', 'remove', 'replace', 'move', 'copy', and
+    'assert'.
+
+    The function does not mutate the input document. Only objects and arrays
+    along each target path are shallow-cloned. All other subtrees retain their
+    original references (structural sharing).
+
+    As no operation mutates its input, the input document is left untouched
+    when any operation fails (i.e., the patch is applied atomically).
+
+    If a document is neither an object nor an array, only operations whose JSON
+    Pointers all reference the document root can succeed.
+
+    `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent
+    prototype pollution.
+
+    Parameters
+    ----------
+    document: any
+        Source JSON document.
+
+    operations: Array<Object>
+        JSON Patch operations.
+
+    Returns
+    -------
+    out: any
+        New document.
+
+    Examples
+    --------
+    > var doc = { 'foo': 'bar' };
+    > var ops = [ { 'op': 'replace', 'path': '/foo', 'value': 'baz' } ];
+    > var out = {{alias}}( doc, ops )
+    { 'foo': 'baz' }
+    > doc = { 'foo': [ 1, 2, 3 ] };
+    > ops = [ { 'op': 'add', 'path': '/foo/-', 'value': 4 } ];
+    > out = {{alias}}( doc, ops )
+    { 'foo': [ 1, 2, 3, 4 ] }
+
+    See Also
+    --------
+

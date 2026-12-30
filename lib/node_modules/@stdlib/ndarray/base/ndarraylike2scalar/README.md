@@ -45,9 +45,9 @@ var ndarraylike2scalar = require( '@stdlib/ndarray/base/ndarraylike2scalar' );
 Converts an ndarray-like object to a scalar value.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 
-var arr = scalar2ndarray( 1.0 );
+var arr = new Float64Tensor0D( 1.0 );
 // returns <ndarray>
 
 var out = ndarraylike2scalar( arr );

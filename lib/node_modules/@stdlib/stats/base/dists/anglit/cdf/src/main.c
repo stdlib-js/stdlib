@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/anglit/cdf.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/special/sin.h"
 #include "stdlib/math/base/special/abs2.h"
 #include "stdlib/constants/float64/pi.h"
@@ -45,7 +46,7 @@ double stdlib_base_dists_anglit_cdf( const double x, const double mu, const doub
 		stdlib_base_is_nan( sigma ) ||
 		sigma <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 
 	// Standardize

@@ -21,6 +21,7 @@
 #include "stdlib/math/base/assert/is_nonnegative_integer.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/math/base/special/expm1.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the probability mass function (PMF) for a Planck distribution with shape parameter `lambda`.
@@ -35,7 +36,7 @@
 */
 double stdlib_base_dists_planck_pmf( const double x, const double lambda ) {
 	if ( stdlib_base_is_nan( x ) || stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( !stdlib_base_is_nonnegative_integer( x ) ) {
 		return 0.0;

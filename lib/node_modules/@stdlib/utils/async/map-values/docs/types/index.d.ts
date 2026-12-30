@@ -180,7 +180,7 @@ interface MapValuesAsync {
 	* // Define a callback which handles errors:
 	* function done( error, out ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( out );
 	* }
@@ -237,7 +237,7 @@ interface MapValuesAsync {
 	* // Define a callback which handles errors:
 	* function done( error, out ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( out );
 	* }
@@ -302,7 +302,7 @@ interface MapValuesAsync {
 	* // Define a callback which handles errors:
 	* function done( error, out ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( out );
 	* }
@@ -357,7 +357,7 @@ interface MapValuesAsync {
 	* // Define a callback which handles errors:
 	* function done( error, out ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( out );
 	* }
@@ -405,7 +405,7 @@ interface MapValuesAsync {
 * // Define a callback which handles errors:
 * function done( error, out ) {
 *     if ( error ) {
-*         throw error;
+*         return console.error( error.message );
 *     }
 *     console.log( out );
 * }

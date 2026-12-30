@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/sqrt.h"
 #include "stdlib/constants/float64/pinf.h"
 #include "stdlib/constants/float64/ninf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the skewness of a Bernoulli distribution with success probability `p`.
@@ -38,7 +39,7 @@ double stdlib_base_dists_bernoulli_skewness( const double p ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( p == 0.0 ) {
 		return STDLIB_CONSTANT_FLOAT64_PINF;

@@ -20,6 +20,7 @@
 #include "stdlib/blas/ext/base/ssumpw.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the variance of a single-precision floating-point strided array using a two-pass algorithm.
@@ -67,7 +68,7 @@ float API_SUFFIX(stdlib_strided_svariancepn_ndarray)( const CBLAS_INT N, const f
 	dN = (double)N;
 	n = dN - (double)correction;
 	if ( N <= 0 || n <= 0.0f ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return 0.0f;

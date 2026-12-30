@@ -36,6 +36,7 @@
 #include "stdlib/number/float32/base/from_word.h"
 #include "stdlib/number/float32/base/to_word.h"
 #include "stdlib/constants/float32/abs_mask.h"
+#include "stdlib/constants/float32/nan.h"
 #include <stdint.h>
 
 static const float ALMOST_PI = 3.1415925026e+00f;  // 0 10000000 10010010000111111011010 => 0x40490fda
@@ -97,7 +98,7 @@ float stdlib_base_acosf( const float x ) {
 	float c;
 
 	if ( stdlib_base_is_nanf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	// Reinterpret the input value as a 32-bit integer word:
 	stdlib_base_float32_to_word( x, &uhx );
@@ -117,7 +118,7 @@ float stdlib_base_acosf( const float x ) {
 			// Case: x == -1
 			return ALMOST_PI + ( 2.0f * PIO2_LO ); // acos(-1) = π
 		}
-		return 0.0f / 0.0f; // NaN as |x|>1 is outside the domain of acos
+		return STDLIB_CONSTANT_FLOAT32_NAN; // |x|>1 is outside the domain of acos
 	}
 	// Case: |x| < 0.5
 	if ( ix < ONE_HALF ) {

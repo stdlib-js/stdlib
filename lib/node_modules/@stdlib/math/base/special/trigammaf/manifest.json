@@ -40,7 +40,8 @@
         "@stdlib/math/base/special/floorf",
         "@stdlib/math/base/special/sinpif",
         "@stdlib/math/base/special/absf",
-        "@stdlib/constants/float32/pi-squared"
+        "@stdlib/constants/float32/pi-squared",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -57,7 +58,8 @@
         "@stdlib/math/base/special/floorf",
         "@stdlib/math/base/special/sinpif",
         "@stdlib/math/base/special/absf",
-        "@stdlib/constants/float32/pi-squared"
+        "@stdlib/constants/float32/pi-squared",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -74,7 +76,8 @@
         "@stdlib/math/base/special/floorf",
         "@stdlib/math/base/special/sinpif",
         "@stdlib/math/base/special/absf",
-        "@stdlib/constants/float32/pi-squared"
+        "@stdlib/constants/float32/pi-squared",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]

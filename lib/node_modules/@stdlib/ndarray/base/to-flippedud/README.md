@@ -92,6 +92,8 @@ The function accepts the following arguments:
 
 ## Examples
 
+<!-- eslint no-undef: "error" -->
+
 ```javascript
 var array = require( '@stdlib/ndarray/array' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );

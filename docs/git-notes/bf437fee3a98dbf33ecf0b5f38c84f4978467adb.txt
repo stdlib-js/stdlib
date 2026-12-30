@@ -1,0 +1,8 @@
+---
+type: amend-message
+---
+docs: use dedicated zero-dimensional tensor constructor in `blas/base/ndarray/dgemm`
+
+PR-URL: https://github.com/stdlib-js/stdlib/pull/16793
+Reviewed-by: Athan Reines <kgryte@gmail.com>
+Ref: https://github.com/stdlib-js/stdlib/issues/16654

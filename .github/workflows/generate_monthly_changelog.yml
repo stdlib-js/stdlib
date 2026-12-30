@@ -40,6 +40,9 @@ jobs:
     # Define a display name:
     name: 'Generate Monthly Changelog'
 
+    # Ensure the job does not run on forks:
+    if: github.repository == 'stdlib-js/stdlib'
+
     # Define the type of virtual host machine:
     runs-on: ubuntu-latest
 

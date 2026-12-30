@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/weibull/median.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
 #include "stdlib/constants/float64/ln_two.h"
@@ -39,7 +40,7 @@ double stdlib_base_dists_weibull_median( const double k, const double lambda ) {
 		k <= 0.0 ||
 		lambda <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return lambda * stdlib_base_pow( STDLIB_CONSTANT_FLOAT64_LN2, 1.0/k );
 }

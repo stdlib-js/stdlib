@@ -18,6 +18,7 @@
 
 #include "stdlib/math/base/special/pdifff.h"
 #include "stdlib/math/base/assert/is_nanf.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Returns the positive difference between `x` and `y`.
@@ -36,7 +37,7 @@
 */
 float stdlib_base_pdifff( const float x, const float y ) {
 	if ( stdlib_base_is_nanf( x ) || stdlib_base_is_nanf( y ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( x > y ) {
 		return x - y;

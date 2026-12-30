@@ -33,10 +33,10 @@
     > var abuf = [ [ 1.0, 2.0, 3.0 ], [ 2.0, 1.0, 2.0 ], [ 3.0, 2.0, 1.0 ] ];
     > var A = new {{alias:@stdlib/ndarray/matrix/float32}}( abuf );
 
-    > var uplo = {{alias:@stdlib/ndarray/from-scalar}}( 'upper' );
+    > var re = {{alias:@stdlib/blas/base/matrix-triangle-resolve-enum}};
+    > var uplo = new {{alias:@stdlib/ndarray/tensor0d/int32}}( re( 'upper' ) );
 
-    > var opts = { 'dtype': 'float32' };
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 2.0, opts );
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 2.0 );
 
     > {{alias}}( [ x, y, A, uplo, alpha ] );
     > A

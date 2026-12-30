@@ -57,6 +57,7 @@ benchmark-c:
 		BLAS_DIR="$(BLAS_DIR)" \
 		CEPHES="$(DEPS_CEPHES_BUILD_OUT)" \
 		CEPHES_SRC="$(DEPS_CEPHES_SRC)" \
+		FFTPACK_SRC="$(DEPS_FFTPACK_SRC)" \
 		"${compile_c_benchmark_bin}" $$file && \
 		$(MAKE) run || exit 1; \
 	done
@@ -93,6 +94,7 @@ benchmark-c-files:
 		BLAS_DIR="$(BLAS_DIR)" \
 		CEPHES="$(DEPS_CEPHES_BUILD_OUT)" \
 		CEPHES_SRC="$(DEPS_CEPHES_SRC)" \
+		FFTPACK_SRC="$(DEPS_FFTPACK_SRC)" \
 		"${compile_c_benchmark_bin}" $$file && \
 		$(MAKE) run || exit 1; \
 	done

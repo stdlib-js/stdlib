@@ -23,6 +23,7 @@
 #include "stdlib/math/base/special/gcdf.h"
 #include "stdlib/constants/float32/pinf.h"
 #include "stdlib/constants/float32/max_safe_integer.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the binomial coefficient of two integers as a single-precision floating-point number.
@@ -47,7 +48,7 @@ float stdlib_base_binomcoeff( const float n, const float k ) {
 	float s;
 
 	if ( !stdlib_base_is_integerf( n ) || !stdlib_base_is_integerf( k ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( k < 0 ) {
 		return 0.0f;

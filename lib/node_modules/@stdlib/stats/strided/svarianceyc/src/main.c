@@ -19,6 +19,7 @@
 #include "stdlib/stats/strided/svarianceyc.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Computes the variance of a single-precision floating-point strided array using a one-pass algorithm proposed by Youngs and Cramer.
@@ -64,7 +65,7 @@ float API_SUFFIX(stdlib_strided_svarianceyc_ndarray)( const CBLAS_INT N, const f
 
 	n = (double)N - (double)correction;
 	if ( N <= 0 || n <= 0.0f ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return 0.0f;
