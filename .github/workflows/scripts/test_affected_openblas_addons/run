@@ -27,7 +27,7 @@
 # Environment variables:
 #
 #   ADDONS_FILE       Path to a newline-delimited list of pre-resolved add-on package names.
-#   BLAS_DIR          Optional path to a built OpenBLAS directory (default: `make inspect.DEPS_OPENBLAS_BUILD_OUT`).
+#   BLAS_DIR          Optional path to a built OpenBLAS directory.
 #   CC                Optional C compiler override forwarded to Make.
 #   CLEAN_ADDONS      Set to `0` to keep compiled add-on output after verification and testing (default: `1`).
 #   CXX               Optional C++ compiler override forwarded to Make.
@@ -45,7 +45,7 @@
 #   PUSH_FIRST_COMMIT Oldest commit SHA in a new-branch push used by `--resolve-ci`.
 #   SHARD_INDEX       1-based shard index to test (default: `1`).
 #   SHARD_TOTAL       Total number of round-robin shards (default: `1`).
-#   TAP_MIN           Optional TAP formatter command or path (default: `make inspect.TAP_MIN`).
+#   TAP_MIN           Optional TAP formatter command or path.
 
 # Ensure that pipelines fail on error and ERR traps propagate into functions:
 set -Eo pipefail
@@ -309,7 +309,7 @@ clean_build_artifacts() {
 	fi
 }
 
-# Verifies that a compiled native add-on exists, links against `libopenblas`, resolves all symbols eagerly via `RTLD_NOW`, and loads via `lib/native.js`.
+# Verifies a compiled native add-on.
 #
 # $1 - repository root directory
 # $2 - package name
