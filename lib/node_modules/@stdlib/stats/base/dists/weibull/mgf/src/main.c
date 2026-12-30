@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/weibull/mgf.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/gamma.h"
 #include "stdlib/constants/float64/eps.h"
@@ -46,7 +47,7 @@ double stdlib_base_dists_weibull_mgf( const double t, const double k, const doub
 		k <= 0.0 ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	sum = 1.0;
 	c = 1.0;

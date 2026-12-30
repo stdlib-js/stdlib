@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/pareto-type1/skewness.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the skewness of a Pareto (Type I) distribution.
@@ -38,7 +39,7 @@ double stdlib_base_dists_pareto_type1_skewness( const double alpha, const double
 		stdlib_base_is_nan( beta ) ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 2.0 * ( 1.0+alpha ) / ( alpha-3.0 ) * stdlib_base_sqrt( ( alpha-2.0 ) / alpha );
 }

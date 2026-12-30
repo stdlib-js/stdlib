@@ -1,5 +1,5 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100ex" height="10.009ex" style="vertical-align: -7.005ex; max-width: 600px;" viewBox="0 -1293.7 43055.4 4309.5" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" aria-labelledby="MathJax-SVG-1-Title">
-<title id="MathJax-SVG-1-Title">h left-parenthesis upper X right-parenthesis equals ln left-parenthesis StartFraction d 2 Over d 1 EndFraction normal upper Gamma left-parenthesis StartFraction d 1 Over 2 EndFraction right-parenthesis normal upper Gamma left-parenthesis StartFraction d 2 Over 2 EndFraction right-parenthesis normal upper Gamma left-parenthesis StartFraction d 1 plus d 2 Over 2 EndFraction right-parenthesis right-parenthesis plus left-parenthesis 1 minus StartFraction d 1 Over 2 EndFraction right-parenthesis normal upper Psi left-parenthesis StartFraction d 1 Over 2 EndFraction right-parenthesis plus left-parenthesis 1 minus StartFraction d 2 Over 2 EndFraction right-parenthesis normal upper Psi left-parenthesis StartFraction d 2 Over 2 EndFraction right-parenthesis plus StartFraction d 1 plus d 2 Over 2 EndFraction normal upper Psi left-parenthesis StartFraction d 1 plus d 2 Over 2 EndFraction right-parenthesis</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100ex" height="15.343ex" style="vertical-align: -9.671ex; max-width: 60000px;" viewBox="0 -2441.8 43055.4 6605.8" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" aria-labelledby="MathJax-SVG-1-Title">
+<title id="MathJax-SVG-1-Title">h left-parenthesis upper X right-parenthesis equals ln left-parenthesis StartFraction d 2 Over d 1 EndFraction StartStartFraction normal upper Gamma left-parenthesis StartFraction d 1 Over 2 EndFraction right-parenthesis normal upper Gamma left-parenthesis StartFraction d 2 Over 2 EndFraction right-parenthesis OverOver normal upper Gamma left-parenthesis StartFraction d 1 plus d 2 Over 2 EndFraction right-parenthesis EndEndFraction right-parenthesis plus left-parenthesis 1 minus StartFraction d 1 Over 2 EndFraction right-parenthesis normal upper Psi left-parenthesis StartFraction d 1 Over 2 EndFraction right-parenthesis minus left-parenthesis 1 plus StartFraction d 2 Over 2 EndFraction right-parenthesis normal upper Psi left-parenthesis StartFraction d 2 Over 2 EndFraction right-parenthesis plus StartFraction d 1 plus d 2 Over 2 EndFraction normal upper Psi left-parenthesis StartFraction d 1 plus d 2 Over 2 EndFraction right-parenthesis</title>
 <defs aria-hidden="true">
 <path stroke-width="1" id="E1-MJMATHI-68" d="M137 683Q138 683 209 688T282 694Q294 694 294 685Q294 674 258 534Q220 386 220 383Q220 381 227 388Q288 442 357 442Q411 442 444 415T478 336Q478 285 440 178T402 50Q403 36 407 31T422 26Q450 26 474 56T513 138Q516 149 519 151T535 153Q555 153 555 145Q555 144 551 130Q535 71 500 33Q466 -10 419 -10H414Q367 -10 346 17T325 74Q325 90 361 192T398 345Q398 404 354 404H349Q266 404 205 306L198 293L164 158Q132 28 127 16Q114 -11 83 -11Q69 -11 59 -2T48 16Q48 30 121 320L195 616Q195 629 188 632T149 637H128Q122 643 122 645T124 664Q129 683 137 683Z"></path>
 <path stroke-width="1" id="E1-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path>
@@ -15,11 +15,17 @@
 <path stroke-width="1" id="E1-MJSZ2-28" d="M180 96T180 250T205 541T266 770T353 944T444 1069T527 1150H555Q561 1144 561 1141Q561 1137 545 1120T504 1072T447 995T386 878T330 721T288 513T272 251Q272 133 280 56Q293 -87 326 -209T399 -405T475 -531T536 -609T561 -640Q561 -643 555 -649H527Q483 -612 443 -568T353 -443T266 -270T205 -41Z"></path>
 <path stroke-width="1" id="E1-MJSZ2-29" d="M35 1138Q35 1150 51 1150H56H69Q113 1113 153 1069T243 944T330 771T391 541T416 250T391 -40T330 -270T243 -443T152 -568T69 -649H56Q43 -649 39 -647T35 -637Q65 -607 110 -548Q283 -316 316 56Q324 133 324 251Q324 368 316 445Q278 877 48 1123Q36 1137 35 1138Z"></path>
 <path stroke-width="1" id="E1-MJMAIN-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path>
+<path stroke-width="1" id="E1-MJSZ4-239B" d="M837 1154Q843 1148 843 1145Q843 1141 818 1106T753 1002T667 841T574 604T494 299Q417 -84 417 -609Q417 -641 416 -647T411 -654Q409 -655 366 -655Q299 -655 297 -654Q292 -652 292 -643T291 -583Q293 -400 304 -242T347 110T432 470T574 813T785 1136Q787 1139 790 1142T794 1147T796 1150T799 1152T802 1153T807 1154T813 1154H819H837Z"></path>
+<path stroke-width="1" id="E1-MJSZ4-239D" d="M843 -635Q843 -638 837 -644H820Q801 -644 800 -643Q792 -635 785 -626Q684 -503 605 -363T473 -75T385 216T330 518T302 809T291 1093Q291 1144 291 1153T296 1164Q298 1165 366 1165Q409 1165 411 1164Q415 1163 416 1157T417 1119Q417 529 517 109T833 -617Q843 -631 843 -635Z"></path>
+<path stroke-width="1" id="E1-MJSZ4-239C" d="M413 -9Q412 -9 407 -9T388 -10T354 -10Q300 -10 297 -9Q294 -8 293 -5Q291 5 291 127V300Q291 602 292 605L296 609Q298 610 366 610Q382 610 392 610T407 610T412 609Q416 609 416 592T417 473V127Q417 -9 413 -9Z"></path>
+<path stroke-width="1" id="E1-MJSZ4-239E" d="M31 1143Q31 1154 49 1154H59Q72 1154 75 1152T89 1136Q190 1013 269 873T401 585T489 294T544 -8T572 -299T583 -583Q583 -634 583 -643T577 -654Q575 -655 508 -655Q465 -655 463 -654Q459 -653 458 -647T457 -609Q457 -58 371 340T100 1037Q87 1059 61 1098T31 1143Z"></path>
+<path stroke-width="1" id="E1-MJSZ4-23A0" d="M56 -644H50Q31 -644 31 -635Q31 -632 37 -622Q69 -579 100 -527Q286 -228 371 170T457 1119Q457 1161 462 1164Q464 1165 520 1165Q575 1165 577 1164Q582 1162 582 1153T583 1093Q581 910 570 752T527 400T442 40T300 -303T89 -626Q78 -640 75 -642T61 -644H56Z"></path>
+<path stroke-width="1" id="E1-MJSZ4-239F" d="M579 -9Q578 -9 573 -9T554 -10T520 -10Q466 -10 463 -9Q460 -8 459 -5Q457 5 457 127V300Q457 602 458 605L462 609Q464 610 532 610Q548 610 558 610T573 610T578 609Q582 609 582 592T583 473V127Q583 -9 579 -9Z"></path>
 <path stroke-width="1" id="E1-MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path>
 <path stroke-width="1" id="E1-MJMAIN-3A8" d="M340 622Q338 623 335 625T331 629T325 631T314 634T298 635T274 636T239 637H212V683H224Q248 680 389 680T554 683H566V637H539Q479 637 464 635T439 622L438 407Q438 192 439 192Q443 193 449 195T474 207T507 232T536 276T557 344Q560 365 562 417T573 493Q587 536 620 544Q627 546 671 546H715L722 540V515Q714 509 708 509Q680 505 671 476T658 392T644 307Q599 177 451 153L438 151V106L439 61Q446 54 451 52T476 48T539 46H566V0H554Q530 3 389 3T224 0H212V46H239Q259 46 273 46T298 47T314 48T325 51T331 54T335 57T340 61V151Q126 178 117 406Q115 503 69 509Q55 509 55 526Q55 541 59 543T86 546H107H120Q150 546 161 543T184 528Q198 514 204 493Q212 472 213 420T226 316T272 230Q287 216 303 207T330 194L339 192Q340 192 340 407V622Z"></path>
 </defs>
 <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)" aria-hidden="true">
-<g transform="translate(12700,0)">
+<g transform="translate(14500,0)">
  <use xlink:href="#E1-MJMATHI-68" x="0" y="0"></use>
 <g transform="translate(743,0)">
  <use xlink:href="#E1-MJMAIN-28" x="0" y="0"></use>
@@ -32,8 +38,14 @@
  <use xlink:href="#E1-MJMAIN-6E" x="278" y="0"></use>
 </g>
 <g transform="translate(4543,0)">
- <use xlink:href="#E1-MJSZ2-28"></use>
-<g transform="translate(597,0)">
+<g transform="translate(0,2320)">
+ <use xlink:href="#E1-MJSZ4-239B" x="0" y="-1156"></use>
+<g transform="translate(0,-2367.89525682183) scale(1,0.9916452648475121)">
+ <use xlink:href="#E1-MJSZ4-239C"></use>
+</g>
+ <use xlink:href="#E1-MJSZ4-239D" x="0" y="-3496"></use>
+</g>
+<g transform="translate(875,0)">
 <g transform="translate(120,0)">
 <rect stroke="none" width="846" height="60" x="0" y="220"></rect>
 <g transform="translate(60,584)">
@@ -46,8 +58,12 @@
 </g>
 </g>
 </g>
- <use xlink:href="#E1-MJMAIN-393" x="1683" y="0"></use>
-<g transform="translate(2475,0)">
+<g transform="translate(1961,0)">
+<g transform="translate(120,0)">
+<rect stroke="none" width="6433" height="60" x="0" y="220"></rect>
+<g transform="translate(60,1169)">
+ <use xlink:href="#E1-MJMAIN-393" x="0" y="0"></use>
+<g transform="translate(792,0)">
  <use xlink:href="#E1-MJSZ2-28"></use>
 <g transform="translate(597,0)">
 <g transform="translate(120,0)">
@@ -61,8 +77,8 @@
 </g>
  <use xlink:href="#E1-MJSZ2-29" x="1683" y="-1"></use>
 </g>
- <use xlink:href="#E1-MJMAIN-393" x="4923" y="0"></use>
-<g transform="translate(5715,0)">
+ <use xlink:href="#E1-MJMAIN-393" x="3239" y="0"></use>
+<g transform="translate(4032,0)">
  <use xlink:href="#E1-MJSZ2-28"></use>
 <g transform="translate(597,0)">
 <g transform="translate(120,0)">
@@ -76,8 +92,10 @@
 </g>
  <use xlink:href="#E1-MJSZ2-29" x="1683" y="-1"></use>
 </g>
- <use xlink:href="#E1-MJMAIN-393" x="8163" y="0"></use>
-<g transform="translate(8955,0)">
+</g>
+<g transform="translate(1041,-1170)">
+ <use xlink:href="#E1-MJMAIN-393" x="0" y="0"></use>
+<g transform="translate(792,0)">
  <use xlink:href="#E1-MJSZ2-28"></use>
 <g transform="translate(597,0)">
 <g transform="translate(120,0)">
@@ -96,10 +114,19 @@
 </g>
  <use xlink:href="#E1-MJSZ2-29" x="2960" y="-1"></use>
 </g>
- <use xlink:href="#E1-MJSZ2-29" x="12513" y="-1"></use>
 </g>
 </g>
-<g transform="translate(8974,-2232)">
+</g>
+<g transform="translate(8634,2320)">
+ <use xlink:href="#E1-MJSZ4-239E" x="0" y="-1155"></use>
+<g transform="translate(0,-2367.8759951845905) scale(1,0.9932504012841092)">
+ <use xlink:href="#E1-MJSZ4-239F"></use>
+</g>
+ <use xlink:href="#E1-MJSZ4-23A0" x="0" y="-3496"></use>
+</g>
+</g>
+</g>
+<g transform="translate(8974,-3402)">
  <use xlink:href="#E1-MJMAIN-2B" x="0" y="0"></use>
 <g transform="translate(1000,0)">
  <use xlink:href="#E1-MJSZ2-28"></use>
@@ -132,11 +159,11 @@
 </g>
  <use xlink:href="#E1-MJSZ2-29" x="1683" y="-1"></use>
 </g>
- <use xlink:href="#E1-MJMAIN-2B" x="8620" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2212" x="8620" y="0"></use>
 <g transform="translate(9621,0)">
  <use xlink:href="#E1-MJSZ2-28"></use>
  <use xlink:href="#E1-MJMAIN-31" x="597" y="0"></use>
- <use xlink:href="#E1-MJMAIN-2212" x="1320" y="0"></use>
+ <use xlink:href="#E1-MJMAIN-2B" x="1320" y="0"></use>
 <g transform="translate(2320,0)">
 <g transform="translate(120,0)">
 <rect stroke="none" width="846" height="60" x="0" y="220"></rect>

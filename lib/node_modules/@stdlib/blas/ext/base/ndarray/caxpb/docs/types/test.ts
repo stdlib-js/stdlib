@@ -19,8 +19,7 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
-import Complex64 = require( '@stdlib/complex/float32/ctor' );
+import Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
 import caxpb = require( './index' );
 
 
@@ -31,12 +30,8 @@ import caxpb = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'complex64'
 	});
-	const alpha = scalar2ndarray( new Complex64( 2.0, 0.0 ), {
-		'dtype': 'complex64'
-	});
-	const beta = scalar2ndarray( new Complex64( 1.0, 0.0 ), {
-		'dtype': 'complex64'
-	});
+	const alpha = new Complex64Tensor0D( 2.0, 0.0 );
+	const beta = new Complex64Tensor0D( 1.0, 0.0 );
 
 	caxpb( [ x, alpha, beta ] ); // $ExpectType complex64ndarray
 }
@@ -59,12 +54,8 @@ import caxpb = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'complex64'
 	});
-	const alpha = scalar2ndarray( new Complex64( 2.0, 0.0 ), {
-		'dtype': 'complex64'
-	});
-	const beta = scalar2ndarray( new Complex64( 1.0, 0.0 ), {
-		'dtype': 'complex64'
-	});
+	const alpha = new Complex64Tensor0D( 2.0, 0.0 );
+	const beta = new Complex64Tensor0D( 1.0, 0.0 );
 
 	caxpb(); // $ExpectError
 	caxpb( [ x, alpha, beta ], {} ); // $ExpectError

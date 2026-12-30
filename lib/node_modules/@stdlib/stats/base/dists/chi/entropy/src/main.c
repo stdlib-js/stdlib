@@ -20,6 +20,7 @@
 #include "stdlib/math/base/special/digamma.h"
 #include "stdlib/math/base/special/gammaln.h"
 #include "stdlib/constants/float64/ln_two.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 
 /**
@@ -34,7 +35,7 @@
 */
 double stdlib_base_dists_chi_entropy( const double k ) {
 	if ( stdlib_base_is_nan( k ) || k <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	double kh = k / 2.0;
 	return stdlib_base_gammaln( kh ) + ( 0.5 * ( k - STDLIB_CONSTANT_FLOAT64_LN2 - ( ( k - 1.0 ) * stdlib_base_digamma( kh ) ) ) );

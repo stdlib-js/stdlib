@@ -18,9 +18,10 @@
 
 /* eslint-disable space-in-parens */
 
-import Complex64 = require( '@stdlib/complex/float32/ctor' );
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+import Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+import BooleanTensor0D = require( '@stdlib/ndarray/tensor0d/bool' );
 import clogspace = require( './index' );
 
 
@@ -31,18 +32,10 @@ import clogspace = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'complex64'
 	});
-	const base = scalar2ndarray( 10.0, {
-		'dtype': 'float32'
-	});
-	const strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-		'dtype': 'complex64'
-	});
-	const stp = scalar2ndarray( new Complex64( 9.0, 1.0 ), {
-		'dtype': 'complex64'
-	});
-	const endpoint = scalar2ndarray( true, {
-		'dtype': 'bool'
-	});
+	const base = new Float32Tensor0D( 10.0 );
+	const strt = new Complex64Tensor0D( 0.0, 0.0 );
+	const stp = new Complex64Tensor0D( 9.0, 1.0 );
+	const endpoint = new BooleanTensor0D( true );
 
 	clogspace( [ x, base, strt, stp, endpoint ] ); // $ExpectType complex64ndarray
 }
@@ -65,18 +58,10 @@ import clogspace = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'complex64'
 	});
-	const base = scalar2ndarray( 10.0, {
-		'dtype': 'float32'
-	});
-	const strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-		'dtype': 'complex64'
-	});
-	const stp = scalar2ndarray( new Complex64( 9.0, 1.0 ), {
-		'dtype': 'complex64'
-	});
-	const endpoint = scalar2ndarray( true, {
-		'dtype': 'bool'
-	});
+	const base = new Float32Tensor0D( 10.0 );
+	const strt = new Complex64Tensor0D( 0.0, 0.0 );
+	const stp = new Complex64Tensor0D( 9.0, 1.0 );
+	const endpoint = new BooleanTensor0D( true );
 
 	clogspace(); // $ExpectError
 	clogspace( [ x, base, strt, stp, endpoint ], {} ); // $ExpectError

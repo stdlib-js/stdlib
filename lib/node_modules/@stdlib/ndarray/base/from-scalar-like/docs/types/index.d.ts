@@ -44,16 +44,13 @@ type InputArray<T> = typedndarray<T> | genericndarray<T>;
 * // returns <ndarray>
 *
 * var y = scalar2ndarrayLike( x, 1.0 );
-* // returns <ndarray>
+* // returns <ndarray>[ 1.0 ]
 *
 * var sh = getShape( y );
 * // returns []
 *
 * var dt = String( getDType( y ) );
 * // returns 'float64'
-*
-* var v = y.get();
-* // returns 1.0
 */
 declare function scalar2ndarrayLike<T = unknown, U extends InputArray<T> = InputArray<T>>( x: U, value: T ): U;
 
@@ -80,16 +77,13 @@ declare function scalar2ndarrayLike<T = unknown, U extends InputArray<T> = Input
 * var v = new Complex128( 1.0, 2.0 );
 *
 * var y = scalar2ndarrayLike( x, v );
-* // returns <ndarray>
+* // returns <ndarray>[ <Complex128>[ 1.0, 2.0 ] ]
 *
 * var sh = getShape( y );
 * // returns []
 *
 * var dt = String( getDType( y ) );
 * // returns 'complex128'
-*
-* var z = y.get();
-* // returns <Complex128>[ 1.0, 2.0 ]
 */
 declare function scalar2ndarrayLike<T extends typedndarray<ComplexLike> = typedndarray<ComplexLike>>( x: T, value: number ): T;
 
