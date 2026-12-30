@@ -54,7 +54,7 @@ We appreciate your interest in contributing to stdlib! Below, we've compiled ans
 
 ## As a first-time contributor to stdlib, where should I start?
 
-We recommend first familiarizing yourself with the stdlib codebase by reading the [contributing][contributing-guide] and [development][development-guide] guides. Once comfortable, you can start by working on a [good first issue][good-first-issues], fixing a bug, or resolving a TODO in the source code.
+We recommend first familiarizing yourself with the stdlib codebase by reading the [contributing][contributing-guide] and [development][development-guide] guides. Once comfortable, you can start by working on a [good first issue][good-first-issues], fixing a bug, or resolving a TODO in the source code. You can browse TODO, FIXME, and OPTIMIZE annotations on the [annotations dashboard][annotations-dashboard].
 
 <a name="setup-dev-environment"></a>
 
@@ -413,6 +413,8 @@ For more `make` commands, refer to the [documentation][benchmark] on running ben
 [contributing-guide]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
 
 [good-first-issues]: https://github.com/stdlib-js/stdlib/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Good%20First%20Issue%22
+
+[annotations-dashboard]: https://fixme.stdlib.io
 
 [manual-setup]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#step-0-github
 
