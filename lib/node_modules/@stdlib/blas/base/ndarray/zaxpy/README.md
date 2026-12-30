@@ -42,15 +42,12 @@ Multiplies a one-dimensional double-precision complex floating-point ndarray `x`
 
 ```javascript
 var Complex128Vector = require( '@stdlib/ndarray/vector/complex128' );
-var Complex128 = require( '@stdlib/complex/float64/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
 
 var x = new Complex128Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
 var y = new Complex128Vector( [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0 ] );
 
-var alpha = scalar2ndarray( new Complex128( 1.0, 2.0 ), {
-    'dtype': 'complex128'
-});
+var alpha = new Complex128Tensor0D( 1.0, 2.0 );
 var z = zaxpy( [ x, y, alpha ] );
 // returns <ndarray>[ <Complex128>[ -2.0, 5.0 ], <Complex128>[ -4.0, 11.0 ], <Complex128>[ -6.0, 17.0 ] ]
 
@@ -85,8 +82,7 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/array/discrete-uniform' );
 var Complex128Vector = require( '@stdlib/ndarray/vector/complex128' );
-var Complex128 = require( '@stdlib/complex/float64/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var zaxpy = require( '@stdlib/blas/base/ndarray/zaxpy' );
 
@@ -100,9 +96,7 @@ console.log( ndarray2array( x ) );
 var y = new Complex128Vector( discreteUniform( 10, 0, 10, opts ) );
 console.log( ndarray2array( y ) );
 
-var alpha = scalar2ndarray( new Complex128( 1.0, 2.0 ), {
-    'dtype': 'complex128'
-});
+var alpha = new Complex128Tensor0D( 1.0, 2.0 );
 var out = zaxpy( [ x, y, alpha ] );
 console.log( ndarray2array( out ) );
 ```

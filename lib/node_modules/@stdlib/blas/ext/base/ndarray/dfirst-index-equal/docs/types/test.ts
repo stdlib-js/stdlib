@@ -19,7 +19,7 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 import dfirstIndexEqual = require( './index' );
 
 
@@ -33,9 +33,7 @@ import dfirstIndexEqual = require( './index' );
 	const y = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
-	const fromIndex = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
+	const fromIndex = new GenericTensor0D( 0 );
 
 	dfirstIndexEqual( [ x, y, fromIndex ] ); // $ExpectType number
 }
@@ -61,9 +59,7 @@ import dfirstIndexEqual = require( './index' );
 	const y = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
-	const fromIndex = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
+	const fromIndex = new GenericTensor0D( 0 );
 
 	dfirstIndexEqual(); // $ExpectError
 	dfirstIndexEqual( [ x, y, fromIndex ], {} ); // $ExpectError

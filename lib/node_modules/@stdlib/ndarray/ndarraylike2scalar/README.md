@@ -45,9 +45,9 @@ var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
 Converts an ndarray-like object to a scalar value.
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 
-var x = scalar2ndarray( 1.0 );
+var x = new Float64Tensor0D( 1.0 );
 // returns <ndarray>[ 1.0 ]
 
 var out = ndarraylike2scalar( x );
@@ -75,9 +75,7 @@ var out = ndarraylike2scalar( x );
 <!-- eslint no-undef: "error" -->
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
-var compose = require( '@stdlib/utils/compose' );
-var naryFunction = require( '@stdlib/utils/nary-function' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var oneTo = require( '@stdlib/array/one-to' );
 var logEachMap = require( '@stdlib/console/log-each-map' );
 var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
@@ -85,11 +83,13 @@ var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
 // Create a list of scalars:
 var scalars = oneTo( 10 );
 
-// Create a composite function which round-trips a scalar to an ndarray and back:
-var f = compose( ndarraylike2scalar, naryFunction( scalar2ndarray, 1 ) );
+// Define a function which round-trips a scalar to an ndarray and back:
+function roundtrip( value ) {
+    return ndarraylike2scalar( new Float64Tensor0D( value ) );
+}
 
 // Apply the function to the list of scalars:
-logEachMap( '%d => %d', scalars, f );
+logEachMap( '%d => %d', scalars, roundtrip );
 ```
 
 </section>

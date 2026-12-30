@@ -42,18 +42,20 @@ interface Routine {
 	* @param N - number of indexed elements
 	* @param x - input array
 	* @param strideX - stride length for `x`
-	* @param out - output array whose first element is the sum and whose second element is the number of non-NaN elements
-	* @param strideOut - stride length for `out`
-	* @returns output array
+	* @param sum - array containing a single element which is overwritten by the sum
+	* @param count - array containing a single element which is overwritten by the number of non-NaN elements
+	* @returns void
 	*
 	* @example
 	* var x = [ 1.0, -2.0, NaN, 2.0 ];
-	* var out = [ 0.0, 0 ];
+	* var sum = [ 0.0 ];
+	* var count = [ 0 ];
 	*
-	* var v = gnannsumkbn( x.length, x, 1, out, 1 );
-	* // returns [ 1.0, 3 ]
+	* gnannsumkbn( x.length, x, 1, sum, count );
+	* // sum => [ 1.0 ]
+	* // count => [ 3 ]
 	*/
-	<T extends OutputArray>( N: number, x: InputArray, strideX: number, out: T, strideOut: number ): T;
+	( N: number, x: InputArray, strideX: number, sum: OutputArray, count: OutputArray ): void;
 
 	/**
 	* Computes the sum of strided array elements, ignoring `NaN` values and using an improved Kahan–Babuška algorithm and alternative indexing semantics.
@@ -62,19 +64,22 @@ interface Routine {
 	* @param x - input array
 	* @param strideX - stride length for `x`
 	* @param offsetX - starting index for `x`
-	* @param out - output array whose first element is the sum and whose second element is the number of non-NaN elements
-	* @param strideOut - stride length for `out`
-	* @param offsetOut - starting index for `out`
-	* @returns output array
+	* @param sum - array containing an element which is overwritten by the sum
+	* @param offsetSum - index of the element in `sum`
+	* @param count - array containing an element which is overwritten by the number of non-NaN elements
+	* @param offsetCount - index of the element in `count`
+	* @returns void
 	*
 	* @example
 	* var x = [ 1.0, -2.0, NaN, 2.0 ];
-	* var out = [ 0.0, 0 ];
+	* var sum = [ 0.0 ];
+	* var count = [ 0 ];
 	*
-	* var v = gnannsumkbn.ndarray( x.length, x, 1, 0, out, 1, 0 );
-	* // returns [ 1.0, 3 ]
+	* gnannsumkbn.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+	* // sum => [ 1.0 ]
+	* // count => [ 3 ]
 	*/
-	ndarray<T extends OutputArray>( N: number, x: InputArray, strideX: number, offsetX: number, out: T, strideOut: number, offsetOut: number ): T;
+	ndarray( N: number, x: InputArray, strideX: number, offsetX: number, sum: OutputArray, offsetSum: number, count: OutputArray, offsetCount: number ): void;
 }
 
 /**
@@ -83,23 +88,27 @@ interface Routine {
 * @param N - number of indexed elements
 * @param x - input array
 * @param strideX - stride length for `x`
-* @param out - output array whose first element is the sum and whose second element is the number of non-NaN elements
-* @param strideOut - stride length for `out`
-* @returns output array
+* @param sum - array containing a single element which is overwritten by the sum
+* @param count - array containing a single element which is overwritten by the number of non-NaN elements
+* @returns void
 *
 * @example
 * var x = [ 1.0, -2.0, NaN, 2.0 ];
-* var out = [ 0.0, 0 ];
+* var sum = [ 0.0 ];
+* var count = [ 0 ];
 *
-* var v = gnannsumkbn( x.length, x, 1, out, 1 );
-* // returns [ 1.0, 3 ]
+* gnannsumkbn( x.length, x, 1, sum, count );
+* // sum => [ 1.0 ]
+* // count => [ 3 ]
 *
 * @example
 * var x = [ 1.0, -2.0, NaN, 2.0 ];
-* var out = [ 0.0, 0 ];
+* var sum = [ 0.0 ];
+* var count = [ 0 ];
 *
-* var v = gnannsumkbn.ndarray( x.length, x, 1, 0, out, 1, 0 );
-* // returns [ 1.0, 3 ]
+* gnannsumkbn.ndarray( x.length, x, 1, 0, sum, 0, count, 0 );
+* // sum => [ 1.0 ]
+* // count => [ 3 ]
 */
 declare var gnannsumkbn: Routine;
 

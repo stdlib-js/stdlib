@@ -505,7 +505,7 @@ interface Namespace {
 	*
 	* function done( error ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( 'Successfully read all files.' );
 	* }
@@ -985,7 +985,7 @@ interface Namespace {
 	* // Define a callback which handles errors:
 	* function done( error, out ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( out );
 	* }

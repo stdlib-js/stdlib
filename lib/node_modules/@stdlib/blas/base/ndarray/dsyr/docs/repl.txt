@@ -29,10 +29,9 @@
     > var abuf = [ [ 1.0, 2.0, 3.0 ], [ 2.0, 1.0, 2.0 ], [ 3.0, 2.0, 1.0 ] ];
     > var A = new {{alias:@stdlib/ndarray/matrix/float64}}( abuf );
 
-    > var opts = { 'dtype': 'float64' };
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
 
-    > var uplo = {{alias:@stdlib/ndarray/from-scalar}}( 'upper' );
+    > var uplo = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 'upper' );
 
     > {{alias}}( [ x, A, uplo, alpha ] );
     > A

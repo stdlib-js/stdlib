@@ -19,6 +19,7 @@
 #include "stdlib/math/base/special/factoriallnf.h"
 #include "stdlib/math/base/assert/is_negative_integerf.h"
 #include "stdlib/math/base/special/absgammalnf.h"
+#include "stdlib/constants/float32/nan.h"
 
 /**
 * Evaluates the natural logarithm of the factorial of a single-precision floating-point number.
@@ -32,7 +33,7 @@
 */
 float stdlib_base_factoriallnf( const float x ) {
 	if ( stdlib_base_is_negative_integerf( x ) ) {
-		return 0.0f / 0.0f; // NaN
+		return STDLIB_CONSTANT_FLOAT32_NAN;
 	}
 	return stdlib_base_absgammalnf( x + 1.0f );
 }

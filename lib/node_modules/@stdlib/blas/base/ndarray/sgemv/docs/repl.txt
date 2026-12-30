@@ -35,11 +35,12 @@
     > var ybuf = [ 4.0, 5.0 ];
     > var y = new {{alias:@stdlib/ndarray/vector/float32}}( ybuf );
 
-    > var opts = { 'dtype': 'float32' };
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
-    > var beta = {{alias:@stdlib/ndarray/from-scalar}}( 1.0, opts );
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 1.0 );
+    > var beta = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 1.0 );
 
-    > var trans = {{alias:@stdlib/ndarray/from-scalar}}( 'no-transpose' );
+    > var re = {{alias:@stdlib/blas/base/transpose-operation-resolve-enum}};
+    > var t = 'no-transpose';
+    > var trans = new {{alias:@stdlib/ndarray/tensor0d/int32}}( re( t ) );
 
     > {{alias}}( [ A, x, y, trans, alpha, beta ] );
     > y
