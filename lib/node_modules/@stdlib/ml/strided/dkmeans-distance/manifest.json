@@ -50,7 +50,8 @@
         "@stdlib/napi/argv-int64",
         "@stdlib/napi/argv-int32",
         "@stdlib/napi/argv-strided-float64array",
-        "@stdlib/napi/create-double"
+        "@stdlib/napi/create-double",
+        "@stdlib/constants/float64/nan"
       ]
     },
     {
@@ -71,7 +72,8 @@
         "@stdlib/stats/strided/distances/dsquared-euclidean",
         "@stdlib/stats/strided/distances/dcosine-distance",
         "@stdlib/stats/strided/distances/dcorrelation",
-        "@stdlib/stats/strided/distances/dcityblock"
+        "@stdlib/stats/strided/distances/dcityblock",
+        "@stdlib/constants/float64/nan"
       ]
     },
     {
@@ -92,7 +94,8 @@
         "@stdlib/stats/strided/distances/dsquared-euclidean",
         "@stdlib/stats/strided/distances/dcosine-distance",
         "@stdlib/stats/strided/distances/dcorrelation",
-        "@stdlib/stats/strided/distances/dcityblock"
+        "@stdlib/stats/strided/distances/dcityblock",
+        "@stdlib/constants/float64/nan"
       ]
     },
     {
@@ -113,7 +116,8 @@
         "@stdlib/stats/strided/distances/dsquared-euclidean",
         "@stdlib/stats/strided/distances/dcosine-distance",
         "@stdlib/stats/strided/distances/dcorrelation",
-        "@stdlib/stats/strided/distances/dcityblock"
+        "@stdlib/stats/strided/distances/dcityblock",
+        "@stdlib/constants/float64/nan"
       ]
     }
   ]

@@ -45,7 +45,7 @@ Solves one of the systems of equations `A*x = b` or `A^T*x = b`, where `b` and `
 ```javascript
 var Float64Matrix = require( '@stdlib/ndarray/matrix/float64' );
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var resolveTriangle = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 var resolveTranspose = require( '@stdlib/blas/base/transpose-operation-resolve-enum' );
 var resolveDiagonal = require( '@stdlib/blas/base/diagonal-type-resolve-enum' );
@@ -53,15 +53,9 @@ var resolveDiagonal = require( '@stdlib/blas/base/diagonal-type-resolve-enum' );
 var A = new Float64Matrix( [ [ 1.0, 2.0, 3.0 ], [ 0.0, 4.0, 5.0 ], [ 0.0, 0.0, 6.0 ] ] );
 var x = new Float64Vector( [ 1.0, 2.0, 3.0 ] );
 
-var uplo = scalar2ndarray( resolveTriangle( 'upper' ), {
-    'dtype': 'int32'
-});
-var trans = scalar2ndarray( resolveTranspose( 'no-transpose' ), {
-    'dtype': 'int32'
-});
-var diag = scalar2ndarray( resolveDiagonal( 'non-unit' ), {
-    'dtype': 'int32'
-});
+var uplo = new Int32Tensor0D( resolveTriangle( 'upper' ) );
+var trans = new Int32Tensor0D( resolveTranspose( 'no-transpose' ) );
+var diag = new Int32Tensor0D( resolveDiagonal( 'non-unit' ) );
 
 var out = dtrsv( [ A, x, uplo, trans, diag ] );
 // x => <ndarray>[ -0.25, -0.125, 0.5 ]
@@ -101,7 +95,7 @@ The function has the following parameters:
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
 var zeros = require( '@stdlib/ndarray/zeros' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var resolveTriangle = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 var resolveTranspose = require( '@stdlib/blas/base/transpose-operation-resolve-enum' );
 var resolveDiagonal = require( '@stdlib/blas/base/diagonal-type-resolve-enum' );
@@ -112,21 +106,16 @@ var dtrsv = require( '@stdlib/blas/base/ndarray/dtrsv' );
 var opts = {
     'dtype': 'float64'
 };
-var eopts = {
-    'dtype': 'int32'
-};
 
 var M = discreteUniform( [ 3, 3 ], 1, 10, opts );
 var A = zeros( [ 3, 3 ], opts );
 var x = discreteUniform( [ 3 ], 0, 10, opts );
 
-var uplo = scalar2ndarray( resolveTriangle( 'upper' ), eopts );
-var trans = scalar2ndarray( resolveTranspose( 'no-transpose' ), eopts );
-var diag = scalar2ndarray( resolveDiagonal( 'non-unit' ), eopts );
+var uplo = new Int32Tensor0D( resolveTriangle( 'upper' ) );
+var trans = new Int32Tensor0D( resolveTranspose( 'no-transpose' ) );
+var diag = new Int32Tensor0D( resolveDiagonal( 'non-unit' ) );
 
-var k = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var k = new Int32Tensor0D( 0 );
 dtriu( [ M, A, k ] );
 
 var out = dtrsv( [ A, x, uplo, trans, diag ] );

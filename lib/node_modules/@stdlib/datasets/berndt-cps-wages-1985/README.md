@@ -52,7 +52,7 @@ Each `array` element has the following eleven fields:
 -   **gender**: gender of the person.
 -   **experience**: number of years of work experience.
 -   **union**: indicator variable for union membership (`1` if union member; `0` if not a union member).
--   **wage**: log-transformed wage (in dollars per hour).
+-   **wage**: wage (in dollars per hour).
 -   **age**: age (in years).
 -   **race**: ethnicity/race (`'white'`, `'hispanic'`, and `'other'`).
 -   **occupation**: occupational category (`'management'`, `'sales'`, `'clerical'`, `'service'`, `'professional'`, and `'other'`).
@@ -62,16 +62,6 @@ Each `array` element has the following eleven fields:
 </section>
 
 <!-- /.usage -->
-
-<section class="notes">
-
-## Notes
-
--   Based on residual plots, wages were log-transformed to stabilize the variance.
-
-</section>
-
-<!-- /.notes -->
 
 <section class="examples">
 
@@ -156,11 +146,11 @@ Options:
 ```bash
 $ berndt-cps-wages-1985
 education,south,gender,experience,union,wage,age,race,occupation,sector,married
-8,0,female,21,1,5.1,35,hispanic,other,manufacturing,0
-9,0,female,42,1,4.95,57,white,other,manufacturing,0
-12,0,male,1,1,6.67,19,white,other,manufacturing,1
-12,0,male,4,1,4,22,white,other,other,1
-12,0,male,17,1,7.5,35,white,other,other,0
+8,0,female,21,0,5.1,35,hispanic,other,manufacturing,1
+9,0,female,42,0,4.95,57,white,other,manufacturing,1
+12,0,male,1,0,6.67,19,white,other,manufacturing,0
+12,0,male,4,0,4,22,white,other,other,0
+12,0,male,17,0,7.5,35,white,other,other,1
 ...
 ```
 

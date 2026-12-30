@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/strided/dnanmax.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/assert/is_positive_zero.h"
 #include "stdlib/blas/base/shared.h"
@@ -51,7 +52,7 @@ double API_SUFFIX(stdlib_strided_dnanmax_ndarray)( const CBLAS_INT N, const doub
 	double v;
 
 	if ( N <= 0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return X[ offsetX ];
@@ -65,7 +66,7 @@ double API_SUFFIX(stdlib_strided_dnanmax_ndarray)( const CBLAS_INT N, const doub
 		ix += strideX;
 	}
 	if ( i == N ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	max = v;
 	i += 1;

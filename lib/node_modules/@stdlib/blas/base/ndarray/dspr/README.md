@@ -42,18 +42,15 @@ Performs the symmetric rank 1 operation `A = alpha*x*x^T + A`, where `alpha` is 
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0 ] );
 var AP = new Float64Vector( [ 1.0, 2.0, 3.0, 1.0, 2.0, 1.0 ] );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int8'
-});
-var alpha = scalar2ndarray( 1.0, {
-    'dtype': 'float64'
-});
+var uplo = new Int8Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float64Tensor0D( 1.0 );
 
 var y = dspr( [ x, AP, uplo, alpha ] );
 // returns <ndarray>[ 2.0, 4.0, 6.0, 5.0, 8.0, 10.0 ]
@@ -89,7 +86,8 @@ The function has the following parameters:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var dspr = require( '@stdlib/blas/base/ndarray/dspr' );
@@ -101,10 +99,8 @@ var opts = {
 var x = discreteUniform( [ 4 ], 0, 10, opts );
 var AP = discreteUniform( [ 10 ], 0, 10, opts );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int8'
-});
-var alpha = scalar2ndarray( 3.0, opts );
+var uplo = new Int8Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float64Tensor0D( 3.0 );
 
 var out = dspr( [ x, AP, uplo, alpha ] );
 console.log( ndarray2array( out ) );

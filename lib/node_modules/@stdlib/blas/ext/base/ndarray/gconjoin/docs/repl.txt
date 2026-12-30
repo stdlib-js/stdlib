@@ -1,0 +1,48 @@
+
+{{alias}}( arrays )
+    Returns a string created by joining one-dimensional ndarray elements into a
+    human-readable list using a conjunction.
+
+    If the input ndarray is empty, the function returns the prefix followed by
+    the suffix.
+
+    If the input ndarray contains fewer than two elements, the conjunction is
+    ignored.
+
+    If the input ndarray contains fewer than three elements, the Oxford comma
+    option has no effect.
+
+    If an array element is either `null` or `undefined`, the function serializes
+    the element as an empty string.
+
+    Parameters
+    ----------
+    arrays: ArrayLikeObject<ndarray>
+        Array-like object containing the following ndarrays:
+
+        - a one-dimensional input ndarray.
+        - a zero-dimensional ndarray containing a prefix string.
+        - a zero-dimensional ndarray containing a suffix string.
+        - a zero-dimensional ndarray containing the conjunction before the last
+        element.
+        - a zero-dimensional ndarray containing a boolean specifying whether to
+        include an Oxford comma.
+
+    Returns
+    -------
+    out: string
+        Joined string.
+
+    Examples
+    --------
+    > var x = {{alias:@stdlib/ndarray/vector/ctor}}( [ 1, 2, 3, 4 ], 'generic' );
+    > var p = new {{alias:@stdlib/ndarray/tensor0d/generic}}( '' );
+    > var s = new {{alias:@stdlib/ndarray/tensor0d/generic}}( '' );
+    > var c = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 'and' );
+    > var o = new {{alias:@stdlib/ndarray/tensor0d/generic}}( true );
+    > {{alias}}( [ x, p, s, c, o ] )
+    '1, 2, 3, and 4'
+
+    See Also
+    --------
+

@@ -199,7 +199,9 @@ console.log( v );
 Computes the sum of absolute values ([_L1_ norm][l1norm]) of double-precision floating-point strided array elements, ignoring `NaN` values and using ordinary recursive summation.
 
 ```c
-const double x[] = { 1.0, 2.0, 0.0/0.0, 4.0 };
+#include "stdlib/constants/float64/nan.h"
+
+const double x[] = { 1.0, 2.0, STDLIB_CONSTANT_FLOAT64_NAN, 4.0 };
 
 double v = stdlib_strided_dnanasumors( 4, x, 1 );
 // returns 7.0
@@ -220,7 +222,9 @@ double stdlib_strided_dnanasumors( const CBLAS_INT N, const double *X, const CBL
 Computes the sum of absolute values ([_L1_ norm][l1norm]) of double-precision floating-point strided array elements, ignoring `NaN` values and using ordinary recursive summation and alternative indexing semantics.
 
 ```c
-const double x[] = { 1.0, 2.0, 0.0/0.0, 4.0 };
+#include "stdlib/constants/float64/nan.h"
+
+const double x[] = { 1.0, 2.0, STDLIB_CONSTANT_FLOAT64_NAN, 4.0 };
 
 double v = stdlib_strided_dnanasumors_ndarray( 4, x, 1, 0 );
 // returns 7.0
@@ -257,11 +261,12 @@ double stdlib_strided_dnanasumors_ndarray( const CBLAS_INT N, const double *X, c
 
 ```c
 #include "stdlib/blas/ext/base/dnanasumors.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdio.h>
 
 int main( void ) {
     // Create a strided array:
-    const double x[] = { 1.0, 2.0, -3.0, -4.0, 5.0, -6.0, -7.0, 8.0, 0.0/0.0, 0.0/0.0 };
+    const double x[] = { 1.0, 2.0, -3.0, -4.0, 5.0, -6.0, -7.0, 8.0, STDLIB_CONSTANT_FLOAT64_NAN, STDLIB_CONSTANT_FLOAT64_NAN };
 
     // Specify the number of elements:
     const int N = 5;

@@ -148,10 +148,7 @@ interface UnaryFunction<T, U> {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	( x: InputArray<T>, ...args: Array<InputArray<T> | Options> ): OutputArray<U>; // NOTE: we lose type specificity here, but retaining specificity would likely be difficult and/or tedious to completely enumerate, as the output ndarray data type is dependent on how `x` interacts with output data type policy and whether that policy has been overridden by `options.dtype`. In principle, as well, based on the policy, it is possible to know more exactly which `InputArray` types are actually allowed.
 
@@ -187,10 +184,7 @@ interface UnaryFunction<T, U> {
 	* var y = new ndarray( 'generic', ybuf, [], [ 0 ], 0, 'row-major' );
 	*
 	* var out = max.assign( x, y );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -229,10 +223,7 @@ interface UnaryFunction<T, U> {
 	* var y = new ndarray( 'generic', ybuf, [], [ 0 ], 0, 'row-major' );
 	*
 	* var out = max.assign( x, y );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -270,10 +261,7 @@ interface UnaryFunction<T, U> {
 * var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 *
 * var y = max( x );
-* // returns <ndarray>
-*
-* var v = y.get();
-* // returns 2.0
+* // returns <ndarray>[ 2.0 ]
 */
 declare function factory<T = unknown, U = unknown>( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies ): UnaryFunction<T, U>;
 

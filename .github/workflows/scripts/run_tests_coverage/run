@@ -106,7 +106,7 @@ compare_cov() {
 	new_cov_value="$2"
 
 	if [ "$old_cov_value" == 0 ]; then
-		awk "BEGIN {printf \"\$\\\\\\\\\\\\\\\\color{green}+%.2f\\\\\\\\\\\\\\\\%%\$\n\", $new_cov_value*100}"
+		awk "BEGIN {printf \"\$\\\\color{green}+%.2f\\\\\\\\%%\$\n\", $new_cov_value*100}"
 	else
 		percentage_change=$(awk "BEGIN {printf \"%.2f\", (($new_cov_value - $old_cov_value) / $old_cov_value) * 100}")
 		color="green"
@@ -115,7 +115,7 @@ compare_cov() {
 			color="red"
 			sign=""
 		fi
-		awk "BEGIN {print \"\$\\\\\\\\\\\\\\\\color{$color}${sign}${percentage_change}\\\\\\\\\\\\\\\\%\$\"}"
+		awk "BEGIN {print \"\$\\\\color{$color}${sign}${percentage_change}\\\\\\\\%\$\"}"
 	fi
 }
 
@@ -138,11 +138,16 @@ main() {
 		exit 0
 	fi
 
-	mkdir -p artifacts
 	coverage=''
 	for package in ${directories}; do
 		# For each package, extract coverage values from the respective coverage report:
 		pkg=$(echo "$package" | sed -E 's/^.*stdlib\///')
+
+		# Skip packages which do not have a test directory, as `make test-javascript-cov` fails when a `TESTS_FILTER` matches zero files:
+		if [ ! -d "lib/node_modules/@stdlib/${pkg}/test" ]; then
+			echo "WARNING: No test directory found for package '${pkg}'. Skipping..." >&2
+			continue
+		fi
 
 		if [ -f "lib/node_modules/@stdlib/${pkg}/binding.gyp" ]; then
 			NODE_ADDONS_PATTERN="${pkg}" make install-node-addons
@@ -157,7 +162,7 @@ main() {
 		pkg_functions_cov=${pkg_cov_values[2]}
 		pkg_lines_cov=${pkg_cov_values[3]}
 
-		pkg_cov_fractions=($(cat $coverage_path | grep "fraction" | grep -oP '\d+/\d+' | awk -F'/' '{if ($1<$2) print "$\\\\\\\\color{red}" $0 "$"; else print "$\\\\\\\\color{green}" $0 "$"}'))
+		pkg_cov_fractions=($(cat $coverage_path | grep "fraction" | grep -oP '\d+/\d+' | awk -F'/' '{if ($1<$2) print "$\\color{red}" $0 "$"; else print "$\\color{green}" $0 "$"}'))
 		pkg_statements_cov_fraction=${pkg_cov_fractions[0]}
 		pkg_branches_cov_fraction=${pkg_cov_fractions[1]}
 		pkg_functions_cov_fraction=${pkg_cov_fractions[2]}
@@ -195,10 +200,14 @@ main() {
 		rm -rf reports/coverage/lcov-report/*
 	done
 
-	# Format coverage as Markdown table row:
-	table_body=$(echo "$coverage" | sed -e 's/,/|/g; s/"/ /g; s/\[/|/g; s/\]/|/g')
-	table_header="| Package | Statements | Branches | Functions | Lines |\n| --------- | ------------ | ---------- | ----------- | ----- |"
-	table="${table_header}${table_body}"
+	# Format coverage as a Markdown table row, unless every changed package was skipped (e.g., no package had a test directory):
+	if [ -z "$coverage" ]; then
+		table=''
+	else
+		table_body=$(echo "$coverage" | sed -e 's/,/|/g; s/"/ /g; s/\[/|/g; s/\]/|/g')
+		table_header="| Package | Statements | Branches | Functions | Lines |\n| --------- | ------------ | ---------- | ----------- | ----- |"
+		table="${table_header}${table_body}"
+	fi
 
 	echo "table=$table" >> "$GITHUB_OUTPUT"
 

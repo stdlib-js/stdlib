@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/logistic/entropy.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the differential entropy for a logistic distribution with location `mu` and scale `s`.
@@ -37,7 +38,7 @@ double stdlib_base_dists_logistic_entropy( const double mu, const double s ) {
 		stdlib_base_is_nan( s ) ||
 		s <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_ln( s ) + 2.0;
 }

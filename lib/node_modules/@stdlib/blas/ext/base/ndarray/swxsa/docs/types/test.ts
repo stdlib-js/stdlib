@@ -19,7 +19,7 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
 import swxsa = require( './index' );
 
 
@@ -33,9 +33,7 @@ import swxsa = require( './index' );
 	const w = zeros( [ 10 ], {
 		'dtype': 'float32'
 	});
-	const alpha = scalar2ndarray( 5.0, {
-		'dtype': 'float32'
-	});
+	const alpha = new Float32Tensor0D( 5.0 );
 
 	swxsa( [ x, w, alpha ] ); // $ExpectType float32ndarray
 }
@@ -61,9 +59,7 @@ import swxsa = require( './index' );
 	const w = zeros( [ 10 ], {
 		'dtype': 'float32'
 	});
-	const alpha = scalar2ndarray( 5.0, {
-		'dtype': 'float32'
-	});
+	const alpha = new Float32Tensor0D( 5.0 );
 
 	swxsa(); // $ExpectError
 	swxsa( [ x, w, alpha ], {} ); // $ExpectError

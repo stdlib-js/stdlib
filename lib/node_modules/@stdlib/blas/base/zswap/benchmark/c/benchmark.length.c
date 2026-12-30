@@ -103,7 +103,7 @@ static double benchmark1( int iterations, int len ) {
 
 	x = (double *) malloc( len*2 * sizeof( double ) );
 	y = (double *) malloc( len*2 * sizeof( double ) );
-	for ( i = 0; i < len; i++ ) {
+	for ( i = 0; i < len*2; i += 2 ) {
 		x[ i ] = ( rand_double()*10000.0 ) - 5000.0;
 		x[ i+1 ] = ( rand_double()*10000.0 ) - 5000.0;
 		y[ i ] = 0.0;
@@ -143,7 +143,7 @@ static double benchmark2( int iterations, int len ) {
 
 	x = (double *) malloc( len*2 * sizeof( double ) );
 	y = (double *) malloc( len*2 * sizeof( double ) );
-	for ( i = 0; i < len; i++ ) {
+	for ( i = 0; i < len*2; i += 2 ) {
 		x[ i ] = ( rand_double()*10000.0 ) - 5000.0;
 		x[ i+1 ] = ( rand_double()*10000.0 ) - 5000.0;
 		y[ i ] = 0.0;

@@ -86,7 +86,7 @@ interface Namespace {
 	* var str = '5 + 3i';
 	*
 	* var z = ns.parseComplex128( str );
-	* // returns <Complex128>
+	* // returns <Complex128>[ 5.0, 3.0 ]
 	*/
 	parseComplex128: typeof parseComplex128;
 

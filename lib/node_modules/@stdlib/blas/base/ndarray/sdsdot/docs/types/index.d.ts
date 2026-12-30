@@ -38,14 +38,12 @@ import { float32ndarray } from '@stdlib/types/ndarray';
 *
 * @example
 * var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
 *
 * var x = new Float32Vector( [ 4.0, 2.0, -3.0, 5.0, -1.0 ] );
 * var y = new Float32Vector( [ 2.0, 6.0, -1.0, -4.0, 8.0 ] );
 *
-* var scalar = scalar2ndarray( 10.0, {
-*     'dtype': 'float32'
-* });
+* var scalar = new Float32Tensor0D( 10.0 );
 *
 * var z = sdsdot( [ x, y, scalar ] );
 * // returns 5.0
