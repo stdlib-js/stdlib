@@ -36,7 +36,7 @@
 # make examples-javascript EXAMPLES_FILTER=".*/strided/common/.*"
 #/
 examples-javascript: $(NODE_MODULES)
-	$(QUIET) $(FIND_EXAMPLES_CMD) | grep '^[\/]\|^[a-zA-Z]:[/\]' | while read -r file; do \
+	$(QUIET) $(FIND_EXAMPLES_CMD) | { grep '^[\/]\|^[a-zA-Z]:[/\]' || true; } | while read -r file; do \
 		echo ""; \
 		echo "Running example: $$file"; \
 		NODE_ENV="$(NODE_ENV_EXAMPLES)" \

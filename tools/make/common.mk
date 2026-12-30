@@ -411,7 +411,7 @@ DEPS_BUILD_DIR ?= $(DEPS_DIR)/build
 # Boost...
 
 # Define the Boost version:
-DEPS_BOOST_VERSION ?= 1.92.0
+DEPS_BOOST_VERSION ?= 1.93.0
 
 # Generate a version slug:
 deps_boost_version_slug := $(subst .,_,$(DEPS_BOOST_VERSION))
