@@ -466,22 +466,14 @@ interface Namespace {
 	*
 	* @example
 	* var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
-	* var Complex64 = require( '@stdlib/complex/float32/ctor' );
+	* var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	*
 	* var x = new Complex64Vector( [ 1.0, 2.0, -2.0, 3.0, 4.0, -6.0, 5.0, 7.0 ] );
 	*
-	* var alpha = scalar2ndarray( new Complex64( 5.0, 5.0 ), {
-	*     'dtype': 'complex64'
-	* });
-	*
-	* var start = scalar2ndarray( 0, {
-	*     'dtype': 'generic'
-	* });
-	*
-	* var end = scalar2ndarray( 2, {
-	*     'dtype': 'generic'
-	* });
+	* var alpha = new Complex64Tensor0D( 5.0, 5.0 );
+	* var start = new GenericTensor0D( 0 );
+	* var end = new GenericTensor0D( 2 );
 	*
 	* var out = ns.cfill( [ x, alpha, start, end ] );
 	* // returns <ndarray>[ <Complex64>[ 5.0, 5.0 ], <Complex64>[ 5.0, 5.0 ], <Complex64>[ 4.0, -6.0 ], <Complex64>[ 5.0, 7.0 ] ]
@@ -642,26 +634,16 @@ interface Namespace {
 	*
 	* @example
 	* var Complex64Vector = require( '@stdlib/ndarray/vector/complex64' );
-	* var Complex64 = require( '@stdlib/complex/float32/ctor' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+	* var Complex64Tensor0D = require( '@stdlib/ndarray/tensor0d/complex64' );
+	* var BooleanTensor0D = require( '@stdlib/ndarray/tensor0d/bool' );
 	*
 	* var x = new Complex64Vector( [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ] );
 	*
-	* var base = scalar2ndarray( 10.0, {
-	*     'dtype': 'float32'
-	* });
-	*
-	* var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-	*     'dtype': 'complex64'
-	* });
-	*
-	* var stp = scalar2ndarray( new Complex64( 3.0, 0.0 ), {
-	*     'dtype': 'complex64'
-	* });
-	*
-	* var endpoint = scalar2ndarray( true, {
-	*     'dtype': 'bool'
-	* });
+	* var base = new Float32Tensor0D( 10.0 );
+	* var strt = new Complex64Tensor0D( 0.0, 0.0 );
+	* var stp = new Complex64Tensor0D( 3.0, 0.0 );
+	* var endpoint = new BooleanTensor0D( true );
 	*
 	* var out = ns.clogspace( [ x, base, strt, stp, endpoint ] );
 	* // returns <ndarray>[ <Complex64>[ 1.0, 0.0 ], <Complex64>[ 10.0, 0.0 ], <Complex64>[ 100.0, 0.0 ], <Complex64>[ 1000.0, 0.0 ] ]
@@ -3528,17 +3510,12 @@ interface Namespace {
 	*
 	* @example
 	* var vector = require( '@stdlib/ndarray/vector/ctor' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	*
 	* var x = vector( [ -2.0, 1.0, 3.0, -5.0 ], 'generic' );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'generic'
-	* });
-	*
-	* var beta = scalar2ndarray( 3.0, {
-	*     'dtype': 'generic'
-	* });
+	* var alpha = new GenericTensor0D( 5.0 );
+	* var beta = new GenericTensor0D( 3.0 );
 	*
 	* var out = ns.gaxpb( [ x, alpha, beta ] );
 	* // returns <ndarray>[ -7.0, 8.0, 18.0, -22.0 ]
@@ -5740,14 +5717,12 @@ interface Namespace {
 	*
 	* @example
 	* var vector = require( '@stdlib/ndarray/vector/ctor' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	*
 	* var x = vector( [ 0.0, 0.0, 0.0, 0.0 ], 'generic' );
 	* // returns <ndarray>[ 0.0, 0.0, 0.0, 0.0 ]
 	*
-	* var start = scalar2ndarray( 3.0, {
-	*     'dtype': 'generic'
-	* });
+	* var start = new GenericTensor0D( 3.0 );
 	*
 	* var out = ns.gunitspace( [ x, start ] );
 	* // returns <ndarray>[ 3.0, 4.0, 5.0, 6.0 ]
@@ -6360,19 +6335,13 @@ interface Namespace {
 	*
 	* @example
 	* var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	* var zeros = require( '@stdlib/ndarray/zeros' );
 	*
 	* var x = new Float32Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
-	* var target = scalar2ndarray( 3, {
-	*     'dtype': 'generic'
-	* });
-	* var start = scalar2ndarray( 1, {
-	*     'dtype': 'generic'
-	* });
-	* var end = scalar2ndarray( 4, {
-	*     'dtype': 'generic'
-	* });
+	* var target = new GenericTensor0D( 3 );
+	* var start = new GenericTensor0D( 1 );
+	* var end = new GenericTensor0D( 4 );
 	*
 	* var w = zeros( [ 6 ], {
 	*     'dtype': 'float32'
@@ -8091,14 +8060,12 @@ interface Namespace {
 	*
 	* @example
 	* var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
 	*
 	* var x = new Float32Vector( [ -2.0, 1.0, 3.0, -5.0 ] );
 	* var w = new Float32Vector( [ 0.0, 0.0, 0.0, 0.0 ] );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'float32'
-	* });
+	* var alpha = new Float32Tensor0D( 5.0 );
 	*
 	* var out = ns.swxsa( [ x, w, alpha ] );
 	* // returns <ndarray>[ -7.0, -4.0, -2.0, -10.0 ]
@@ -8394,19 +8361,13 @@ interface Namespace {
 	*
 	* @example
 	* var Complex128Vector = require( '@stdlib/ndarray/vector/complex128' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	* var zeros = require( '@stdlib/ndarray/zeros' );
 	*
 	* var x = new Complex128Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
-	* var target = scalar2ndarray( 1, {
-	*     'dtype': 'generic'
-	* });
-	* var start = scalar2ndarray( 0, {
-	*     'dtype': 'generic'
-	* });
-	* var end = scalar2ndarray( 2, {
-	*     'dtype': 'generic'
-	* });
+	* var target = new GenericTensor0D( 1 );
+	* var start = new GenericTensor0D( 0 );
+	* var end = new GenericTensor0D( 2 );
 	*
 	* var w = zeros( [ 3 ], {
 	*     'dtype': 'complex128'
