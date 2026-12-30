@@ -26,6 +26,9 @@ var execFileSync = require( 'child_process' ).execFileSync;
 var constants = require( 'os' ).constants; // eslint-disable-line n/no-unsupported-features/node-builtins
 var statSync = require( 'fs' ).statSync;
 var path = require( 'path' );
+var ARGV = require( '@stdlib/process/argv' );
+var isFunction = require( '@stdlib/assert/is-function' );
+var isObject = require( '@stdlib/assert/is-object' );
 var format = require( '@stdlib/string/format' );
 
 
@@ -84,14 +87,14 @@ function verifyAddon( root, pkg ) {
 		'exports': {}
 	};
 	process.dlopen( mod, addonPath, constants.dlopen.RTLD_NOW );
-	if ( !mod.exports || ( typeof mod.exports !== 'function' && typeof mod.exports !== 'object' ) ) {
+	if ( !mod.exports || ( !isFunction( mod.exports ) && !isObject( mod.exports ) ) ) {
 		throw new Error( format( 'Unexpected addon.node export type: %s', typeof mod.exports ) );
 	}
 	if ( !isFile( nativePath ) ) {
 		throw new Error( format( 'Missing lib/native.js wrapper: %s', nativePath ) );
 	}
 	nativeExp = require( nativePath ); // eslint-disable-line stdlib/no-dynamic-require
-	if ( !nativeExp || ( typeof nativeExp !== 'function' && typeof nativeExp !== 'object' ) ) {
+	if ( !nativeExp || ( !isFunction( nativeExp ) && !isObject( nativeExp ) ) ) {
 		throw new Error( format( 'Unexpected lib/native.js export type: %s', typeof nativeExp ) );
 	}
 }
@@ -106,10 +109,10 @@ function verifyAddon( root, pkg ) {
 * @throws {Error} invalid command-line arguments
 */
 function main() {
-	if ( process.argv.length < 4 || !process.argv[ 2 ] || !process.argv[ 3 ] ) {
+	if ( ARGV.length < 4 || !ARGV[ 2 ] || !ARGV[ 3 ] ) {
 		throw new Error( 'Usage: node verify_addon.js <root> <@stdlib/package>' );
 	}
-	verifyAddon( process.argv[ 2 ], process.argv[ 3 ] );
+	verifyAddon( ARGV[ 2 ], ARGV[ 3 ] );
 }
 
 main();
