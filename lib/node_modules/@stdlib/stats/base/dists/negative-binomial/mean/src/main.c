@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/negative-binomial/mean.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the expected value of a negative binomial distribution.
@@ -38,7 +39,7 @@ double stdlib_base_dists_negative_binomial_mean( const double r, const double p 
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( ( 1.0-p ) * r ) / p;
 }

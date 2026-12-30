@@ -20,7 +20,7 @@
 
 /// <reference types="@stdlib/types"/>
 
-import { RealOrComplexTypedArray, Float16Array, Complex128Array, Complex64Array, BooleanArray, DataType } from '@stdlib/types/array';
+import { RealOrComplexTypedArray, Float16Array, Complex128Array, Complex64Array, BooleanArray, Uint64Array, DataType } from '@stdlib/types/array';
 
 /**
 * Returns the data type of an array.
@@ -147,6 +147,20 @@ declare function dtype( value: Int16Array ): 'int16';
 * // returns 'int8'
 */
 declare function dtype( value: Int8Array ): 'int8';
+
+/**
+* Returns the data type of an array.
+*
+* @param value - input value
+* @returns data type
+*
+* @example
+* var Uint64Array = require( '@stdlib/array/uint64' );
+*
+* var dt = dtype( new Uint64Array( 10 ) );
+* // returns 'uint64'
+*/
+declare function dtype( value: Uint64Array ): 'uint64';
 
 /**
 * Returns the data type of an array.

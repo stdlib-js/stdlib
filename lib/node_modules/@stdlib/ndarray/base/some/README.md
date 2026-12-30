@@ -44,7 +44,7 @@ Tests whether at least `n` elements in an ndarray are truthy.
 
 ```javascript
 var Float64Array = require( '@stdlib/array/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 // Create a data buffer:
 var xbuf = new Float64Array( [ 1.0, 2.0, 3.0, 4.0, 5.0, 0.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 ] );
@@ -69,9 +69,7 @@ var x = {
 };
 
 // Define the success criterion:
-var n = scalar2ndarray( 3, {
-    'dtype': 'generic'
-});
+var n = new GenericTensor0D( 3 );
 
 // Test elements:
 var out = some( [ x, n ] );
@@ -113,7 +111,7 @@ Each provided ndarray should be an object with the following properties:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/array/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/base/to-array' );
 var some = require( '@stdlib/ndarray/base/some' );
 
@@ -129,9 +127,7 @@ var x = {
 };
 console.log( ndarray2array( x.data, x.shape, x.strides, x.offset, x.order ) );
 
-var n = scalar2ndarray( 5, {
-    'dtype': 'generic'
-});
+var n = new GenericTensor0D( 5 );
 
 var out = some( [ x, n ] );
 console.log( out );

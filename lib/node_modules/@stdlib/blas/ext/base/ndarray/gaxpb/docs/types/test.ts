@@ -19,7 +19,7 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 import gaxpb = require( './index' );
 
 
@@ -30,12 +30,8 @@ import gaxpb = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'generic'
 	});
-	const alpha = scalar2ndarray( 5.0, {
-		'dtype': 'generic'
-	});
-	const beta = scalar2ndarray( 3.0, {
-		'dtype': 'generic'
-	});
+	const alpha = new GenericTensor0D( 5.0 );
+	const beta = new GenericTensor0D( 3.0 );
 
 	gaxpb( [ x, alpha, beta ] ); // $ExpectType genericndarray<number>
 }
@@ -58,12 +54,8 @@ import gaxpb = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'generic'
 	});
-	const alpha = scalar2ndarray( 5.0, {
-		'dtype': 'generic'
-	});
-	const beta = scalar2ndarray( 3.0, {
-		'dtype': 'generic'
-	});
+	const alpha = new GenericTensor0D( 5.0 );
+	const beta = new GenericTensor0D( 3.0 );
 
 	gaxpb(); // $ExpectError
 	gaxpb( [ x, alpha, beta ], {} ); // $ExpectError

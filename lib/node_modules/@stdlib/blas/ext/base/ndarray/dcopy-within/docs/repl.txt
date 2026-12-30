@@ -34,9 +34,9 @@
     Examples
     --------
     > var x = new {{alias:@stdlib/ndarray/vector/float64}}( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
-    > var t = {{alias:@stdlib/ndarray/from-scalar}}( 3, { 'dtype': 'generic' } );
-    > var s = {{alias:@stdlib/ndarray/from-scalar}}( 1, { 'dtype': 'generic' } );
-    > var e = {{alias:@stdlib/ndarray/from-scalar}}( 4, { 'dtype': 'generic' } );
+    > var t = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 3 );
+    > var s = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 1 );
+    > var e = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 4 );
     > var w = {{alias:@stdlib/ndarray/zeros}}( [ 6 ], { 'dtype': 'float64' } );
     > {{alias}}( [ x, t, s, e, w ] )
     <ndarray>[ 1.0, 2.0, 3.0, 2.0, 3.0, 4.0 ]

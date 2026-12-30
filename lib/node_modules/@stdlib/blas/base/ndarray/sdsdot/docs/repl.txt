@@ -24,7 +24,7 @@
     --------
     > var x = new {{alias:@stdlib/ndarray/vector/float32}}( [ 4.0, 2.0, -3.0, 5.0, -1.0 ] );
     > var y = new {{alias:@stdlib/ndarray/vector/float32}}( [ 2.0, 6.0, -1.0, -4.0, 8.0 ] );
-    > var scalar = {{alias:@stdlib/ndarray/from-scalar}}( 10.0, { 'dtype': 'float32' } );
+    > var scalar = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 10.0 );
     > {{alias}}( [ x, y, scalar ] )
     5.0
 

@@ -24,6 +24,7 @@
 #include "stdlib/stats/strided/distances/dcosine_distance.h"
 #include "stdlib/stats/strided/distances/dcityblock.h"
 #include "stdlib/stats/strided/distances/dcorrelation.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Computes the distance between two double-precision floating-point strided arrays according to a specified distance metric.
@@ -68,5 +69,5 @@ double API_SUFFIX(stdlib_strided_dkmeans_distance_ndarray)( const CBLAS_INT N, c
 	if ( metric == STDLIB_ML_KMEANS_CORRELATION ) {
 		return API_SUFFIX(stdlib_strided_dcorrelation_ndarray)( N, X, strideX, offsetX, Y, strideY, offsetY );
 	}
-	return 0.0 / 0.0; // NaN
+	return STDLIB_CONSTANT_FLOAT64_NAN;
 }

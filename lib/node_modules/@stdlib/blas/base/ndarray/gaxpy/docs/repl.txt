@@ -24,7 +24,7 @@
     --------
     > var x = {{alias:@stdlib/ndarray/vector/ctor}}( [ 4.0, 2.0, -3.0, 5.0, -1.0 ], 'generic' );
     > var y = {{alias:@stdlib/ndarray/vector/ctor}}( [ 2.0, 6.0, -1.0, -4.0, 8.0 ], 'generic' );
-    > var alpha = {{alias:@stdlib/ndarray/from-scalar}}( 5.0, { 'dtype': 'generic' });
+    > var alpha = new {{alias:@stdlib/ndarray/tensor0d/generic}}( 5.0 );
 
     > {{alias}}( [ x, y, alpha ] );
     > y

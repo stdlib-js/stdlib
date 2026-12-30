@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/wald/skewness.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the skewness for a Wald distribution with mean `mu` and shape parameter `lambda`.
@@ -38,7 +39,7 @@ double stdlib_base_dists_wald_skewness( const double mu, const double lambda ) {
 		mu <= 0.0 ||
 		lambda <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 3.0 * stdlib_base_sqrt( mu / lambda );
 }

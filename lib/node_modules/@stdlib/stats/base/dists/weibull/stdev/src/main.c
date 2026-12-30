@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/weibull/stdev.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/gamma.h"
 #include "stdlib/math/base/special/sqrt.h"
@@ -40,7 +41,7 @@ double stdlib_base_dists_weibull_stdev( const double k, const double lambda ) {
 		k <= 0.0 ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	g1k = stdlib_base_gamma( 1.0 + ( 1.0/k ) );
 	return lambda * stdlib_base_sqrt( stdlib_base_gamma( 1.0 + ( 2.0/k ) ) - ( g1k*g1k ) );

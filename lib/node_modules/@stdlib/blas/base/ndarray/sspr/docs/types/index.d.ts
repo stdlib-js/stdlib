@@ -39,18 +39,15 @@ import { float32ndarray, ndarray } from '@stdlib/types/ndarray';
 *
 * @example
 * var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
+* var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
 * var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 *
 * var x = new Float32Vector( [ 1.0, 2.0, 3.0 ] );
 * var AP = new Float32Vector( [ 1.0, 2.0, 3.0, 1.0, 2.0, 1.0 ] );
 *
-* var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-*     'dtype': 'int8'
-* });
-* var alpha = scalar2ndarray( 1.0, {
-*     'dtype': 'float32'
-* });
+* var uplo = new Int8Tensor0D( resolveEnum( 'upper' ) );
+* var alpha = new Float32Tensor0D( 1.0 );
 *
 * var y = sspr( [ x, AP, uplo, alpha ] );
 * // returns <ndarray>[ 2.0, 4.0, 6.0, 5.0, 8.0, 10.0 ]

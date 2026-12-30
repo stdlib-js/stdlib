@@ -54,7 +54,7 @@ void API_SUFFIX(stdlib_strided_dmeanstdevpn)( const CBLAS_INT N, const double co
 void API_SUFFIX(stdlib_strided_dmeanstdevpn_ndarray)( const CBLAS_INT N, const double correction, const double *X, const CBLAS_INT strideX, const CBLAS_INT offsetX, double *Out, const CBLAS_INT strideOut, const CBLAS_INT offsetOut ) {
 	const CBLAS_INT io = offsetOut + strideOut;
 
-	API_SUFFIX(stdlib_strided_dmeanvarpn_ndarray)( N, correction, X, strideX, offsetX, Out, strideOut, offsetOut );
+	API_SUFFIX(stdlib_strided_dmeanvarpn_ndarray)( N, correction, X, strideX, offsetX, &Out[ offsetOut ], &Out[ io ] );
 	Out[ io ] = stdlib_base_sqrt( Out[ io ] );
 	return;
 }

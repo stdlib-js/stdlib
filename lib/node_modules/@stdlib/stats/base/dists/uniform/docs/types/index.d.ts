@@ -174,7 +174,7 @@ interface Namespace {
 	*
 	* var mylogPDF = ns.logpdf.factory( 6.0, 7.0 );
 	* y = mylogPDF( 7.0 );
-	* // returns 0.0
+	* // returns -0.0
 	*
 	* y = mylogPDF( 5.0 );
 	* // returns -Infinity

@@ -42,22 +42,17 @@ import { float32ndarray, ndarray } from '@stdlib/types/ndarray';
 * @example
 * var Float32Matrix = require( '@stdlib/ndarray/matrix/float32' );
 * var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+* var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 * var resolveEnum = require( '@stdlib/blas/base/transpose-operation-resolve-enum' );
 *
 * var A = new Float32Matrix( [ [ 1.0, 2.0, 3.0 ], [ 4.0, 5.0, 6.0 ] ] );
 * var x = new Float32Vector( [ 1.0, 2.0, 3.0 ] );
 * var y = new Float32Vector( [ 4.0, 5.0 ] );
 *
-* var trans = scalar2ndarray( resolveEnum( 'no-transpose' ), {
-*     'dtype': 'int8'
-* });
-* var alpha = scalar2ndarray( 1.0, {
-*     'dtype': 'float32'
-* });
-* var beta = scalar2ndarray( 1.0, {
-*     'dtype': 'float32'
-* });
+* var trans = new Int32Tensor0D( resolveEnum( 'no-transpose' ) );
+* var alpha = new Float32Tensor0D( 1.0 );
+* var beta = new Float32Tensor0D( 1.0 );
 *
 * var z = sgemv( [ A, x, y, trans, alpha, beta ] );
 * // returns <ndarray>[ 18.0, 37.0 ]

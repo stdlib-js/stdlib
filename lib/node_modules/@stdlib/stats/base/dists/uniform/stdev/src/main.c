@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/uniform/stdev.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 static const double SQRT_ONE_TWELFTH = 0.28867513459481287; // stdlib_base_sqrt( 1.0/12.0 )
 
@@ -38,7 +39,7 @@ double stdlib_base_dists_uniform_stdev( const double a, const double b ) {
 		stdlib_base_is_nan( b ) ||
 		a >= b
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return SQRT_ONE_TWELFTH * ( b-a );
 }

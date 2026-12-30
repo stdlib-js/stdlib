@@ -94,7 +94,7 @@ var opts = {
 
 // Perform reduction:
 var out = find( x, opts, isEven );
-// returns <ndarray>[ [ NaN, 2.0 ], [ NaN, 6.0 ] ]
+// returns <ndarray>[ [ NaN, 2.0 ], [ NaN, 4.0 ] ]
 ```
 
 By default, the function returns an [ndarray][@stdlib/ndarray/ctor] having a shape matching only the non-reduced dimensions of the input [ndarray][@stdlib/ndarray/ctor] (i.e., the reduced dimensions are dropped). To include the reduced dimensions as singleton dimensions in the output [ndarray][@stdlib/ndarray/ctor], set the `keepdims` option to `true`.
@@ -117,7 +117,7 @@ var opts = {
 
 // Perform reduction:
 var out = find( x, opts, isEven );
-// returns <ndarray>[ [ [ NaN, 2.0 ] ], [ [ NaN, 6.0 ] ] ]
+// returns <ndarray>[ [ [ NaN, 2.0 ], [ NaN, 4.0 ] ] ]
 ```
 
 To specify a custom sentinel value to return when no element passes the test, set the `sentinel` option.
@@ -237,7 +237,7 @@ var opts = {
 
 // Perform reduction:
 var out = find.assign( x, y, opts, isEven );
-// returns <ndarray>[ [ NaN, 2.0 ], [ NaN, 6.0 ] ]
+// returns <ndarray>[ [ NaN, 2.0 ], [ NaN, 4.0 ] ]
 
 var bool = ( out === y );
 // returns true

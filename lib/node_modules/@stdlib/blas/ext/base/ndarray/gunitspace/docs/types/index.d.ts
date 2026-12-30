@@ -37,14 +37,12 @@ import { typedndarray } from '@stdlib/types/ndarray';
 *
 * @example
 * var vector = require( '@stdlib/ndarray/vector/ctor' );
-* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 *
 * var x = vector( [ 0.0, 0.0, 0.0, 0.0 ], 'generic' );
 * // returns <ndarray>[ 0.0, 0.0, 0.0, 0.0 ]
 *
-* var start = scalar2ndarray( 3.0, {
-*     'dtype': 'generic'
-* });
+* var start = new GenericTensor0D( 3.0 );
 *
 * var out = gunitspace( [ x, start ] );
 * // returns <ndarray>[ 3.0, 4.0, 5.0, 6.0 ]

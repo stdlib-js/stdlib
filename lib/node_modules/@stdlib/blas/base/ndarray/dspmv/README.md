@@ -42,22 +42,17 @@ Performs the matrix-vector operation `y = alpha*A*x + beta*y`, where `alpha` and
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 
 var AP = new Float64Vector( [ 1.0, 2.0, 3.0, 1.0, 2.0, 1.0 ] );
 var x = new Float64Vector( [ 1.0, 2.0, 3.0 ] );
 var y = new Float64Vector( [ 4.0, 5.0, 6.0 ] );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 3.0, {
-    'dtype': 'float64'
-});
-var beta = scalar2ndarray( 2.0, {
-    'dtype': 'float64'
-});
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float64Tensor0D( 3.0 );
+var beta = new Float64Tensor0D( 2.0 );
 
 var out = dspmv( [ AP, x, y, uplo, alpha, beta ] );
 // returns <ndarray>[ 50.0, 40.0, 42.0 ]
@@ -95,7 +90,8 @@ The function has the following parameters:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var dspmv = require( '@stdlib/blas/base/ndarray/dspmv' );
@@ -108,11 +104,9 @@ var AP = discreteUniform( [ 10 ], 0, 10, opts );
 var x = discreteUniform( [ 4 ], 0, 10, opts );
 var y = discreteUniform( [ 4 ], 0, 10, opts );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 3.0, opts );
-var beta = scalar2ndarray( 2.0, opts );
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float64Tensor0D( 3.0 );
+var beta = new Float64Tensor0D( 2.0 );
 
 var out = dspmv( [ AP, x, y, uplo, alpha, beta ] );
 console.log( ndarray2array( out ) );

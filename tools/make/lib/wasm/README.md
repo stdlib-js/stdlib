@@ -57,6 +57,8 @@ $ make wasm
 The command supports the following environment variables:
 
 -   **PKGS_WASM_PATTERN**: package pattern; e.g., `blas/base/daxpy-wasm`.
+-   **SIMD**: optional SIMD library for WebAssembly packages whose `manifest.json` declares `options.simd`; e.g., `highway`.
+-   **SIMD_DIR**: optional absolute path to a SIMD library directory.
 
 If unable to compile WebAssemby artifacts, the command prints an error message and tries compiling WebAssembly artifacts for the next package.
 

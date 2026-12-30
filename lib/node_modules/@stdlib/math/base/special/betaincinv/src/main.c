@@ -19,6 +19,7 @@
 #include "stdlib/math/base/special/betaincinv.h"
 #include "stdlib/math/base/special/kernel_betaincinv.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdbool.h>
 
 /**
@@ -47,7 +48,7 @@ double stdlib_base_betaincinv( const double p, const double a, const double b, c
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( upper ) {
 		stdlib_base_kernel_betaincinv( a, b, 1.0 - p, p, &out1, &out2 );

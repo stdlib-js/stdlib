@@ -521,6 +521,7 @@ The following external libraries can be automatically downloaded and compiled fr
 First time contributor?
 
 -   See the [contributing guidelines][stdlib-contributing].
+-   Read the [Zen of stdlib][stdlib-zen], the design principles behind how we write code.
 
 Already an expert?
 
@@ -811,6 +812,8 @@ You can also subscribe to our [project calendar][stdlib-public-calendar] to stay
 [ipa-english]: https://en.wikipedia.org/wiki/Help:IPA/English
 
 [stdlib-contributing]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
+
+[stdlib-zen]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/zen_of_stdlib.md
 
 [stdlib-development]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/development.md
 

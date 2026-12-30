@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/hypergeometric/variance.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -35,7 +36,7 @@ double stdlib_base_dists_hypergeometric_variance( const int32_t N, const int32_t
 	double p;
 
 	if ( N < 0 || K < 0 || n < 0 || K > N || n > N ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	p = (double)K / (double)N;
 	return ( n * p * ( 1.0-p ) * ( (double)(N-n)/(double)(N-1) ) );
