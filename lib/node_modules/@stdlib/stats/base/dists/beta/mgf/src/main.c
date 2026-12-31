@@ -21,6 +21,7 @@
 #include "stdlib/math/base/special/beta.h"
 #include "stdlib/math/base/special/abs.h"
 #include "stdlib/constants/float64/eps.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the moment-generating function (MGF) for a beta distribution with first shape parameter `alpha` and second shape parameter `beta` at a value `t`
@@ -48,7 +49,7 @@ double stdlib_base_dists_beta_mgf( const double t, const double alpha, const dou
 		alpha <= 0.0 ||
 		beta <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 
 	denom = stdlib_base_beta( alpha, beta );
