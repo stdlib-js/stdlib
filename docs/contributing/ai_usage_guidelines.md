@@ -28,8 +28,6 @@ Artificial Intelligence (AI) and Large Language Models (LLMs) tools are rapidly 
 
 AI tools make it quick to write a change. Deciding whether it's worth making, reviewing it, and maintaining it still take people. So what matters most in a contribution is that there's a good reason for it, and that you understand it.
 
-<!-- TODO: the following link depends on `using_ai_tools.md` being merged. Merge that guide first, or remove this paragraph. -->
-
 This document says what we expect. For how to use these tools well on stdlib, including what to ask them for, see [Using AI Tools to Contribute to stdlib][stdlib-ai-tools-guide].
 
 ## Key Principles
