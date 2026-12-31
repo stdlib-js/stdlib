@@ -26,7 +26,7 @@ AI tools are good at reading a lot of code quickly. They can compare two impleme
 
 **Some work is better done without them.** If an issue is labeled "Good First Issue", you're strongly encouraged to avoid using AI for it. Those issues are there so that you can learn how stdlib works. Some other issues ask first-time contributors not to submit AI-generated code. Read the whole issue before you start, and do what it asks.
 
-<!-- TODO: once `ai_usage_guidelines.md` is merged, link to it here for what stdlib expects. -->
+**Read the [AI usage guidelines][stdlib-ai-usage-guidelines], too.** They say what we expect when you use AI tools for a contribution. This guide is about how to use the tools well.
 
 If you're applying to Google Summer of Code, your proposal has [its own instructions][stdlib-gsoc].
 
@@ -50,7 +50,7 @@ A tool that doesn't know stdlib will do the general version of a task. Give it s
 -   **The guides.** Start with the [contributing guidelines][stdlib-contributing] and the [package guide][stdlib-packages-guide], then the one for your task: [reporting an accuracy bug][stdlib-accuracy-guide], [choosing a reference][stdlib-reference-guide], or [adding a package][stdlib-new-packages-guide].
 -   **The code.** Work in a local copy of the repository, so that it can search. The packages are in `lib/node_modules/@stdlib`.
 -   **Two or three neighboring packages** that do the same kind of thing.
--   **The reference the package follows,** at the version it names. Never give it code from R or GSL.
+-   **The reference the package follows,** at the version it names. **Never** give it code from R, GSL, or anything else licensed under an incompatible license, such as GPL.
 -   **Past reviews.** Find merged pull requests for similar packages, and read what reviewers asked for.
 
 Read these yourself, too. You can't judge its answers without them.
@@ -65,10 +65,10 @@ Whatever you ask, have it give you the lines and links behind each answer, so th
 
 -   **Send it to more than one place:** the notices and comments in the JavaScript and the C, the References section of the README, the packages it calls, and the commit and pull request that added it.
 -   **Ask what kind of evidence it has.** A statement in the code is evidence, and so are matching constants. The same formula isn't, because every library writes a textbook formula in about the same way.
--   **Rule out R and GSL at the start.** Tell it not to open their source code or describe it from memory, and to stop if the trail leads to either one.
+-   **Rule out R, GSL, and anything else with an incompatible license at the start.** Tell it not to open their source code or describe it from memory, and to stop if the trail leads to any of them.
 -   **Let it come back with nothing.** Ask where it looked, and tell it not to guess.
 
-**If the trail leads to R or GSL, ask us in private first.** Send a maintainer a direct message on [Zulip][stdlib-zulip], with the links you found and what made you stop. Saying that code came from R is a claim about its license, and the tool may be wrong, so give us a chance to check before anyone says it in public. For almost everything else, [ask in a public channel][stdlib-zulip-guide].
+**If the trail leads to R, GSL, or anything else with an incompatible license, ask us in private first.** Send a member of the [Technical Steering Committee][stdlib-tsc] (TSC) a direct message on [Zulip][stdlib-zulip], with the links you found and what made you stop. Saying that code came from R is a claim about its license, and the tool may be wrong, so give us a chance to check before anyone says it in public. For almost everything else, [ask in a public channel][stdlib-zulip-guide].
 
 ### Compare it with its reference
 
@@ -100,13 +100,13 @@ It will miss some, above all in open pull requests. Search for the function's na
 
 ### Compare performance
 
-<!-- TODO: this section needs review by someone who knows stdlib's benchmarks well. Is the advice right, what's missing, and is there a better example than `dasum`? Remove this comment before merging. -->
-
--   **Decide what to compare it with:** the version it replaces, a built-in, another algorithm, or the C add-on.
+-   **Decide what to compare it with:** the version it replaces, a built-in, another algorithm, the C add-on, or another library.
 -   **Have it follow stdlib's benchmarks.** Point it to the benchmarks in a similar package, to the [benchmark harness][stdlib-bench-harness], and to the [naming guide][stdlib-benchmark-names].
 -   **Check that the comparison is fair.** Each version should get the same inputs and return the same results. Creating the inputs shouldn't be part of what's timed.
 -   **Try more than one size.** The answer can change. In one run of `blas/base/dasum`, on an Apple silicon Mac with Node.js 24, the C add-on took 86 nanoseconds for 10 elements, and the JavaScript took 10. For 100,000 elements, they took about the same time.
 -   **Always run the benchmarks yourself.** Report the numbers you measured, with your machine and your Node.js version. Don't report numbers, or a reason for them, that you only got from the tool.
+-   **Run them more than once.** Results may vary from run to run, and a machine can slow down partway through a long run. Running them a couple of times would ensure that the results are consistent.
+-   **Check the reason, too.** An AI tool will give a likely cause for a difference, and it can be wrong. Profile the code, or time each part on its own, before you say why one version is slower.
 
 ### Find out whether it's already known
 
@@ -148,23 +148,23 @@ The tool did most of the comparing and searching. It didn't know that one differ
 
 Finding problems is quick now. Deciding what to do about each one isn't, and only a few people can do that. So the most useful thing to do with a finding is often small.
 
-| What you found                                                | What helps                                                                                                           |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| It's already reported, or there's an open pull request        | Add what's missing, such as an input that still fails or a link to related work. If you have nothing new, do nothing |
-| A maintainer has already answered it                          | Nothing. If you have new evidence, add it to that thread                                                             |
-| stdlib differs from its reference, and nobody has reported it | One issue. If the function returns an inaccurate result, use the accuracy report template                            |
-| The reference has the same problem                            | One report, written as a question                                                                                    |
-| The fix is upstream, but not in a release                     | Wait for the release                                                                                                 |
-| The code doesn't say what it follows                          | Say what you found, what kind of evidence it is, and where you looked. If it could be R or GSL, ask in private first |
-| You found several                                             | Report the one you understand best, and [wait for an answer][stdlib-accuracy-guide-one-report] before the next       |
+| What you found                                                | What helps                                                                                                                        |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| It's already reported, or there's an open pull request        | Add what's missing, such as an input that still fails or a link to related work. If you have nothing new, do nothing              |
+| A maintainer has already answered it                          | Nothing. If you have new evidence, add it to that thread                                                                          |
+| stdlib differs from its reference, and nobody has reported it | One issue. If the function returns an inaccurate result, use the accuracy report template                                         |
+| The reference has the same problem                            | One report, written as a question                                                                                                 |
+| The fix is upstream, but not in a release                     | Wait for the release                                                                                                              |
+| The code doesn't say what it follows                          | Say what you found, what kind of evidence it is, and where you looked. If its license could be incompatible, ask in private first |
+| You found several                                             | Report the one you understand best, and [wait for an answer][stdlib-accuracy-guide-one-report] before the next                    |
 
 **Wait for feedback before you open a pull request,** even when the fix looks obvious. The [contributing guidelines][stdlib-contributing-code] ask for an issue first for a bug, and an approved RFC for a feature.
 
 ## If it writes numerical code
 
-**You must read [Choosing a Reference Implementation][stdlib-reference-guide] first.** stdlib can't include code from R or GSL, and an AI tool can give you their code without telling you.
+**You must read [Choosing a Reference Implementation][stdlib-reference-guide] first.** stdlib can't include code from R, GSL, or any other reference implementation having an incompatible license, such as GPL, and an AI tool can give you their code without telling you.
 
--   **Read every line it wrote, and open the source it says it followed.** Make sure that the source isn't R or GSL, or something translated from them. If it can't name a source, or you can't find it, don't use the code.
+-   **Read every line it wrote, and open the source it says it followed.** Make sure that the source isn't R, GSL, or anything else with an incompatible license, or something translated from one of them. If it can't name a source, or you can't find it, don't use the code.
 -   **Work from papers.** Ask the tool to find the papers that a method comes from. Read them, build from those, and cite them. Check that each one exists and says what the tool says it does.
 -   **Comment every difference from the reference.** Where the code departs from what it follows, say in the code what's different and why. A tool can change something without telling you, so compare the two yourself.
 -   **R's results are fine to use. R's code isn't.** You can run R to make test fixtures, and compare your results with them. R can't be what your code follows.
@@ -211,6 +211,8 @@ A maintainer reads your issue or pull request to find out what you know. These p
 
 [stdlib-gsoc]: https://github.com/stdlib-js/google-summer-of-code
 
+[stdlib-ai-usage-guidelines]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md
+
 [stdlib-contributing]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
 
 [stdlib-contributing-code]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md#code
@@ -230,6 +232,8 @@ A maintainer reads your issue or pull request to find out what you know. These p
 [stdlib-bench-harness]: https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/bench/harness
 
 [stdlib-benchmark-names]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/benchmark_names.md
+
+[stdlib-tsc]: https://github.com/stdlib-js/stdlib/blob/develop/TSC.md
 
 [stdlib-zulip]: https://stdlib.zulipchat.com
 
