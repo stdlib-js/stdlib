@@ -36,9 +36,6 @@ float stdlib_base_lcmf( const float a, const float b ) {
 	float bn;
 	float d;
 
-	if ( a == 0.0f || b == 0.0f ) {
-		return 0.0f;
-	}
 	if ( a < 0.0f ) {
 		an = -a;
 	} else {
@@ -54,6 +51,9 @@ float stdlib_base_lcmf( const float a, const float b ) {
 	d = stdlib_base_gcdf( an, bn );
 	if ( stdlib_base_is_nanf( d ) ) {
 		return d;
+	}
+	if ( an == 0.0f || bn == 0.0f ) {
+		return 0.0f;
 	}
 	return ( an / d ) * bn;
 }

@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/pareto-type1/mean.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the expected value for a Pareto Type I distribution with shape parameter `alpha` and scale parameter `beta`.
@@ -33,7 +34,7 @@
 */
 double stdlib_base_dists_pareto_type1_mean( const double alpha, const double beta ) {
 	if ( stdlib_base_is_nan( alpha ) || stdlib_base_is_nan( beta ) || alpha <= 0.0 || beta <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( alpha <= 1.0 ) {
 		return STDLIB_CONSTANT_FLOAT64_PINF;

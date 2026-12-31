@@ -44,7 +44,7 @@ interface LogPDF {
 	*
 	* @example
 	* var y = logpdf( 0.5, 1.0, 1.0 );
-	* // returns 0.0
+	* // returns -0.0
 	*
 	* @example
 	* var y = logpdf( 0.5, 2.0, 4.0 );
@@ -117,7 +117,7 @@ interface LogPDF {
 *
 * @example
 * var y = logpdf( 0.5, 1.0, 1.0 );
-* // returns 0.0
+* // returns -0.0
 *
 * y = logpdf( 0.5, 2.0, 4.0 );
 * // returns ~0.223

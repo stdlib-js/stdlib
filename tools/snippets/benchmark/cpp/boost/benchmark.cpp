@@ -36,10 +36,10 @@ using boost::random::mt19937;
 * Define prototypes for local functions.
 */
 static void print_version( void );
-static void print_summary( int total, int passing );
-static void print_results( double elapsed );
+static void print_summary( const int total, const int passing, const int failed );
+static void print_results( const double elapsed );
 static double tic( void );
-static double benchmark( void );
+static int benchmark( double *elapsed, const char **msg );
 
 /**
 * Prints the TAP version.
@@ -53,14 +53,20 @@ static void print_version( void ) {
 *
 * @param total     total number of tests
 * @param passing   total number of passing tests
+* @param failed    total number of failed tests
 */
-static void print_summary( int total, int passing ) {
+static void print_summary( const int total, const int passing, const int failed ) {
 	printf( "#\n" );
 	printf( "1..%d\n", total ); // TAP plan
 	printf( "# total %d\n", total );
 	printf( "# pass  %d\n", passing );
+	printf( "# fail  %d\n", failed );
 	printf( "#\n" );
-	printf( "# ok\n" );
+	if ( failed > 0 ) {
+		printf( "# not ok\n" );
+	} else {
+		printf( "# ok\n" );
+	}
 }
 
 /**
@@ -68,7 +74,7 @@ static void print_summary( int total, int passing ) {
 *
 * @param elapsed   elapsed time in seconds
 */
-static void print_results( double elapsed ) {
+static void print_results( const double elapsed ) {
 	double rate = (double)ITERATIONS / elapsed;
 	printf( "  ---\n" );
 	printf( "  iterations: %d\n", ITERATIONS );
@@ -91,10 +97,11 @@ static double tic( void ) {
 /**
 * Runs a benchmark.
 *
-* @return elapsed time in seconds
+* @param elapsed   pointer for storing the elapsed time in seconds
+* @param msg       pointer for storing an error message
+* @return          status code
 */
-static double benchmark( void ) {
-	double elapsed;
+static int benchmark( double *elapsed, const char **msg ) {
 	double x;
 	double y;
 	double t;
@@ -110,32 +117,42 @@ static double benchmark( void ) {
 	for ( i = 0; i < ITERATIONS; i++ ) {
 		x = randu( rng );
 		y = 0.0; // TODO
-		if ( y != y ) {
-			printf( "should not return NaN\n" );
-			break;
+		if ( y != y ) { // TODO
+			*msg = "should not return NaN\n";
+			return 1;
 		}
 	}
-	elapsed = tic() - t;
-	if ( y != y ) {
-		printf( "should not return NaN\n" );
+	*elapsed = tic() - t;
+	if ( y != y ) { // TODO
+		*msg = "should not return NaN\n";
+		return 1;
 	}
-	return elapsed;
+	return 0;
 }
 
 /**
 * Main execution sequence.
 */
 int main( void ) {
+	const char *msg;
 	double elapsed;
+	int failures;
+	int status;
 	int i;
 
 	print_version();
+	failures = 0;
 	for ( i = 0; i < REPEATS; i++ ) {
 		printf( "# cpp::boost::%s\n", NAME );
-		elapsed = benchmark();
-		print_results( elapsed );
-		printf( "ok %d benchmark finished\n", i+1 );
+		status = benchmark( &elapsed, &msg );
+		if ( status > 0 ) {
+			failures += 1;
+			printf( "not ok %d %s", i+1, msg );
+		} else {
+			print_results( elapsed );
+			printf( "ok %d benchmark finished\n", i+1 );
+		}
 	}
-	print_summary( REPEATS, REPEATS );
+	print_summary( REPEATS, REPEATS-failures, failures );
 	return 0;
 }

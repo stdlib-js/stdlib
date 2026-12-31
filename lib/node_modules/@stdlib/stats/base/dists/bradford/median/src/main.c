@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/bradford/median.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/sqrt.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the median of a Bradford distribution with shape parameter `c`.
@@ -35,7 +36,7 @@ double stdlib_base_dists_bradford_median( const double c ) {
 		stdlib_base_is_nan( c ) ||
 		c <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( stdlib_base_sqrt( 1.0 + c ) - 1.0 ) / c;
 }

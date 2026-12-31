@@ -59,6 +59,7 @@
     "dbl",
     "floating-point",
     "float",
+    "float64",
     "ieee754",
     "exponent",
     "max",

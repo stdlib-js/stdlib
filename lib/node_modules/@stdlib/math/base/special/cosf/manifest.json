@@ -43,7 +43,8 @@
         "@stdlib/constants/float32/exponent-mask",
         "@stdlib/math/base/special/kernel-cosf",
         "@stdlib/math/base/special/kernel-sinf",
-        "@stdlib/math/base/special/rempio2f"
+        "@stdlib/math/base/special/rempio2f",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -63,7 +64,8 @@
         "@stdlib/constants/float32/exponent-mask",
         "@stdlib/math/base/special/kernel-cosf",
         "@stdlib/math/base/special/kernel-sinf",
-        "@stdlib/math/base/special/rempio2f"
+        "@stdlib/math/base/special/rempio2f",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -83,7 +85,8 @@
         "@stdlib/constants/float32/exponent-mask",
         "@stdlib/math/base/special/kernel-cosf",
         "@stdlib/math/base/special/kernel-sinf",
-        "@stdlib/math/base/special/rempio2f"
+        "@stdlib/math/base/special/rempio2f",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]
