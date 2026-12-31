@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/exponential/mgf.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the moment-generating function (MGF) of an exponential distribution with rate parameter `lambda` at a value `t`.
@@ -39,7 +40,7 @@ double stdlib_base_dists_exponential_mgf( const double t, const double lambda ) 
 		lambda == STDLIB_CONSTANT_FLOAT64_PINF ||
 		t >= lambda
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return lambda / ( lambda - t );
 }

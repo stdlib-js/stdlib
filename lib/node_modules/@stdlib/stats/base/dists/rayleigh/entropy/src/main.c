@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/constants/float64/eulergamma.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/constants/float64/sqrt_two.h"
 
 /**
@@ -37,7 +38,7 @@ double stdlib_base_dists_rayleigh_entropy( const double sigma ) {
 		stdlib_base_is_nan( sigma ) ||
 		sigma <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 1.0 + stdlib_base_ln( sigma / STDLIB_CONSTANT_FLOAT64_SQRT2 ) + ( 0.5 * STDLIB_CONSTANT_FLOAT64_EULERGAMMA );
 }

@@ -42,14 +42,12 @@ Fills a one-dimensional ndarray with linearly spaced numeric elements which incr
 
 ```javascript
 var vector = require( '@stdlib/ndarray/vector/ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var x = vector( [ 0.0, 0.0, 0.0, 0.0 ], 'generic' );
 // returns <ndarray>[ 0.0, 0.0, 0.0, 0.0 ]
 
-var start = scalar2ndarray( 3.0, {
-    'dtype': 'generic'
-});
+var start = new GenericTensor0D( 3.0 );
 
 var out = gunitspace( [ x, start ] );
 // returns <ndarray>[ 3.0, 4.0, 5.0, 6.0 ]
@@ -84,7 +82,7 @@ The function has the following parameters:
 
 ```javascript
 var zeros = require( '@stdlib/ndarray/zeros' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var gunitspace = require( '@stdlib/blas/ext/base/ndarray/gunitspace' );
 
@@ -95,7 +93,7 @@ var opts = {
 var x = zeros( [ 10 ], opts );
 console.log( ndarray2array( x ) );
 
-var start = scalar2ndarray( 3.0, opts );
+var start = new GenericTensor0D( 3.0 );
 
 gunitspace( [ x, start ] );
 console.log( ndarray2array( x ) );

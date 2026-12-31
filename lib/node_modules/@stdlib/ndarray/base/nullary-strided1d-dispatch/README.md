@@ -81,7 +81,7 @@ Applies a strided function and assigns results to a provided output ndarray.
 var base = require( '@stdlib/blas/ext/base/ndarray/gsorthp' );
 var dtypes = require( '@stdlib/ndarray/dtypes' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray = require( '@stdlib/ndarray/base/ctor' );
 var NullaryStrided1dDispatch = require( '@stdlib/ndarray/base/nullary-strided1d-dispatch' );
 
@@ -96,9 +96,7 @@ var nullary = new NullaryStrided1dDispatch( table, [ idt ], odt );
 var xbuf = [ -1.0, 2.0, -3.0 ];
 var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 
-var order = scalar2ndarray( 1.0, {
-    'dtype': 'generic'
-});
+var order = new GenericTensor0D( 1.0 );
 
 var out = nullary.assign( x, order, {
     'dims': [ 0 ]
@@ -159,7 +157,7 @@ var base = require( '@stdlib/blas/ext/base/ndarray/gsorthp' );
 var discreteUniform = require( '@stdlib/random/array/discrete-uniform' );
 var dtypes = require( '@stdlib/ndarray/dtypes' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray = require( '@stdlib/ndarray/ctor' );
 var NullaryStrided1dDispatch = require( '@stdlib/ndarray/base/nullary-strided1d-dispatch' );
 
@@ -193,9 +191,7 @@ var x = new ndarray( 'float64', xbuf, [ 5, 5 ], [ 5, 1 ], 0, 'row-major' );
 console.log( ndarray2array( x ) );
 
 // Specify the sort order:
-var order = scalar2ndarray( 1.0, {
-    'dtype': 'generic'
-});
+var order = new GenericTensor0D( 1.0 );
 
 // Perform operation:
 sorthp.assign( x, order, {

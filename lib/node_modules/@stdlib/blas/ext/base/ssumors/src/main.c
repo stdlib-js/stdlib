@@ -74,7 +74,7 @@ float API_SUFFIX(stdlib_strided_ssumors_ndarray)( const CBLAS_INT N, const float
 		}
 		for ( i = m; i < N-1; i += 6 ) {
 			sum += X[ix] + X[ix+1] + X[ix+2] + X[ix+3] + X[ix+4] + X[ix+5];
-			ix += strideX;
+			ix += 6;
 		}
 		return sum;
 	}

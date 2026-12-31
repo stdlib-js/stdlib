@@ -46,18 +46,16 @@
     > var x = new {{alias:@stdlib/ndarray/vector/complex64}}( [ 0.0, 0.0, 0.0, 0.0 ] );
 
     // Specify the base:
-    > var base = {{alias:@stdlib/ndarray/from-scalar}}( 10.0, { 'dtype': 'float32' } );
+    > var base = new {{alias:@stdlib/ndarray/tensor0d/float32}}( 10.0 );
 
     // Specify the exponent of the starting value:
-    > var s = new {{alias:@stdlib/complex/float32/ctor}}( 0.0, 0.0 );
-    > var strt = {{alias:@stdlib/ndarray/from-scalar}}( s, { 'dtype': 'complex64' } );
+    > var strt = new {{alias:@stdlib/ndarray/tensor0d/complex64}}( 0.0, 0.0 );
 
     // Specify the exponent of the final value:
-    > s = new {{alias:@stdlib/complex/float32/ctor}}( 1.0, 0.0 );
-    > var stp = {{alias:@stdlib/ndarray/from-scalar}}( s, { 'dtype': 'complex64' } );
+    > var stp = new {{alias:@stdlib/ndarray/tensor0d/complex64}}( 1.0, 0.0 );
 
     // Specify whether to include the endpoint:
-    > var endpoint = {{alias:@stdlib/ndarray/from-scalar}}( true, { 'dtype': 'bool' } );
+    > var endpoint = new {{alias:@stdlib/ndarray/tensor0d/bool}}( true );
 
     // Fill the input ndarray:
     > {{alias}}( [ x, base, strt, stp, endpoint ] )
