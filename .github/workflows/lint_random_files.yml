@@ -578,6 +578,8 @@ jobs:
         run: |
           files=$(echo "$FILES" | tr ',' '\n' | grep -E '\.d\.ts$' | tr '\n' ' ')
           if [[ -n "${files}" ]]; then
+            # Set here, and not above, as `grep` exits with a non-zero status when no declaration files were selected:
+            set -o pipefail
             make TYPESCRIPT_DECLARATIONS_LINTER=eslint lint-typescript-declarations-files FAST_FAIL=0 FILES="${files}" 2>&1 | tee lint_typescript_declarations_errors.txt
           fi
 
