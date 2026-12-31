@@ -42,21 +42,14 @@ Fills a one-dimensional double-precision floating-point ndarray with a specified
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 
 var x = new Float64Vector( [ 1.0, -2.0, 3.0, -4.0, 5.0, -6.0 ] );
 
-var alpha = scalar2ndarray( 5.0, {
-    'dtype': 'float64'
-});
-
-var start = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
-
-var end = scalar2ndarray( 2, {
-    'dtype': 'generic'
-});
+var alpha = new Float64Tensor0D( 5.0 );
+var start = new GenericTensor0D( 0 );
+var end = new GenericTensor0D( 2 );
 
 dfill( [ x, alpha, start, end ] );
 // x => <ndarray>[ 5.0, 5.0, 3.0, -4.0, 5.0, -6.0 ]
@@ -93,7 +86,8 @@ The function has the following parameters:
 <!-- eslint no-undef: "error" -->
 
 ```javascript
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
+var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ndarraylike2scalar = require( '@stdlib/ndarray/ndarraylike2scalar' );
 var zeros = require( '@stdlib/ndarray/zeros' );
@@ -106,17 +100,13 @@ var opts = {
 var x = zeros( [ 20 ], opts );
 console.log( ndarray2array( x ) );
 
-var alpha = scalar2ndarray( 5.0, opts );
+var alpha = new Float64Tensor0D( 5.0 );
 console.log( 'Alpha: %d', ndarraylike2scalar( alpha ) );
 
-var start = scalar2ndarray( 5, {
-    'dtype': 'generic'
-});
+var start = new GenericTensor0D( 5 );
 console.log( 'Start Index: %d', ndarraylike2scalar( start ) );
 
-var end = scalar2ndarray( 15, {
-    'dtype': 'generic'
-});
+var end = new GenericTensor0D( 15 );
 console.log( 'End Index: %d', ndarraylike2scalar( end ) );
 
 dfill( [ x, alpha, start, end ] );
