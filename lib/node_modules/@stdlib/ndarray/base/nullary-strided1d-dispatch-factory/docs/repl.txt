@@ -54,6 +54,7 @@
     > var t = { 'default': {{alias:@stdlib/blas/ext/base/ndarray/gsorthp}} };
     > var f = {{alias}}( t, [ idt ], odt );
 
+
 fcn( out[, ...args][, options] )
     Applies a strided function and assign results to a provided output ndarray.
 
@@ -91,7 +92,7 @@ fcn( out[, ...args][, options] )
     > var ox = 0;
     > var ord = 'row-major';
     > var x = new {{alias:@stdlib/ndarray/ctor}}( dt, buf, sh, sx, ox, ord );
-    > var o = {{alias:@stdlib/ndarray/from-scalar}}( 1.0 );
+    > var o = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
     > var out = f( x, o )
     <ndarray>
     > var bool = ( out === x )
@@ -101,3 +102,4 @@ fcn( out[, ...args][, options] )
 
     See Also
     --------
+

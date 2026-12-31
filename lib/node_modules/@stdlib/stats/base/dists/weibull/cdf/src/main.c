@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a Weibull distribution with shape parameter `k` and scale parameter `lambda` at a value `x`.
@@ -41,7 +42,7 @@ double stdlib_base_dists_weibull_cdf( const double x, const double k, const doub
 		k <= 0.0 ||
 		lambda <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < 0.0 ) {
 		return 0.0;

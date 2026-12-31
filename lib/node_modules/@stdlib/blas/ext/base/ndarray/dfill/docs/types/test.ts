@@ -19,7 +19,8 @@
 /* eslint-disable space-in-parens */
 
 import zeros = require( '@stdlib/ndarray/zeros' );
-import scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+import Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
+import GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 import dfill = require( './index' );
 
 
@@ -30,15 +31,9 @@ import dfill = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
-	const alpha = scalar2ndarray( 5.0, {
-		'dtype': 'float64'
-	});
-	const start = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
-	const end = scalar2ndarray( 10, {
-		'dtype': 'generic'
-	});
+	const alpha = new Float64Tensor0D( 5.0 );
+	const start = new GenericTensor0D( 0 );
+	const end = new GenericTensor0D( 10 );
 
 	dfill( [ x, alpha, start, end ] ); // $ExpectType float64ndarray
 }
@@ -61,15 +56,9 @@ import dfill = require( './index' );
 	const x = zeros( [ 10 ], {
 		'dtype': 'float64'
 	});
-	const alpha = scalar2ndarray( 5.0, {
-		'dtype': 'float64'
-	});
-	const start = scalar2ndarray( 0, {
-		'dtype': 'generic'
-	});
-	const end = scalar2ndarray( 10, {
-		'dtype': 'generic'
-	});
+	const alpha = new Float64Tensor0D( 5.0 );
+	const start = new GenericTensor0D( 0 );
+	const end = new GenericTensor0D( 10 );
 
 	dfill(); // $ExpectError
 	dfill( [ x, alpha, start, end ], {} ); // $ExpectError

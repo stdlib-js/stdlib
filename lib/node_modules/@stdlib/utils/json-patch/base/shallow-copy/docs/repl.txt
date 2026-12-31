@@ -1,0 +1,33 @@
+
+{{alias}}( value )
+    Returns a shallow copy of a JSON document.
+
+    The returned copy is always mutable (i.e., it is neither frozen nor sealed,
+    even if `value` is).
+
+    Parameters
+    ----------
+    value: Object|Array
+        Input document.
+
+    Returns
+    -------
+    out: Object|Array
+        Shallow copy.
+
+    Examples
+    --------
+    > var doc = { 'a': 1, 'b': { 'c': 2 } };
+    > var out = {{alias}}( doc )
+    { 'a': 1, 'b': { 'c': 2 } }
+    > var bool = ( out.b === doc.b )
+    true
+    > doc = [ 1, [ 2, 3 ] ];
+    > out = {{alias}}( doc )
+    [ 1, [ 2, 3 ] ]
+    > bool = ( out[ 1 ] === doc[ 1 ] )
+    true
+
+    See Also
+    --------
+

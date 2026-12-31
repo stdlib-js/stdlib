@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/hypergeometric/mean.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -33,7 +34,7 @@
 */
 double stdlib_base_dists_hypergeometric_mean( const int32_t N, const int32_t K, const int32_t n ) {
 	if ( N < 0 || K < 0 || n < 0 || K > N || n > N ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( (double)n * (double)K ) / (double)N;
 }

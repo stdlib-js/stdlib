@@ -49,10 +49,10 @@ var getShape = require( '@stdlib/ndarray/shape' );
 var zeros = require( '@stdlib/ndarray/base/zeros' );
 
 var x = zeros( 'float64', [ 2, 2 ], 'row-major' );
-// returns <ndarray>
+// returns <ndarray>[ [ 0.0, 0.0 ], [ 0.0, 0.0 ] ]
 
 var y = copy( x );
-// returns <ndarray>
+// returns <ndarray>[ [ 0.0, 0.0 ], [ 0.0, 0.0 ] ]
 
 var sh = getShape( y );
 // returns [ 2, 2 ]

@@ -162,3 +162,17 @@ Left unchecked, mistakes become systemic problems. Fix issues early before they 
 ### Simple is beautiful
 
 Prefer elegance born from restraint. Make code simple, minimal, and easy to scan. Use negative space to highlight salient information. Take pride in writing code that is as clear to read as it is efficient to run.
+
+* * *
+
+## Further Reading
+
+-   [Write It Like C: What V8's Optimizing Compilers Explain About the Zen of stdlib][write-it-like-c]: how several of these principles relate to what a JavaScript engine does with your code.
+
+<section class="links">
+
+[write-it-like-c]: https://blog.stdlib.io/write-it-like-c-what-v8s-optimizing-compilers-explain-about-the-zen-of-stdlib/
+
+</section>
+
+<!-- /.links -->

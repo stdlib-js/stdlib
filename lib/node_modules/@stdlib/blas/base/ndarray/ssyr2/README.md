@@ -46,18 +46,15 @@ Performs the symmetric rank 2 operation `A = alpha*x*y^T + alpha*y*x^T + A`, whe
 var Float32Matrix = require( '@stdlib/ndarray/matrix/float32' );
 var Float32Vector = require( '@stdlib/ndarray/vector/float32' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 
 var A = new Float32Matrix( [ [ 1.0, 2.0, 3.0 ], [ 2.0, 1.0, 2.0 ], [ 3.0, 2.0, 1.0 ] ] );
 var x = new Float32Vector( [ 1.0, 2.0, 3.0 ] );
 var y = new Float32Vector( [ 2.0, 1.0, 3.0 ] );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 2.0, {
-    'dtype': 'float32'
-});
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float32Tensor0D( 2.0 );
 
 var z = ssyr2( [ x, y, A, uplo, alpha ] );
 // returns <ndarray>[ [ 9.0, 12.0, 21.0 ], [ 2.0, 9.0, 20.0 ], [ 3.0, 2.0, 37.0 ] ]
@@ -96,7 +93,8 @@ The function has the following parameters:
 var discreteUniform = require( '@stdlib/random/discrete-uniform' );
 var zeros = require( '@stdlib/ndarray/zeros' );
 var resolveEnum = require( '@stdlib/blas/base/matrix-triangle-resolve-enum' );
-var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+var Float32Tensor0D = require( '@stdlib/ndarray/tensor0d/float32' );
+var Int32Tensor0D = require( '@stdlib/ndarray/tensor0d/int32' );
 var ndarray2array = require( '@stdlib/ndarray/to-array' );
 var ssyr2 = require( '@stdlib/blas/base/ndarray/ssyr2' );
 
@@ -108,10 +106,8 @@ var x = discreteUniform( [ 3 ], 0, 10, opts );
 var y = discreteUniform( [ 3 ], 0, 10, opts );
 var A = zeros( [ 3, 3 ], opts );
 
-var uplo = scalar2ndarray( resolveEnum( 'upper' ), {
-    'dtype': 'int32'
-});
-var alpha = scalar2ndarray( 1.0, opts );
+var uplo = new Int32Tensor0D( resolveEnum( 'upper' ) );
+var alpha = new Float32Tensor0D( 1.0 );
 
 var out = ssyr2( [ x, y, A, uplo, alpha ] );
 console.log( ndarray2array( out ) );

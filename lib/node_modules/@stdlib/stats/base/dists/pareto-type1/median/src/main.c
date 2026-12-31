@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/pareto-type1/median.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/pow.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the median for a Pareto (Type I) distribution with shape parameter `alpha` and scale parameter `beta`.
@@ -38,7 +39,7 @@ double stdlib_base_dists_pareto_type1_median( const double alpha, const double b
 		stdlib_base_is_nan( beta ) ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return beta * stdlib_base_pow( 2.0, 1.0 / alpha );
 }

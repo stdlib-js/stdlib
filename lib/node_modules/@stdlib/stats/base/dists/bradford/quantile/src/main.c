@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/expm1.h"
 #include "stdlib/math/base/special/log1p.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the quantile function for a Bradford distribution with shape parameter `c` at a probability `p`.
@@ -40,7 +41,7 @@ double stdlib_base_dists_bradford_quantile( const double p, const double c ) {
 		p < 0.0 ||
 		p > 1.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_expm1( p * stdlib_base_log1p( c ) ) / c;
 }

@@ -150,10 +150,7 @@ declare class UnaryStrided1dDispatch<T, U> {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max.apply( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	constructor( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies );
 
@@ -185,10 +182,7 @@ declare class UnaryStrided1dDispatch<T, U> {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max.apply( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	apply( x: InputArray<T>, ...args: Array<InputArray<T> | Options> ): OutputArray<U>; // NOTE: we lose type specificity here, but retaining specificity would likely be difficult and/or tedious to completely enumerate, as the output ndarray data type is dependent on how `x` interacts with output data type policy and whether that policy has been overridden by `options.dtype`. In principle, as well, based on the policy, it is possible to know more exactly which `InputArray` types are actually allowed.
 
@@ -224,10 +218,7 @@ declare class UnaryStrided1dDispatch<T, U> {
 	* var y = new ndarray( 'generic', ybuf, [], [ 0 ], 0, 'row-major' );
 	*
 	* var out = max.assign( x, y );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -266,10 +257,7 @@ declare class UnaryStrided1dDispatch<T, U> {
 	* var y = new ndarray( 'generic', ybuf, [], [ 0 ], 0, 'row-major' );
 	*
 	* var out = max.assign( x, y );
-	* // returns <ndarray>
-	*
-	* var v = out.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*
 	* var bool = ( out === y );
 	* // returns true
@@ -311,10 +299,7 @@ interface UnaryStrided1dDispatchConstructor {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max.apply( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	new<T = unknown, U = unknown>( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies ): UnaryStrided1dDispatch<T, U>;
 
@@ -348,10 +333,7 @@ interface UnaryStrided1dDispatchConstructor {
 	* var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 	*
 	* var y = max.apply( x );
-	* // returns <ndarray>
-	*
-	* var v = y.get();
-	* // returns 2.0
+	* // returns <ndarray>[ 2.0 ]
 	*/
 	<T = unknown, U = unknown>( table: DispatchTable<T, U> | BaseDispatchTable<T, U>, idtypes: ArrayLike<ArrayLike<DataType>>, odtypes: ArrayLike<DataType>, policies: Policies ): UnaryStrided1dDispatch<T, U>;
 }
@@ -386,10 +368,7 @@ interface UnaryStrided1dDispatchConstructor {
 * var x = new ndarray( 'generic', xbuf, [ xbuf.length ], [ 1 ], 0, 'row-major' );
 *
 * var y = max.apply( x );
-* // returns <ndarray>
-*
-* var v = y.get();
-* // returns 2.0
+* // returns <ndarray>[ 2.0 ]
 */
 declare var ctor: UnaryStrided1dDispatchConstructor;
 

@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/hypergeometric/mode.h"
 #include "stdlib/math/base/special/floor.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdint.h>
 
 /**
@@ -34,7 +35,7 @@
 */
 double stdlib_base_dists_hypergeometric_mode( const int32_t N, const int32_t K, const int32_t n ) {
 	if ( N < 0 || K < 0 || n < 0 || K > N || n > N ) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return stdlib_base_floor( ( ( (double)n + 1.0 ) * ( (double)K + 1.0 ) ) / ( (double)N + 2.0 ) );
 }

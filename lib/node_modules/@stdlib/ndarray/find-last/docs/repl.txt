@@ -27,7 +27,7 @@
     predicate: Function
         Predicate function.
 
-    thisArg: Any (optional)
+    thisArg: any (optional)
         Predicate execution context.
 
     Returns
@@ -75,7 +75,7 @@
     predicate: Function
         Predicate function.
 
-    thisArg: Any (optional)
+    thisArg: any (optional)
         Predicate execution context.
 
     Returns
@@ -87,7 +87,7 @@
     --------
     > function f ( v ) { return v > 1.0; };
     > var x = {{alias:@stdlib/ndarray/array}}( [[[1,2],[3,4]],[[5,6],[7,8]]] );
-    > var y = {{alias:@stdlib/ndarray/from-scalar}}( 0 );
+    > var y = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 0 );
     > var out = {{alias}}.assign( x, y, f )
     <ndarray>[ 8 ]
     > var bool = ( out === y )

@@ -55,6 +55,7 @@
 #include "stdlib/constants/float64/ln_two.h"
 #include "stdlib/constants/float64/max.h"
 #include "stdlib/constants/float64/max_ln.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/constants/float64/ninf.h"
 #include "stdlib/constants/float64/pi.h"
 #include "stdlib/constants/float64/pinf.h"
@@ -379,7 +380,7 @@ static double polycotpi( const int32_t n, const double x, const double xc ) {
 	}
 	// We'll have to compute the coefficients up to `n`; however, if the final evaluation would have too many terms, just bail out right away:
 	if ( ( (double)n / 2.0 ) > (double)MAX_SERIES_ITERATIONS ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	/*
 	* Compute the coefficients of the n'th derivative via the recurrence relation
@@ -394,7 +395,7 @@ static double polycotpi( const int32_t n, const double x, const double xc ) {
 	len = ( ( n - 1 ) / 2 ) + 1; // length of the final row
 	wsp = (double *)malloc( (size_t)( 2 * len ) * sizeof( double ) );
 	if ( wsp == NULL ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	cur = wsp;
 	nxt = wsp + len;
@@ -525,7 +526,7 @@ static double atinfinityplus( const int32_t n, const double x ) {
 		partTerm /= ( k2 - 1.0 ) * k2;
 		partTerm /= xsquared;
 		if ( k > MAX_SERIES_ITERATIONS ) {
-			return 0.0 / 0.0; // NaN
+			return STDLIB_CONSTANT_FLOAT64_NAN;
 		}
 	}
 	if ( ( n - 1 ) & 1 ) {
@@ -566,7 +567,7 @@ static double attransitionplus( const int32_t n, const double x ) {
 	iter = N - stdlib_base_trunc( x );
 
 	if ( iter > (double)MAX_SERIES_ITERATIONS ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	minusMminus1 = -(double)n - 1.0;
 	z = x;
@@ -656,7 +657,7 @@ static double nearzero( const int32_t n, const double x ) {
 
 		// Last chance exit:
 		if ( k > MAX_SERIES_ITERATIONS ) {
-			return 0.0 / 0.0; // NaN
+			return STDLIB_CONSTANT_FLOAT64_NAN;
 		}
 	}
 	// We need to multiply by the scale, at each stage checking for overflow:
@@ -696,7 +697,7 @@ static double nearzero( const int32_t n, const double x ) {
 * // returns NaN
 *
 * @example
-* double out = stdlib_base_polygamma( 1, 0.0 / 0.0 );
+* double out = stdlib_base_polygamma( 1, STDLIB_CONSTANT_FLOAT64_NAN );
 * // returns NaN
 */
 double stdlib_base_polygamma( const int32_t n, const double x ) {
@@ -707,7 +708,7 @@ double stdlib_base_polygamma( const int32_t n, const double x ) {
 
 	if ( n < 0 ) {
 		// NOTE: the JavaScript implementation returns NaN for any `n` which is not a nonnegative integer; non-integer and NaN `n` are unrepresentable here, as, at the C/N-API boundary, `n` is an `int32_t` (the add-on truncates non-integer values and maps NaN to zero):
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( n == 0 ) {
 		return stdlib_base_digamma( x );
@@ -722,7 +723,7 @@ double stdlib_base_polygamma( const int32_t n, const double x ) {
 			if ( v != stdlib_base_floor( v ) ) {
 				return STDLIB_CONSTANT_FLOAT64_PINF;
 			}
-			return 0.0 / 0.0; // NaN
+			return STDLIB_CONSTANT_FLOAT64_NAN;
 		}
 		z = 1.0 - x;
 		result = stdlib_base_polygamma( n, z ) + ( STDLIB_CONSTANT_FLOAT64_PI * polycotpi( n, z, x ) );
