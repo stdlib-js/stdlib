@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/beta/cdf.h"
 #include "stdlib/math/base/special/betainc.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for a beta distribution with first shape parameter `alpha` and second shape parameter `beta` at a value `x`.
@@ -40,7 +41,7 @@ double stdlib_base_dists_beta_cdf( const double x, const double alpha, const dou
 		alpha <= 0.0 ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x <= 0.0 ) {
 		return 0.0;
