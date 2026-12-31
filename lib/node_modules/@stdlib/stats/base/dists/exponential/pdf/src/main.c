@@ -20,6 +20,7 @@
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/exp.h"
 #include "stdlib/constants/float64/pinf.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the probability density function (PDF) for an exponential distribution with rate parameter `lambda` at a value `x`.
@@ -39,7 +40,7 @@ double stdlib_base_dists_exponential_pdf( const double x, const double lambda ) 
 		lambda <= 0.0 ||
 		lambda == STDLIB_CONSTANT_FLOAT64_PINF
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x < 0.0 ) {
 		return 0.0;
