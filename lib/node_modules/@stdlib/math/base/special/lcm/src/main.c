@@ -36,9 +36,6 @@ double stdlib_base_lcm( const double a, const double b ) {
 	double bn;
 	double d;
 
-	if ( a == 0.0 || b == 0.0 ) {
-		return 0.0;
-	}
 	if ( a < 0.0 ) {
 		an = -a;
 	} else {
@@ -53,6 +50,9 @@ double stdlib_base_lcm( const double a, const double b ) {
 	d = stdlib_base_gcd( an, bn );
 	if ( stdlib_base_is_nan( d ) ) {
 		return d;
+	}
+	if ( an == 0.0 || bn == 0.0 ) {
+		return 0.0;
 	}
 	return ( an / d ) * bn;
 }
