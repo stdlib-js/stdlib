@@ -81,11 +81,13 @@ Be aware that the `@` symbol tags users on GitHub, so **always** surround packag
 For instructions on how to setup and configure your environment, be sure to
 
 -   read and follow the [development guide][stdlib-development].
+-   check the [contributing FAQ][stdlib-contributing-faq], if you run into a problem with setup, linting, or your pull request.
 
 If you have found a bug that you would like to fix,
 
 -   file an [issue][stdlib-issues] on the project GitHub issue [tracker][stdlib-issues] describing the bug as instructed [above](#issues).
 -   wait for feedback.
+-   read the guide to [choosing a reference implementation][stdlib-reference-implementation], if your fix changes a numerical implementation. If the fix changes what the code follows, update the code's source and license notices to match.
 -   submit a [pull request][stdlib-pull-requests] with your proposed changes.
 
 If you want to contribute a new feature or a breaking change to stdlib, be sure to
@@ -396,6 +398,8 @@ where the pattern `math/base/special/sin` (note the differences from the filter 
 
 Once the add-on is compiled, you can follow steps 5-7 above.
 
+Linting C files requires `cppcheck`, which `make install` does not install. To install it, see the [contributing FAQ][stdlib-contributing-faq-cppcheck].
+
 ### Writing Documentation
 
 > By contributing documentation to the project, you are agreeing to release it under the project [license][stdlib-license].
@@ -462,6 +466,10 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 [stdlib-repl-text]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/repl_text.md
 
 [stdlib-faq]: https://github.com/stdlib-js/stdlib/blob/develop/FAQ.md
+
+[stdlib-contributing-faq]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/FAQ.md
+
+[stdlib-contributing-faq-cppcheck]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/FAQ.md#install-cppcheck
 
 [stdlib-code-coverage]: https://codecov.io/github/stdlib-js/stdlib/branch/develop
 
