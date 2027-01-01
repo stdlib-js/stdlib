@@ -41,7 +41,8 @@
         "@stdlib/math/base/special/sqrtf",
         "@stdlib/constants/float32/abs-mask",
         "@stdlib/number/float32/base/from-word",
-        "@stdlib/number/float32/base/to-word"
+        "@stdlib/number/float32/base/to-word",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -59,7 +60,8 @@
         "@stdlib/math/base/special/sqrtf",
         "@stdlib/constants/float32/abs-mask",
         "@stdlib/number/float32/base/from-word",
-        "@stdlib/number/float32/base/to-word"
+        "@stdlib/number/float32/base/to-word",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -77,7 +79,8 @@
         "@stdlib/math/base/special/sqrtf",
         "@stdlib/constants/float32/abs-mask",
         "@stdlib/number/float32/base/from-word",
-        "@stdlib/number/float32/base/to-word"
+        "@stdlib/number/float32/base/to-word",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]

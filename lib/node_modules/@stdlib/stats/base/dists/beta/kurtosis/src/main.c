@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/beta/kurtosis.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the excess kurtosis for a beta distribution with first shape parameter `alpha` and second shape parameter `beta`.
@@ -36,7 +37,7 @@ double stdlib_base_dists_beta_kurtosis( const double alpha, const double beta ) 
 	double apb;
 
 	if ( alpha <= 0.0 || beta <= 0.0 ) {
-		return 0.0 / 0.0;
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	axb = alpha * beta;
 	amb = alpha - beta;

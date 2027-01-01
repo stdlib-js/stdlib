@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/cauchy/mode.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the mode of a Cauchy distribution.
@@ -36,7 +37,7 @@ double stdlib_base_dists_cauchy_mode( const double x0, const double gamma ) {
 		stdlib_base_is_nan( x0 ) ||
 		gamma <= 0.0
 	) {
-		return 0.0/0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return x0;
 }

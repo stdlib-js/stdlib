@@ -19,6 +19,7 @@
 #include "stdlib/stats/strided/dvariancewd.h"
 #include "stdlib/blas/base/shared.h"
 #include "stdlib/strided/base/stride2offset.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Computes the variance of a double-precision floating-point strided array using Welford's algorithm.
@@ -94,7 +95,7 @@ double API_SUFFIX(stdlib_strided_dvariancewd_ndarray)( const CBLAS_INT N, const 
 
 	n = (double)N - correction;
 	if ( N <= 0 || n <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( N == 1 || strideX == 0 ) {
 		return 0.0;

@@ -40,7 +40,8 @@
         "@stdlib/math/base/special/log1pf",
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/constants/float32/pinf",
-        "@stdlib/constants/float32/ninf"
+        "@stdlib/constants/float32/ninf",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -57,7 +58,8 @@
         "@stdlib/math/base/special/log1pf",
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/constants/float32/pinf",
-        "@stdlib/constants/float32/ninf"
+        "@stdlib/constants/float32/ninf",
+        "@stdlib/constants/float32/nan"
       ]
     },
     {
@@ -74,7 +76,8 @@
         "@stdlib/math/base/special/log1pf",
         "@stdlib/math/base/assert/is-nanf",
         "@stdlib/constants/float32/pinf",
-        "@stdlib/constants/float32/ninf"
+        "@stdlib/constants/float32/ninf",
+        "@stdlib/constants/float32/nan"
       ]
     }
   ]

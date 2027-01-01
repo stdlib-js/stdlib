@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/invgamma/cdf.h"
 #include "stdlib/math/base/special/gammainc.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Evaluates the cumulative distribution function (CDF) for an inverse gamma distribution with shape parameter `alpha` and scale parameter `beta` at a value `x`.
@@ -40,7 +41,7 @@ double stdlib_base_dists_invgamma_cdf( const double x, const double alpha, const
 		alpha <= 0.0 ||
 		beta <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	if ( x <= 0.0 ) {
 		return 0.0;

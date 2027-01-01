@@ -18,6 +18,7 @@
 
 #include "stdlib/stats/base/dists/planck/mode.h"
 #include "stdlib/math/base/assert/is_nan.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the mode of a Planck distribution with shape parameter `lambda`.
@@ -31,7 +32,7 @@
 */
 double stdlib_base_dists_planck_mode( const double lambda ) {
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return 0.0;
 }
