@@ -47,28 +47,10 @@ import { typedndarray, Shape } from '@stdlib/types/ndarray';
 * // returns [ 2, 2 ]
 *
 * var y = broadcastArray( x, [ 3, 2, 2 ] );
-* // returns <ndarray>
+* // returns <ndarray>[ [ [ 1, 2 ], [ 3, 4 ] ], [ [ 1, 2 ], [ 3, 4 ] ], [ [ 1, 2 ], [ 3, 4 ] ] ]
 *
 * var shy = y.shape;
 * // returns [ 3, 2, 2 ]
-*
-* var v = y.get( 0, 0, 0 );
-* // returns 1
-*
-* v = y.get( 0, 0, 1 );
-* // returns 2
-*
-* v = y.get( 1, 0, 0 );
-* // returns 1
-*
-* v = y.get( 1, 1, 0 );
-* // returns 3
-*
-* v = y.get( 2, 0, 0 );
-* // returns 1
-*
-* v = y.get( 2, 1, 1 );
-* // returns 4
 */
 declare function broadcastArray<T = unknown>( x: typedndarray<T>, shape: Shape ): typedndarray<T>;
 
