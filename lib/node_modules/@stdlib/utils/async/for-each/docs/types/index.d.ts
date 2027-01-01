@@ -139,7 +139,7 @@ interface ForEachAsync {
 	*
 	* function done( error ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( 'Successfully read all files.' );
 	* }
@@ -190,7 +190,7 @@ interface ForEachAsync {
 	*
 	* function done( error ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( 'Successfully read all files.' );
 	* }
@@ -269,7 +269,7 @@ interface ForEachAsync {
 	* // Define a callback which handles errors:
 	* function done( error ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( 'Successfully read all files.' );
 	* }
@@ -320,7 +320,7 @@ interface ForEachAsync {
 	* // Define a callback which handles errors:
 	* function done( error ) {
 	*     if ( error ) {
-	*         throw error;
+	*         return console.error( error.message );
 	*     }
 	*     console.log( 'Successfully read all files.' );
 	* }
@@ -353,7 +353,7 @@ interface ForEachAsync {
 *
 * function done( error ) {
 *     if ( error ) {
-*         throw error;
+*         return console.error( error.message );
 *     }
 *     console.log( 'Successfully read all files.' );
 * }

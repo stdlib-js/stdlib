@@ -34,6 +34,7 @@
 #include "stdlib/math/base/special/floorf.h"
 #include "stdlib/math/base/special/sinpif.h"
 #include "stdlib/constants/float32/pi_squared.h"
+#include "stdlib/constants/float32/nan.h"
 
 static const float YOFFSET12 = 2.1093254089355469f;
 
@@ -186,7 +187,7 @@ float stdlib_base_trigammaf( const float x ) {
 	// Check for negative arguments and use reflection:
 	if ( x <= 0.0f ) {
 		if ( stdlib_base_floorf( x ) == x ) {
-			return 0.0f / 0.0f; // NaN
+			return STDLIB_CONSTANT_FLOAT32_NAN;
 		}
 		// Reflect:
 		z = 1.0f - x;

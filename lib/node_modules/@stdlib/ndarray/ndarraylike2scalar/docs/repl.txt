@@ -1,0 +1,23 @@
+
+{{alias}}( x )
+    Converts an ndarray-like object to a scalar value.
+
+    Parameters
+    ----------
+    x: ndarrayLike
+        Input ndarray-like object.
+
+    Returns
+    -------
+    out: any
+        Scalar value.
+
+    Examples
+    --------
+    > var x = new {{alias:@stdlib/ndarray/tensor0d/float64}}( 1.0 );
+    > var out = {{alias}}( x )
+    1.0
+
+    See Also
+    --------
+

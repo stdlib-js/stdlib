@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/weibull/entropy.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/ln.h"
 #include "stdlib/constants/float64/eulergamma.h"
@@ -39,7 +40,7 @@ double stdlib_base_dists_weibull_entropy( const double k, const double lambda ) 
 		stdlib_base_is_nan( lambda ) ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( STDLIB_CONSTANT_FLOAT64_EULERGAMMA * ( 1.0 - (1.0/k) ) ) + stdlib_base_ln( lambda/k ) + 1.0;
 }

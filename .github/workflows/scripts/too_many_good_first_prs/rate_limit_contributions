@@ -148,7 +148,7 @@ Now that you've made a few contributions, we suggest no longer working on good f
 
 Not only does this ensure that other new contributors can work on things and get ramped up on all things stdlib, it also ensures that you can spend your time on more challenging problems. 🚀
 
-For ideas for future PRs, feel free to search the codebase for TODOs and FIXMEs and be sure to check out other open issues on the issue tracker. Cheers!"
+For ideas for future PRs, feel free to browse TODO, FIXME, and OPTIMIZE annotations on the [annotations dashboard](https://fixme.stdlib.io) and be sure to check out other open issues on the issue tracker. Cheers!"
 
 		if ! github_api "POST" "/repos/${repo_owner}/${repo_name}/issues/${pr_number}/comments" "{\"body\":$(echo "${comment}" | jq -R -s -c .)}"; then
 			echo "Failed to post comment on PR."

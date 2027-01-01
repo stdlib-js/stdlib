@@ -19,6 +19,7 @@
 #include "stdlib/stats/base/dists/exponential/median.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/constants/float64/ln_two.h"
+#include "stdlib/constants/float64/nan.h"
 
 /**
 * Returns the median of an exponential distribution.
@@ -32,7 +33,7 @@
 */
 double stdlib_base_dists_exponential_median( const double lambda ) {
 	if ( stdlib_base_is_nan( lambda ) || lambda <= 0.0 ) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	return ( 1.0 / lambda ) * STDLIB_CONSTANT_FLOAT64_LN2;
 }

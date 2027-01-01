@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/blas/ext/base/dnancusumkbn.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
@@ -105,7 +106,7 @@ static double benchmark1( int iterations, int len ) {
 	y = (double *) malloc( len * sizeof( double ) );
 	for ( i = 0; i < len; i++ ) {
 		if ( rand_double() < 0.2 ) {
-			x[ i ] = 0.0 / 0.0; // NaN
+			x[ i ] = STDLIB_CONSTANT_FLOAT64_NAN;
 		} else {
 			x[ i ] = ( rand_double() * 20000.0 ) - 10000.0;
 		}
@@ -147,7 +148,7 @@ static double benchmark2( int iterations, int len ) {
 	y = (double *) malloc( len * sizeof( double ) );
 	for ( i = 0; i < len; i++ ) {
 		if ( rand_double() < 0.2 ) {
-			x[ i ] = 0.0 / 0.0; // NaN
+			x[ i ] = STDLIB_CONSTANT_FLOAT64_NAN;
 		} else {
 			x[ i ] = ( rand_double() * 20000.0 ) - 10000.0;
 		}
