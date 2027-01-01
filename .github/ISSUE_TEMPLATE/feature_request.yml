@@ -21,10 +21,6 @@ description: I have a suggestion (and may want to help contribute 🙂)!
 title: "[RFC]: "
 labels: [rfc, feature]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        If you used AI tools to research or write this proposal, please read the [guidelines for using AI](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md) before submitting.
   - type: textarea
     id: description
     attributes:
@@ -51,6 +47,11 @@ body:
       label: Other
       description: Any other information relevant to this feature request? This may include screenshots, references, sample output, and/or implementation notes.
       value: No.
+  - type: textarea
+    id: ai
+    attributes:
+      label: AI Assistance
+      description: If you used AI assistance to research or write this feature request, how did you use it? See the [guidelines for using AI](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md).
   - type: checkboxes
     id: checklist
     attributes:

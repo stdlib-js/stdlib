@@ -24,8 +24,6 @@ body:
     attributes:
       value: |
         If a function returns a numerically inaccurate result, use the [accuracy report](https://github.com/stdlib-js/stdlib/issues/new?template=bug_report_accuracy.yml) instead.
-
-        If you used AI tools to find or write up this bug, please read the [guidelines for using AI](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md) before filing.
   - type: textarea
     id: description
     attributes:
@@ -116,6 +114,11 @@ body:
     attributes:
       label: Platform
       description: If applicable, what operating system(s)?
+  - type: textarea
+    id: ai
+    attributes:
+      label: AI Assistance
+      description: If you used AI assistance to find, analyze, or write up this issue, how did you use it? See the [guidelines for using AI](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md).
   - type: checkboxes
     id: checklist
     attributes:
