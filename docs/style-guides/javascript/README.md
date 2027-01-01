@@ -67,6 +67,8 @@ Hopefully, most of the conventions outlined below will help enable you to do so.
 
 ## General Principles
 
+For the design principles underlying stdlib conventions, see the [Zen of stdlib][stdlib-zen].
+
 -   Prefer standards to non-standards.
 -   Do one thing and do one thing well.
 -   Keep your code clean. Create feature branches for experimental development, extensive annotations, and/or alternative implementations.
@@ -3610,6 +3612,8 @@ Code review.
 This document may be reused under a [Creative Commons Attribution-ShareAlike License][license].
 
 <section class="links">
+
+[stdlib-zen]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/zen_of_stdlib.md
 
 [tab-indentation]: http://lea.verou.me/2012/01/why-tabs-are-clearly-superior/
 

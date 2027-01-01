@@ -181,7 +181,7 @@ interface Namespace {
 	* // returns -Infinity
 	*
 	* y = ns.logcdf( +Infinity, 4.0, 2.0 );
-	* // returns 0.0
+	* // returns -0.0
 	*
 	* var mylogcdf = ns.logcdf.factory( 10.0, 2.0 );
 	* y = mylogcdf( 3.0 );

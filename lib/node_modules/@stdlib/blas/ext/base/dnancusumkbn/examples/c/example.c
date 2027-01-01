@@ -17,11 +17,12 @@
 */
 
 #include "stdlib/blas/ext/base/dnancusumkbn.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdio.h>
 
 int main( void ) {
 	// Create strided arrays:
-	const double x[] = { 1.0, 2.0, 3.0, 4.0, 5.0, 0.0/0.0, 0.0/0.0, 8.0 };
+	const double x[] = { 1.0, 2.0, 3.0, 4.0, 5.0, STDLIB_CONSTANT_FLOAT64_NAN, STDLIB_CONSTANT_FLOAT64_NAN, 8.0 };
 	double y[] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 
 	// Specify the number of elements:

@@ -58,7 +58,8 @@
       "dependencies": [
         "@stdlib/blas/ext/base/dnannsumkbn",
         "@stdlib/blas/base/shared",
-        "@stdlib/strided/base/stride2offset"
+        "@stdlib/strided/base/stride2offset",
+        "@stdlib/constants/float64/nan"
       ]
     },
     {
@@ -74,7 +75,8 @@
       "dependencies": [
         "@stdlib/blas/ext/base/dnannsumkbn",
         "@stdlib/blas/base/shared",
-        "@stdlib/strided/base/stride2offset"
+        "@stdlib/strided/base/stride2offset",
+        "@stdlib/constants/float64/nan"
       ]
     }
   ]

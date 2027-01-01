@@ -17,6 +17,7 @@
 */
 
 #include "stdlib/stats/base/dists/weibull/variance.h"
+#include "stdlib/constants/float64/nan.h"
 #include "stdlib/math/base/assert/is_nan.h"
 #include "stdlib/math/base/special/gamma.h"
 #include "stdlib/stats/base/dists/weibull/mean.h"
@@ -40,7 +41,7 @@ double stdlib_base_dists_weibull_variance( const double k, const double lambda )
 		stdlib_base_is_nan( lambda ) ||
 		lambda <= 0.0
 	) {
-		return 0.0 / 0.0; // NaN
+		return STDLIB_CONSTANT_FLOAT64_NAN;
 	}
 	mu = stdlib_base_dists_weibull_mean( k, lambda );
 	return ( lambda*lambda * ( stdlib_base_gamma( 1.0 + (2.0/k) ) ) ) - ( mu*mu );

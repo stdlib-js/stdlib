@@ -40,11 +40,9 @@
     > x.shape
     [ 2, 2 ]
     > var y = {{alias}}( x, 1, 1 )
-    <ndarray>
+    <ndarray>[ 2, 4 ]
     > y.shape
     [ 2 ]
-    > {{alias:@stdlib/ndarray/to-array}}( y )
-    [ 2, 4 ]
 
     See Also
     --------
