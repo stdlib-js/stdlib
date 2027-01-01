@@ -21,6 +21,10 @@ description: I have a suggestion (and may want to help contribute 🙂)!
 title: "[RFC]: "
 labels: [rfc, feature]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        If you used AI tools to research or write this proposal, please read the [guidelines for using AI](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md) before submitting.
   - type: textarea
     id: description
     attributes:
