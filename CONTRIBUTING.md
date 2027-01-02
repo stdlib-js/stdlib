@@ -87,8 +87,7 @@ If you have found a bug that you would like to fix,
 
 -   file an [issue][stdlib-issues] on the project GitHub issue [tracker][stdlib-issues] describing the bug as instructed [above](#issues).
 -   wait for feedback.
--   read the guide to [choosing a reference implementation][stdlib-reference-implementation], if your fix changes a numerical implementation. If the fix changes what the code follows, update the code's source and license notices to match.
--   submit a [pull request][stdlib-pull-requests] with your proposed changes.
+-   submit a [pull request][stdlib-pull-requests] with your proposed changes. Read the guide to [choosing a reference implementation][stdlib-reference-implementation], if your pull request changes a numerical implementation. If the pull request changes what the code follows, update the code's source and license notices to match.
 
 If you want to contribute a new feature or a breaking change to stdlib, be sure to
 
