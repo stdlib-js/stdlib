@@ -1783,21 +1783,14 @@ interface Namespace {
 	*
 	* @example
 	* var Float64Vector = require( '@stdlib/ndarray/vector/float64' );
-	* var scalar2ndarray = require( '@stdlib/ndarray/from-scalar' );
+	* var Float64Tensor0D = require( '@stdlib/ndarray/tensor0d/float64' );
+	* var GenericTensor0D = require( '@stdlib/ndarray/tensor0d/generic' );
 	*
 	* var x = new Float64Vector( [ 1.0, -2.0, 3.0, -4.0, 5.0, -6.0 ] );
 	*
-	* var alpha = scalar2ndarray( 5.0, {
-	*     'dtype': 'float64'
-	* });
-	*
-	* var start = scalar2ndarray( 0, {
-	*     'dtype': 'generic'
-	* });
-	*
-	* var end = scalar2ndarray( 2, {
-	*     'dtype': 'generic'
-	* });
+	* var alpha = new Float64Tensor0D( 5.0 );
+	* var start = new GenericTensor0D( 0 );
+	* var end = new GenericTensor0D( 2 );
 	*
 	* var out = ns.dfill( [ x, alpha, start, end ] );
 	* // returns <ndarray>[ 5.0, 5.0, 3.0, -4.0, 5.0, -6.0 ]
