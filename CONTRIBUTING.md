@@ -77,16 +77,18 @@ Be aware that the `@` symbol tags users on GitHub, so **always** surround packag
 -   read and understand the [style guides][stdlib-style-guides].
 -   read and understand the [doctest guide][stdlib-doctest].
 -   read the guide to [choosing a reference implementation][stdlib-reference-implementation], if you are adding or changing a numerical implementation. It covers what your code can follow, how to say where it came from, and which licenses rule a source out.
+-   read the [guidelines for using AI][stdlib-ai-usage-guidelines], if you plan to use AI tools for any part of your contribution.
 
 For instructions on how to setup and configure your environment, be sure to
 
 -   read and follow the [development guide][stdlib-development].
+-   check the [contributing FAQ][stdlib-contributing-faq], if you run into a problem with setup, linting, or your pull request.
 
 If you have found a bug that you would like to fix,
 
 -   file an [issue][stdlib-issues] on the project GitHub issue [tracker][stdlib-issues] describing the bug as instructed [above](#issues).
 -   wait for feedback.
--   submit a [pull request][stdlib-pull-requests] with your proposed changes.
+-   submit a [pull request][stdlib-pull-requests] with your proposed changes. Read the guide to [choosing a reference implementation][stdlib-reference-implementation], if your pull request changes a numerical implementation. If the pull request changes what the code follows, update the code's source and license notices to match.
 
 If you want to contribute a new feature or a breaking change to stdlib, be sure to
 
@@ -396,6 +398,8 @@ where the pattern `math/base/special/sin` (note the differences from the filter 
 
 Once the add-on is compiled, you can follow steps 5-7 above.
 
+Linting C files requires `cppcheck`, which `make install` does not install. To install it, see the [contributing FAQ][stdlib-contributing-faq-cppcheck].
+
 ### Writing Documentation
 
 > By contributing documentation to the project, you are agreeing to release it under the project [license][stdlib-license].
@@ -455,6 +459,8 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 
 [stdlib-reference-implementation]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md
 
+[stdlib-ai-usage-guidelines]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md
+
 [stdlib-adding-new-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md
 
 [stdlib-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/packages.md
@@ -462,6 +468,10 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 [stdlib-repl-text]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/repl_text.md
 
 [stdlib-faq]: https://github.com/stdlib-js/stdlib/blob/develop/FAQ.md
+
+[stdlib-contributing-faq]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/FAQ.md
+
+[stdlib-contributing-faq-cppcheck]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/FAQ.md#install-cppcheck
 
 [stdlib-code-coverage]: https://codecov.io/github/stdlib-js/stdlib/branch/develop
 

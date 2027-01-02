@@ -60,7 +60,7 @@ No.
 
 ### AI Assistance
 
-> When authoring the changes proposed in this PR, did you use any kind of AI assistance?
+> When authoring the changes proposed in this PR, did you use any kind of AI assistance? If so, please read the [guidelines for using AI][ai-usage-guidelines].
 
 -   [ ] Yes
 -   [ ] No
@@ -85,3 +85,5 @@ If you answered "yes" above, how did you use AI assistance?
 [contributing]: https://github.com/stdlib-js/stdlib/blob/develop/CONTRIBUTING.md
 
 [accuracy-guide]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md
+
+[ai-usage-guidelines]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md

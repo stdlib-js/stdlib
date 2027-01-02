@@ -100,7 +100,7 @@ body:
     id: ai
     attributes:
       label: AI Assistance
-      description: If you used AI assistance to find, analyze, or write up this issue, how did you use it?
+      description: If you used AI assistance to find, analyze, or write up this issue, how did you use it? See the [guidelines for using AI](https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md).
   - type: checkboxes
     id: checklist
     attributes:

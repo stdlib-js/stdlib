@@ -132,7 +132,7 @@ With Boost, that's fine. Its license lets stdlib use the code if the notice come
 
 ## If you used an AI assistant
 
-You're still responsible for saying where the code came from. Ask the assistant what it followed. If the answer is R or GSL, don't use the code. Otherwise, open that source and check. If it can't name one, or you can't find it, treat the code as a new method.
+You're still responsible for saying where the code came from. Ask the assistant what it followed. If the answer is R or GSL, don't use the code. Otherwise, open that source and check. If it can't name one, or you can't find it, treat the code as a new method. For everything else we expect when you use AI tools, see the [guidelines for using AI][stdlib-ai-usage-guidelines].
 
 ## If nothing does what you need
 
@@ -154,6 +154,8 @@ Waiting is a good outcome. If the fix belongs in the library stdlib follows, pro
 <section class="links">
 
 [apache-gpl-compatibility]: https://www.apache.org/licenses/GPL-compatibility.html
+
+[stdlib-ai-usage-guidelines]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md
 
 [boost-sinc]: https://github.com/boostorg/math/blob/fc7881cffec58231af1d11b2b21938053380af75/include/boost/math/special_functions/sinc.hpp#L36-L53
 
