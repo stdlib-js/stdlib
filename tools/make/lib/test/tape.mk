@@ -34,4 +34,5 @@
 JAVASCRIPT_TEST ?= $(NODE_MODULES)/tape/bin/tape
 
 # Define any command-line options to use when invoking the `tape` executable:
-JAVASCRIPT_TEST_FLAGS ?=
+JAVASCRIPT_TEST_FLAGS ?= \
+	--require $(TOOLS_DIR)/tests/scripts/blocking_stdout.js
