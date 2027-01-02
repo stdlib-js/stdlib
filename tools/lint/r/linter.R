@@ -26,7 +26,7 @@
 
 # Ensure that the `lintr` package is installed...
 if ( !requireNamespace( 'lintr', quietly = TRUE ) ) {
-	install.packages( 'lintr', repos = 'http://lib.stat.cmu.edu/R/CRAN/', quiet = TRUE );
+	install.packages( 'lintr', repos = 'https://cloud.r-project.org/', quiet = TRUE );
 }
 
 # Get only the trailing command-line arguments:
