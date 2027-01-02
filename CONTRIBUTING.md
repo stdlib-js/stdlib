@@ -77,6 +77,7 @@ Be aware that the `@` symbol tags users on GitHub, so **always** surround packag
 -   read and understand the [style guides][stdlib-style-guides].
 -   read and understand the [doctest guide][stdlib-doctest].
 -   read the guide to [choosing a reference implementation][stdlib-reference-implementation], if you are adding or changing a numerical implementation. It covers what your code can follow, how to say where it came from, and which licenses rule a source out.
+-   read the [guidelines for using AI][stdlib-ai-usage-guidelines], if you plan to use AI tools for any part of your contribution.
 
 For instructions on how to setup and configure your environment, be sure to
 
@@ -454,6 +455,8 @@ Phew. While the above may be a lot to remember, even for what seem like minor ch
 [stdlib-accuracy-bugs]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/reporting_accuracy_bugs.md
 
 [stdlib-reference-implementation]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/choosing_a_reference_implementation.md
+
+[stdlib-ai-usage-guidelines]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/ai_usage_guidelines.md
 
 [stdlib-adding-new-packages]: https://github.com/stdlib-js/stdlib/blob/develop/docs/contributing/adding_new_packages.md
 
