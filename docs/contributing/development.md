@@ -405,7 +405,7 @@ For contribution guidelines, see the [contributing guide][stdlib-contributing].
 
 [boost]: http://www.boost.org/
 
-[cephes]: http://www.moshier.net/#Cephes
+[cephes]: https://www.moshier.net/#Cephes
 
 [highway]: https://github.com/google/highway
 
