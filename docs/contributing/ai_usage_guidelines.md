@@ -24,11 +24,9 @@ limitations under the License.
 
 As described in our [contributing guidelines][contributing-guide] and [code of conduct][code-of-conduct], the stdlib community values respectful, authentic, empathic engagement across all channels.
 
-Artificial Intelligence (AI) and Large Language Models (LLMs) tools are rapidly evolving, and this _living document_ provides guidance on the appropriate use of such tools when contributing to stdlib.
+Artificial Intelligence (AI) and Large Language Model (LLM) tools are rapidly evolving, and this _living document_ provides guidance on the appropriate use of such tools when contributing to stdlib.
 
 AI tools make it quick to write a change. Deciding whether it's worth making, reviewing it, and maintaining it still take people. So what matters most in a contribution is that there's a good reason for it, and that you understand it.
-
-<!-- TODO: the following link depends on `using_ai_tools.md` being merged. Merge that guide first, or remove this paragraph. -->
 
 This document says what we expect. For how to use these tools well on stdlib, including what to ask them for, see [Using AI Tools to Contribute to stdlib][stdlib-ai-tools-guide].
 
@@ -37,7 +35,7 @@ This document says what we expect. For how to use these tools well on stdlib, in
 1.  **Start with why.** Every issue and pull request should say why it matters: what's wrong or missing, and what that affects. It doesn't need a user complaint behind it. Code that doesn't say what it follows, for example, matters because nobody can check it. But an open issue isn't enough reason on its own.
 2.  Maintainer capacity to review contributions is a finite, valuable resource. As such, _all_ contributions should strive to meet the rigorous guidelines and standards of the project. This will both maximize the chances of getting your pull request reviewed and merged, and minimize maintainer burden.
 3.  All contributions are bound by the project's [licensing terms][stdlib-license] (the Apache License, Version 2.0), and must adhere to the [Developer's Certificate of Origin][contributing-dco].
-4.  Contributing to stdlib requires human judgement and understanding of the project's structure and conventions. Review your own contribution before asking anyone else to: the code, the tests, the documentation, and the description. You should be able to explain every line, and the reasoning behind it.
+4.  Contributing to stdlib requires human judgment and understanding of the project's structure and conventions. Review your own contribution before asking anyone else to: the code, the tests, the documentation, and the description. You should be able to explain every line, and the reasoning behind it.
 5.  If AI tools are used to assist with a contribution such that you're effectively copying and pasting or inserting output without changes, this must be **clearly disclosed**. Disclosure should include a description of how AI was used and what specific contributions it made. Include the AI tool used and the version (if applicable) in the Git commit footer (per the [Conventional Commits footer spec][conventional-commits-spec]) using the tag `Assisted-by: ToolNamevX.X.X`.
 6.  You are **strongly encouraged to avoid** using AI tools to resolve issues marked as **"Good First Issue"**. These issues are intended to help newcomers learn about the project and gain experience with the mechanics of contributing.
 
