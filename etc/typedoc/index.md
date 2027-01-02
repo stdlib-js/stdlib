@@ -516,7 +516,7 @@ See [LICENSE][stdlib-license].
 
 ## Copyright
 
-Copyright © 2016-2025. The Stdlib [Authors][stdlib-authors].
+Copyright © 2016-2027. The Stdlib [Authors][stdlib-authors].
 
 </section>
 
@@ -560,6 +560,8 @@ Copyright © 2016-2025. The Stdlib [Authors][stdlib-authors].
 
 [webpack]: https://webpack.js.org/
 
+[typescript]: https://www.typescriptlang.org/
+
 [unpkg]: https://unpkg.com/#/
 
 [jsdelivr]: https://www.jsdelivr.com/
@@ -584,9 +586,13 @@ Copyright © 2016-2025. The Stdlib [Authors][stdlib-authors].
 
 [stdlib-source]: https://github.com/stdlib-js/stdlib
 
-[stdlib-bundles]: https://github.com/stdlib-js/stdlib/tree/develop/dist
-
 [stdlib-code-coverage]: https://codecov.io/github/stdlib-js/stdlib/branch/develop
+
+[stdlib-public-calendar]: https://calendar.google.com/calendar/embed?src=a72677fe2820c833714b8b9a2aa87393f742bcaf0d0f6c9499eee6661795eae0%40group.calendar.google.com
+
+[stdlib-office-hours]: https://github.com/stdlib-js/meetings/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%22Office%20Hours%22
+
+[open-collective-stdlib]: https://opencollective.com/stdlib
 
 <!-- [stdlib-twitter]: https://x.com/stdlibjs -->
 
